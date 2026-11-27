@@ -1926,7 +1926,7 @@ body.dark-mode .occasion-card h3 {
     <p>Discover elegance. Celebrate every moment.</p>
   </div>
 
-  <button type="button" onclick="showPage('navMenuPage');">
+  <button type="button" onclick="openMyProfilePage();">
     <span>My Profile</span>
     <b>›</b>
   </button>
@@ -2277,7 +2277,7 @@ body.dark-mode .occasion-card h3 {
     <div class="drawer-menu-heading">MY ACCOUNT</div>
 
     <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();openNavDrawer();">
+      onclick="closeStoreMenuDrawer();openMyProfilePage();">
       👤 <span>My Profile</span><b>›</b>
     </button>
     <button class="drawer-menu-item"
@@ -2336,34 +2336,22 @@ body.dark-mode .occasion-card h3 {
         <span style="font-size:9px;font-weight:800;color:#8a6624;background:rgba(198,161,91,0.16);padding:3px 8px;border-radius:999px;">ESTD 2004</span>
       </div>
 
-      <div class="acc-hero-profile">
-        <div id="profileViewBox">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="acc-avatar-ring">
-              <img id="dispAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200" style="width:100%;height:100%;object-fit:cover;">
-            </div>
-            <div style="flex:1;min-width:0;">
-              <div class="acc-vip-pill">✦ Verified Member</div>
-              <h3 id="dispName" style="color:var(--text-main);font-size:14.5px;font-weight:800;margin-bottom:2px;">Customer Name</h3>
-              <div id="dispPhone" style="color:var(--text-muted);font-size:10.5px;font-weight:600;">+91 ----------</div>
-              <div id="dispEmail" style="color:var(--text-muted);font-size:10px;">No email added</div>
-            </div>
+      <div class="acc-hero-profile" onclick="openMyProfilePage()" style="cursor:pointer;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="acc-avatar-ring">
+            <img id="dispAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200" style="width:100%;height:100%;object-fit:cover;">
           </div>
-          <button type="button" class="btn-outline" style="width:100%;margin-top:10px;padding:7px;font-size:10.5px;font-weight:700;border-radius:10px;" onclick="showProfileEditor()">✏️ Edit Profile Details</button>
+          <div style="flex:1;min-width:0;">
+            <div class="acc-vip-pill">✦ Verified Member</div>
+            <h3 id="dispName" style="color:var(--text-main);font-size:14.5px;font-weight:800;margin-bottom:2px;">Customer Name</h3>
+            <div id="dispPhone" style="color:var(--text-muted);font-size:10.5px;font-weight:600;">+91 ----------</div>
+            <div id="dispEmail" style="color:var(--text-muted);font-size:10px;">No email added</div>
+          </div>
+          <span style="font-size:20px;color:var(--gold-glow);font-weight:800;">›</span>
         </div>
-
-        <form id="profileEditBox" style="display:none;" onsubmit="saveProfileDetails(event)">
-          <div style="font-size:11.5px;color:var(--gold-glow);font-weight:800;margin-bottom:7px;">✏️ Edit Profile Details</div>
-          <label style="font-size:9px;color:var(--text-muted);font-weight:700;display:block;margin-bottom:2px;">Profile Photo:</label>
-          <input type="file" id="edAvatarFile" class="input-control" accept="image/*" style="padding:4px;margin-bottom:6px;" onchange="previewProfilePic(event)">
-          <input type="text" id="edName" class="input-control" placeholder="Full Name *" required>
-          <input type="tel" id="edPhone" class="input-control" placeholder="Phone Number" style="margin-top:6px;" readonly>
-          <input type="email" id="edEmail" class="input-control" placeholder="Email Address" style="margin-top:6px;">
-          <div style="display:flex;gap:6px;margin-top:9px;">
-            <button type="button" class="btn-outline" style="flex:1;padding:8px;font-size:10.5px;" onclick="hideProfileEditor()">Cancel</button>
-            <button type="submit" class="btn-gold" style="flex:1.5;justify-content:center;padding:8px;font-size:10.5px;">✓ Save Profile</button>
-          </div>
-        </form>
+        <button type="button" class="btn-gold" style="width:100%;margin-top:10px;padding:8px;font-size:10.5px;border-radius:10px;justify-content:center;" onclick="event.stopPropagation(); openMyProfilePage();">
+          👤 Open My Profile & Add Details ➔
+        </button>
       </div>
 
       <div class="acc-quick-grid">
@@ -2524,6 +2512,65 @@ body.dark-mode .occasion-card h3 {
       <div class="acc-section-card" style="margin-bottom:16px;">
         <button type="button" class="btn-danger" style="padding:10px;font-size:11.5px;font-weight:800;" onclick="logoutUser()">🚪 Logout Account</button>
       </div>
+    </section>
+        <!-- DEDICATED MY PROFILE PAGE -->
+    <section id="profileDetailPage" class="page">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <button type="button" class="btn-outline" style="padding:5px 11px;font-size:10.5px;border-radius:10px;" onclick="openNavDrawer()">‹ Back</button>
+        <h2 style="font-family:'Cinzel',serif;font-size:15px;font-weight:800;margin:0;">My Profile</h2>
+        <span style="font-size:9px;font-weight:800;color:#8a6624;background:rgba(198,161,91,0.16);padding:3px 8px;border-radius:999px;">EDIT</span>
+      </div>
+
+      <div class="acc-hero-profile" style="text-align:center;padding:16px 14px;">
+        <div class="acc-avatar-ring" style="width:74px;height:74px;margin:0 auto 8px;border-width:2.5px;">
+          <img id="profPageAvatarPreview" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <label for="edAvatarFile" class="btn-outline" style="display:inline-block;padding:5px 12px;font-size:10px;border-radius:999px;cursor:pointer;">
+          📷 Change Profile Photo
+        </label>
+        <input type="file" id="edAvatarFile" accept="image/*" style="display:none;" onchange="previewProfilePic(event)">
+      </div>
+
+      <form id="profileSaveForm" onsubmit="saveProfileDetails(event)" style="position:relative;z-index:5;background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,0.05);">
+        <div style="font-family:'Cinzel',serif;font-size:12.5px;font-weight:800;color:var(--gold-glow);margin-bottom:10px;">
+          📝 Personal & Delivery Details
+        </div>
+
+        <div style="margin-bottom:9px;">
+          <label style="font-size:9.5px;color:var(--gold-glow);font-weight:700;display:block;margin-bottom:3px;">Full Name *</label>
+          <input type="text" id="edName" class="input-control" placeholder="Apna Pura Naam daalein" required>
+        </div>
+
+        <div style="margin-bottom:9px;">
+          <label style="font-size:9.5px;color:var(--gold-glow);font-weight:700;display:block;margin-bottom:3px;">Mobile Number *</label>
+          <input type="tel" id="edPhone" maxlength="10" class="input-control" placeholder="10-Digit Mobile Number" required>
+        </div>
+
+        <div style="margin-bottom:9px;">
+          <label style="font-size:9.5px;color:var(--gold-glow);font-weight:700;display:block;margin-bottom:3px;">Email Address</label>
+          <input type="email" id="edEmail" class="input-control" placeholder="name@gmail.com">
+        </div>
+
+        <div style="margin-bottom:9px;">
+          <label style="font-size:9.5px;color:var(--gold-glow);font-weight:700;display:block;margin-bottom:3px;">Village / Area / Full Address</label>
+          <input type="text" id="edAddress" class="input-control" placeholder="e.g. Balurgram, Udhwa">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <div>
+            <label style="font-size:9.5px;color:var(--gold-glow);font-weight:700;display:block;margin-bottom:3px;">City / District</label>
+            <input type="text" id="edCity" class="input-control" placeholder="Sahibganj">
+          </div>
+          <div>
+            <label style="font-size:9.5px;color:var(--gold-glow);font-weight:700;display:block;margin-bottom:3px;">PIN Code</label>
+            <input type="number" id="edPincode" class="input-control" placeholder="816108">
+          </div>
+        </div>
+
+        <button type="submit" id="btnSaveProfileDetails" onclick="saveProfileDetails(event)" style="position:relative;z-index:10;width:100%;margin-top:4px;padding:12px 14px;border:1px solid rgba(255,224,130,0.8);border-radius:12px;background:linear-gradient(135deg,#2a0a12 0%,#5c1628 45%,#b8860b 100%);color:#fff6d6;font-size:12px;font-weight:800;letter-spacing:0.4px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;">
+          ✓ Save Profile Details
+        </button>
+      </form>
     </section>
   </main>
 
@@ -2979,23 +3026,6 @@ function fetchUserDataFromCloud(phone, callback) {
 }
 
 
-function getUserProfile() {
-  if (userAuth.phone && allUsersDb[userAuth.phone]) {
-    const u = allUsersDb[userAuth.phone];
-    return {
-      name: u.name || "Customer Name",
-      phone: u.phone || userAuth.phone || "",
-      email: u.email || "",
-      avatar: u.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200"
-    };
-  }
-  return {
-    name: "Customer Name",
-    phone: userAuth.phone || "",
-    email: "",
-    avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200"
-  };
-}
 
 let currentSegment = "Gold";
 let currentProduct = null;
@@ -3245,54 +3275,156 @@ function closeRateSheet() {
 }
 
 
+function getUserProfile() {
+  let savedStandalone = {};
+  try {
+    savedStandalone = JSON.parse(localStorage.getItem('isha_user_profile')) || {};
+  } catch(e){}
+
+  const authUser = (userAuth.phone && allUsersDb[userAuth.phone]) ? allUsersDb[userAuth.phone] : {};
+  return {
+    name: savedStandalone.name || authUser.name || "Customer Name",
+    phone: savedStandalone.phone || authUser.phone || userAuth.phone || "",
+    email: savedStandalone.email || authUser.email || "",
+    address: savedStandalone.address || authUser.address || "",
+    city: savedStandalone.city || authUser.city || "",
+    pincode: savedStandalone.pincode || authUser.pincode || "",
+    avatar: savedStandalone.avatar || authUser.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200"
+  };
+}
+
 function loadAndRenderUserProfile() {
   const prof = getUserProfile();
+
   const welcomeName = document.getElementById('homeWelcomeName');
-if (welcomeName) {
-  welcomeName.textContent = (prof.name || 'Customer').split(' ')[0];
-}
-  document.getElementById('dispName').textContent = prof.name || "Customer Name";
-  document.getElementById('dispPhone').textContent = prof.phone ? "+91 " + prof.phone : "+91 ----------";
-  document.getElementById('dispEmail').textContent = prof.email || "No email added";
-  if (prof.avatar) { document.getElementById('dispAvatar').src = prof.avatar; }
+  if (welcomeName) {
+    const cleanName = (prof.name && prof.name !== "Customer Name") ? prof.name.trim() : "Customer";
+    welcomeName.textContent = cleanName;
+  }
 
-  document.getElementById('edName').value = prof.name || '';
-  document.getElementById('edPhone').value = prof.phone || userAuth.phone || '';
-  document.getElementById('edEmail').value = prof.email || '';
+  const dispName = document.getElementById('dispName');
+  const dispPhone = document.getElementById('dispPhone');
+  const dispEmail = document.getElementById('dispEmail');
+  const dispAvatar = document.getElementById('dispAvatar');
+  const profPreview = document.getElementById('profPageAvatarPreview');
+
+  if (dispName) dispName.textContent = prof.name || "Customer Name";
+  if (dispPhone) dispPhone.textContent = prof.phone ? "+91 " + prof.phone : "+91 ----------";
+  if (dispEmail) dispEmail.textContent = prof.email || (prof.address ? prof.address : "Tap to add profile details");
+  if (dispAvatar && prof.avatar) dispAvatar.src = prof.avatar;
+  if (profPreview && prof.avatar) profPreview.src = prof.avatar;
+
+  if (document.getElementById('edName')) document.getElementById('edName').value = (prof.name && prof.name !== "Customer Name") ? prof.name : '';
+  if (document.getElementById('edPhone')) document.getElementById('edPhone').value = prof.phone || '';
+  if (document.getElementById('edEmail')) document.getElementById('edEmail').value = prof.email || '';
+  if (document.getElementById('edAddress')) document.getElementById('edAddress').value = prof.address || '';
+  if (document.getElementById('edCity')) document.getElementById('edCity').value = prof.city || '';
+  if (document.getElementById('edPincode')) document.getElementById('edPincode').value = prof.pincode || '';
 }
 
-function showProfileEditor() {
-  document.getElementById('profileViewBox').style.display = 'none';
-  document.getElementById('profileEditBox').style.display = 'block';
+function openMyProfilePage() {
+  loadAndRenderUserProfile();
+  showPage('profileDetailPage', document.getElementById('navBtnAccount'));
 }
 
-function hideProfileEditor() {
-  document.getElementById('profileEditBox').style.display = 'none';
-  document.getElementById('profileViewBox').style.display = 'block';
-}
+let isSavingProfileLock = false;
 
 function saveProfileDetails(e) {
-  e.preventDefault();
-  const name = document.getElementById('edName').value.trim();
-  const email = document.getElementById('edEmail').value.trim();
-  const avatar = document.getElementById('dispAvatar').src;
+  if (e && typeof e.preventDefault === 'function') e.preventDefault();
+  if (isSavingProfileLock) return;
+  isSavingProfileLock = true;
+  setTimeout(() => { isSavingProfileLock = false; }, 500);
 
-  const prof = { name: name, phone: userAuth.phone, email: email, avatar: avatar };
-  if (userAuth.phone && allUsersDb[userAuth.phone]) {
-    allUsersDb[userAuth.phone] = Object.assign(allUsersDb[userAuth.phone], prof);
-    localStorage.setItem('isha_registered_users', JSON.stringify(allUsersDb));
+  const nameInp = document.getElementById('edName');
+  const phoneInp = document.getElementById('edPhone');
+  const emailInp = document.getElementById('edEmail');
+  const addrInp = document.getElementById('edAddress');
+  const cityInp = document.getElementById('edCity');
+  const pinInp = document.getElementById('edPincode');
+  const prevImg = document.getElementById('profPageAvatarPreview');
+  const dispImg = document.getElementById('dispAvatar');
+
+  const name = nameInp ? nameInp.value.trim() : "";
+  const phone = phoneInp ? phoneInp.value.trim() : "";
+  const email = emailInp ? emailInp.value.trim() : "";
+  const address = addrInp ? addrInp.value.trim() : "";
+  const city = cityInp ? cityInp.value.trim() : "";
+  const pincode = pinInp ? pinInp.value.trim() : "";
+  const avatar = (prevImg && prevImg.src && prevImg.src.trim() !== '')
+    ? prevImg.src
+    : ((dispImg && dispImg.src && dispImg.src.trim() !== '')
+      ? dispImg.src
+      : "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200");
+
+  if (!name) {
+    toast("⚠️ Kripya apna Full Name daalein!");
+    if (nameInp) nameInp.focus();
+    return;
   }
+
+  const prof = { name, phone, email, address, city, pincode, avatar };
+
+  try {
+    localStorage.setItem('isha_user_profile', JSON.stringify(prof));
+  } catch (err) {
+    const lightProf = Object.assign({}, prof, { avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200" });
+    localStorage.setItem('isha_user_profile', JSON.stringify(lightProf));
+  }
+
+  const activeKey = phone || userAuth.phone;
+  if (activeKey) {
+    allUsersDb[activeKey] = Object.assign(allUsersDb[activeKey] || {}, prof);
+    try {
+      localStorage.setItem('isha_registered_users', JSON.stringify(allUsersDb));
+    } catch (err) {}
+    if (!userAuth.phone) {
+      userAuth = { loggedIn: true, phone: activeKey };
+      try { localStorage.setItem('isha_user_auth', JSON.stringify(userAuth)); } catch (err) {}
+    }
+  }
+
   syncUserDataToCloud();
   loadAndRenderUserProfile();
-  hideProfileEditor();
-  toast("✅ Profile Details Saved!");
+  toast("✅ Profile Saved! Home greeting updated.");
+  openNavDrawer();
+}
+
+function compressImageToDataUrl(dataUrl, maxWidth = 320, quality = 0.72, callback) {
+  const img = new Image();
+  img.onload = function() {
+    const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+    const w = Math.max(1, Math.round((img.width || maxWidth) * scale));
+    const h = Math.max(1, Math.round((img.height || maxWidth) * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    try {
+      callback(canvas.toDataURL('image/jpeg', quality));
+    } catch (e) {
+      callback(dataUrl);
+    }
+  };
+  img.onerror = function() {
+    callback(dataUrl);
+  };
+  img.src = dataUrl;
 }
 
 function previewProfilePic(e) {
-  const file = e.target.files[0];
+  const file = e && e.target && e.target.files && e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = function(evt) { document.getElementById('dispAvatar').src = evt.target.result; };
+  reader.onload = function(evt) {
+    const rawData = evt.target.result;
+    compressImageToDataUrl(rawData, 320, 0.72, function(compressedUrl) {
+      const prev = document.getElementById('profPageAvatarPreview');
+      const disp = document.getElementById('dispAvatar');
+      if (prev) prev.src = compressedUrl;
+      if (disp) disp.src = compressedUrl;
+    });
+  };
   reader.readAsDataURL(file);
 }
 
@@ -5253,7 +5385,7 @@ function showPage(id, navEl) {
     if (id === 'home') navEl = document.getElementById('navBtnHome');
     else if (id === 'categories') navEl = document.getElementById('navBtnCategory');
     else if (id === 'yourCart') navEl = document.getElementById('navBtnCart');
-    else if (id === 'navMenuPage' || id === 'tracking' || id === 'wishlistPage') navEl = document.getElementById('navBtnAccount');
+    else if (id === 'navMenuPage' || id === 'profileDetailPage' || id === 'tracking' || id === 'wishlistPage') navEl = document.getElementById('navBtnAccount');
   }
 
   if (navEl) {
