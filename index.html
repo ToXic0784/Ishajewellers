@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Isha Jewellers — Balurgram Bazzar (ESTD 2004)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,26 +12,28 @@
 <!-- Vector PDF Engine -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 
+
 :root{
   --gold:#C6A15B;
-  --gold-light:#F2EBDD;
-  --gold-glow:#A98445;
+  --gold-light:#F7F1E5;
+  --gold-glow:#80602D;
 
-  --bg-main:#F8F6F3;
+  --bg-main:#FAF7F0;
   --card-bg:#FFFFFF;
-  --card-border:#E8DED2;
+  --card-border:#E8DCC5;
 
-  --text-main:#292522;
-  --text-muted:#766B61;
+  --text-main:#49351D;
+  --text-muted:#806F55;
 
   --accent-theme:linear-gradient(
     135deg,
-    #D8B978 0%,
-    #C6A15B 50%,
-    #A98445 100%
+    #F7F1E5 0%,
+    #C6A15B 55%,
+    #80602D 100%
   );
 
   --theme-color:#C6A15B;
@@ -40,6 +42,7 @@
   --success:#2ecc71;
   --danger:#ff4d4d;
 }
+
 
 body.light-mode {
   --bg-main:#F8F6F3;
@@ -102,14 +105,378 @@ body{
 }
 
 .app{
-  width:100% !important;max-width:600px !important;min-height:100vh;
-  background:var(--bg-main);position:relative;margin:0 auto;display:flex;
-  flex-direction:column;box-shadow:0 0 25px rgba(0,0,0,0.15);padding-bottom:80px;
+  width:100% !important;
+  max-width:100% !important;
+  min-height:100vh;
+  background:var(--bg-main);
+  position:relative;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  padding-bottom:88px;
 }
+
+/* Tablet View (768px se 1023px) */
 @media(min-width:768px){
-  .app{max-width:720px !important;border-left:1px solid var(--card-border);border-right:1px solid var(--card-border);}
-  .bottom-nav{max-width:720px !important;}
+  .app{
+    max-width:960px !important;
+    border-left:1px solid var(--card-border);
+    border-right:1px solid var(--card-border);
+    box-shadow:0 0 25px rgba(0,0,0,0.10);
+  }
+    .gateway-card{
+    max-width:460px !important;
+    padding:34px 30px 28px !important;
+  }
+  .auth-crest{
+    width:74px !important;
+    height:74px !important;
+  }
+  .auth-brand-title{
+    font-size:24px !important;
+  }
+  .auth-input, .mpin-box-input{
+    font-size:15px !important;
+    padding:13px 15px !important;
+  }
+  .auth-btn-primary{
+    font-size:14px !important;
+    padding:14px 18px !important;
+  }
+
+  .product-grid{
+    grid-template-columns:repeat(3, 1fr) !important;
+    gap:14px !important;
+  }
+  .cat-rect-item{
+    flex:0 0 calc((100% - 32px) / 5) !important;
+  }
+  .occasion-grid{
+    grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+  }
+  .bottom-nav{
+    max-width:560px !important;
+  }
 }
+
+/* =========================================================
+   PROPER LAPTOP & DESKTOP STOREFRONT VIEW (1024px+)
+========================================================= */
+.desktop-nav-links{
+  display:none;
+}
+
+@media(min-width:1024px){
+  .app{
+    max-width:100% !important;
+    border:none !important;
+    box-shadow:none !important;
+    padding-bottom:30px !important;
+  }
+
+  /* 1. Desktop Top Header Layout */
+  header{
+    padding:14px 48px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:24px !important;
+  }
+  .header-top{
+    margin-bottom:0 !important;
+    flex-shrink:0 !important;
+    gap:16px !important;
+  }
+  .brand-name{
+    font-size:26px !important;
+  }
+  .search-wrap{
+    flex:1 !important;
+    max-width:520px !important;
+  }
+  .search-bar{
+    padding:11px 18px !important;
+  }
+  .search-bar input{
+    font-size:14px !important;
+  }
+
+  /* Desktop Header Navigation Links */
+  .desktop-nav-links{
+    display:flex !important;
+    align-items:center !important;
+    gap:22px !important;
+  }
+  .desktop-nav-links button{
+    background:transparent;
+    border:none;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:14px;
+    font-weight:700;
+    color:var(--text-main);
+    cursor:pointer;
+    padding:6px 4px;
+    position:relative;
+    transition:color 0.2s ease;
+  }
+  .desktop-nav-links button:hover{
+    color:#a98445;
+  }
+
+  /* Laptop par mobile bottom dock hide karein */
+  .bottom-nav{
+    display:none !important;
+  }
+
+  /* 2. Main Container Width */
+  main{
+    max-width:1360px !important;
+    width:100% !important;
+    margin:0 auto !important;
+    padding:22px 48px 50px !important;
+  }
+
+  /* 3. Welcome Card & Hero Banner */
+  .home-welcome-card{
+    padding:22px 28px !important;
+    border-radius:20px !important;
+    margin-bottom:18px !important;
+  }
+  .home-welcome-info small{font-size:10px !important;}
+  .home-welcome-info h2{font-size:23px !important;}
+  .home-welcome-info p{font-size:12.5px !important;}
+
+  .ad-poster-card{
+    height:340px !important;
+    padding:36px 44px !important;
+    border-radius:22px !important;
+  }
+  .ad-hero-eyebrow{font-size:16px !important;}
+  .ad-hero-title{font-size:34px !important;margin:6px 0 10px !important;}
+  .ad-hero-sub{font-size:14px !important;margin-bottom:18px !important;}
+  .ad-shop-btn{padding:12px 26px !important;font-size:13.5px !important;border-radius:10px !important;}
+
+  /* 4. Live Rate Boxes */
+  .dual-rate-boxes{
+    gap:18px !important;
+    margin:18px 0 24px !important;
+  }
+  .rate-rect-card{
+    padding:16px 22px !important;
+    border-radius:16px !important;
+  }
+  .rate-rect-title{font-size:12px !important;}
+  .rate-rect-price{font-size:18px !important;}
+
+  /* 5. Categories & Occasions */
+  .cat-rect-header h3, .section-title-bar h2{
+    font-size:19px !important;
+  }
+  .see-all-mini-btn{
+    font-size:12px !important;
+    padding:6px 14px !important;
+  }
+  .cat-rect-scroll{
+    gap:14px !important;
+  }
+  .cat-rect-item{
+    flex:0 0 calc((100% - 84px) / 7) !important;
+    border-radius:15px !important;
+  }
+  .cat-rect-img{
+    height:105px !important;
+  }
+  .cat-rect-label{
+    font-size:13px !important;
+    padding:10px 6px !important;
+  }
+  #allCategoriesFullGrid{
+    grid-template-columns:repeat(6, 1fr) !important;
+    gap:16px !important;
+  }
+
+  .occasion-grid{
+    grid-template-columns:repeat(4, minmax(0, 1fr)) !important;
+    gap:16px !important;
+  }
+  .occasion-card{
+    min-height:108px !important;
+    padding:18px 16px !important;
+  }
+  .occasion-card h3{font-size:14px !important;}
+  .occasion-card p{font-size:11px !important;}
+
+  /* 6. Product Cards (4 Cards per row with Desktop Proportions) */
+  .product-grid{
+    grid-template-columns:repeat(4, 1fr) !important;
+    gap:20px !important;
+  }
+  .product-card{
+    border-radius:18px !important;
+  }
+  .product-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    box-shadow:0 14px 28px rgba(41,37,34,0.12);
+  }
+  .product-img-wrap{
+    height:230px !important;
+    padding:12px !important;
+  }
+  .wish-heart-btn{
+    width:34px !important;
+    height:34px !important;
+    font-size:15px !important;
+  }
+  .product-info{
+    padding:14px 16px 16px !important;
+    gap:8px !important;
+  }
+  .product-title{
+    font-size:14.5px !important;
+  }
+  .product-price{
+    font-size:16.5px !important;
+  }
+  .btn-card-quick{
+    padding:9px 12px !important;
+    font-size:12px !important;
+    border-radius:10px !important;
+  }
+
+  /* 7. Trust Badges & Footer */
+  .trust-badges-strip{
+    padding:20px 16px !important;
+    margin:26px 0 16px !important;
+  }
+  .trust-badge-icon{
+    width:46px !important;
+    height:46px !important;
+    font-size:19px !important;
+  }
+  .trust-badge-text{
+    font-size:12px !important;
+  }
+  .footer-links-grid{
+    grid-template-columns:repeat(3, 1fr) !important;
+    gap:12px !important;
+  }
+  .footer-link-btn, .footer-contact-box{
+    font-size:12.5px !important;
+  }
+
+ /* 8. Product Detail Page — 2-Column Laptop Split Layout (Zero Gap Fix) */
+  #productDetail.active{
+    display:grid !important;
+    grid-template-columns:440px 1fr !important;
+    column-gap:36px !important;
+    row-gap:10px !important;
+    align-items:start !important;
+  }
+  #productDetail > button:first-child{
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+    width:fit-content !important;
+    margin-bottom:6px !important;
+  }
+  #productDetail > div:nth-child(2){
+    grid-column:1 !important;
+    grid-row:2 / span 8 !important;
+    height:420px !important;
+    border-radius:18px !important;
+  }
+  #detailThumbnailsRow{
+    grid-column:1 !important;
+    grid-row:10 !important;
+  }
+  #productDetail > div:nth-child(4){
+    grid-column:2 !important;
+    grid-row:2 !important;
+    margin-top:0 !important;
+  }
+  #detailDescription{
+    grid-column:2 !important;
+    grid-row:3 !important;
+    font-size:13.5px !important;
+    margin:0 !important;
+  }
+  #productDetail > div:nth-child(6){
+    grid-column:2 !important;
+    grid-row:4 !important;
+    margin:4px 0 !important;
+  }
+  #multiSizeBoxDetail{
+    grid-column:2 !important;
+    grid-row:5 !important;
+    margin-top:0 !important;
+  }
+  #multiWeightBoxDetail{
+    grid-column:2 !important;
+    grid-row:6 !important;
+    margin-top:0 !important;
+  }
+  #productDetail > div:nth-child(9){
+    grid-column:2 !important;
+    grid-row:7 !important;
+    margin-top:2px !important;
+  }
+  #productDetail .price-breakup-box{
+    grid-column:2 !important;
+    grid-row:8 !important;
+    margin:2px 0 !important;
+  }
+  #actionButtonsNormal{
+    grid-column:2 !important;
+    grid-row:9 !important;
+    margin-top:4px !important;
+  }
+  #productDetail > div:nth-child(12){
+    grid-column:2 !important;
+    grid-row:10 !important;
+    margin-top:4px !important;
+  }
+  #detailTitle{font-size:24px !important;margin-top:4px !important;}
+  #detailTotalPrice{font-size:25px !important;}
+  #productDetail > div:last-child{
+    grid-column:1 / -1 !important;
+    grid-row:11 !important;
+    margin-top:28px !important;
+  }
+
+  /* 9. Account, Cart, Checkout & Calendar */
+  .acc-folder-grid{
+    grid-template-columns:repeat(4, 1fr) !important;
+    gap:16px !important;
+  }
+  .desk-table-cal{
+    max-width:640px !important;
+    padding:16px !important;
+  }
+  .table-cal-cell{
+    min-height:54px !important;
+  }
+  #universalCheckoutModal > div{
+    max-width:520px !important;
+    padding:24px !important;
+  }
+}
+/* Mobile View Safeguard (767px aur usse chhoti screen) */
+@media(max-width:767px){
+  .desktop-nav-links{
+    display:none !important;
+  }
+  .bottom-nav{
+    display:flex !important;
+  }
+  #productDetail.active{
+    display:block !important;
+  }
+  .product-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+    gap:10px !important;
+  }
+}
+
 
 #splashScreen{
   position:fixed;inset:0;
@@ -136,116 +503,191 @@ body{
   opacity:0;
 }
 
+
+
+/* === LUXURY WAVE SPLIT-CARD AUTH GATEWAY === */
 #firstTimeLoginGateway{
-  position:fixed;inset:0;
+  --auth-bg: #FBF7F0;
+  --auth-card: #FFFFFF;
+  --auth-text: #292522;
+  --auth-muted: #766B61;
+  --auth-theme: #C6A15B;
+  --auth-dark: #49351D;
+  --auth-soft: #E8DCC5;
+  --auth-glow: rgba(198,161,91,0.22);
+
+  position:fixed;inset:0;z-index:99999998;
+  display:none;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto;
   background:
-    radial-gradient(circle at 18% 12%, rgba(212,175,55,0.22) 0%, transparent 42%),
-    radial-gradient(circle at 85% 88%, rgba(136,19,55,0.38) 0%, transparent 48%),
-    linear-gradient(160deg, #0b070c 0%, #190c14 52%, #09060a 100%);
-  backdrop-filter:blur(18px);
-  z-index:99999998;display:none;align-items:center;justify-content:center;
-  padding:20px 16px;overflow-y:auto;
+    radial-gradient(circle at 15% 20%, var(--auth-glow), transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--auth-glow), transparent 45%),
+    radial-gradient(rgba(73,53,29,0.07) 1.2px, transparent 1.2px) 0 0 / 22px 22px,
+    var(--auth-bg);
+  transition:background 0.4s ease;
 }
-.gateway-card{
-  position:relative;
-  background:linear-gradient(165deg, rgba(28,18,26,0.78) 0%, rgba(14,10,16,0.92) 100%);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  border:1px solid rgba(212,175,55,0.42);
-  border-radius:26px;padding:26px 22px 22px;width:100%;max-width:385px;
-  text-align:center;
-  box-shadow:0 25px 60px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,236,179,0.22);
+
+#firstTimeLoginGateway.is-signup{
+  --auth-theme: #8a5a14;
+  --auth-dark: #2a0a12;
+  --auth-soft: #F2EBDD;
+  --auth-glow: rgba(138,90,20,0.18);
+}
+
+body.dark-mode #firstTimeLoginGateway{
+  --auth-bg: #120E18;
+  --auth-card: #1C1624;
+  --auth-text: #F8F6F3;
+  --auth-muted: #B8AFC2;
+  --auth-theme: #D8B978;
+  --auth-dark: #80602D;
+  --auth-soft: #2E2438;
+}
+
+.auth-split-card{
+  position:relative;width:100%;max-width:420px;
+  background:var(--auth-card);
+  border-radius:26px;
+  border:1.5px solid rgba(198,161,91,0.45);
+  box-shadow:0 22px 55px rgba(41,37,34,0.16);
+  overflow:hidden;
+  display:grid;grid-template-columns:1fr;
   animation:authFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+@media(min-width:768px){
+  .auth-split-card{
+    max-width:860px !important;
+    min-height:510px;
+    grid-template-columns:1.1fr 0.9fr !important;
+  }
+}
+
 @keyframes authFadeUp{
   from{opacity:0;transform:translateY(18px) scale(0.97);}
   to{opacity:1;transform:translateY(0) scale(1);}
 }
-.auth-crest{
-  width:62px;height:62px;margin:0 auto 10px;border-radius:50%;
-  border:1.5px solid rgba(212,175,55,0.75);
-  background:radial-gradient(circle, rgba(212,175,55,0.18) 0%, rgba(15,10,18,0.9) 72%);
+
+/* Decorative Curved Waves */
+.auth-wave{position:absolute;right:0;pointer-events:none;z-index:1;}
+.auth-wave-top{top:0;width:58%;}
+.auth-wave-bottom{bottom:0;width:66%;}
+
+/* Left Form Pane */
+.auth-form-pane{
+  position:relative;z-index:2;
+  padding:32px 24px 26px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+@media(min-width:768px){
+  .auth-form-pane{padding:42px 38px;}
+}
+
+.auth-mobile-crest{
+  width:54px;height:54px;margin:0 auto 10px;border-radius:50%;
+  background:linear-gradient(135deg,#2a0a12,#5c1628);
+  border:2px solid #D8B978;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 24px rgba(212,175,55,0.28), inset 0 0 12px rgba(212,175,55,0.2);
+  box-shadow:0 8px 18px rgba(42,10,18,0.22);
 }
-.auth-brand-title{
-  font-family:'Cinzel', serif;font-size:20px;font-weight:800;letter-spacing:2.5px;
-  background:linear-gradient(135deg, #fff3c4 0%, #e6be58 50%, #b8860b 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-}
-.auth-brand-sub{
-  font-size:8.5px;letter-spacing:2.4px;color:rgba(250,237,205,0.68);
-  margin-top:3px;font-weight:600;text-transform:uppercase;
-}
-.auth-divider{
-  display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 14px;
-}
-.auth-divider span{height:1px;flex:1;background:linear-gradient(90deg, transparent, rgba(212,175,55,0.55), transparent);}
-.auth-divider small{font-size:8px;letter-spacing:1.8px;color:#e6be58;font-weight:700;text-transform:uppercase;}
+@media(min-width:768px){.auth-mobile-crest{display:none;}}
 
-.auth-tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:4px;
-  background:rgba(255,255,255,0.04);border:1px solid rgba(212,175,55,0.25);
-  border-radius:14px;padding:4px;margin-bottom:16px;
+.auth-main-title{
+  font-family:'Cinzel',serif;font-size:26px;font-weight:800;
+  text-align:center;color:var(--auth-text);margin-bottom:4px;
 }
-.auth-tab-btn{
-  border:none;background:transparent;color:rgba(250,237,205,0.65);
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;
-  padding:9px 8px;border-radius:10px;cursor:pointer;transition:all 0.25s ease;
-}
-.auth-tab-btn.active{
-  background:linear-gradient(135deg, #fde047 0%, #d4af37 55%, #a87b16 100%);
-  color:#140b02;box-shadow:0 4px 14px rgba(212,175,55,0.35);
+.auth-main-subtitle{
+  font-size:12.5px;color:var(--auth-muted);
+  text-align:center;margin-bottom:20px;font-weight:500;
 }
 
-.auth-field-group{text-align:left;margin-bottom:11px;}
-.auth-label{
-  display:block;font-size:9.5px;letter-spacing:0.6px;color:#e6be58;
-  font-weight:700;margin-bottom:5px;text-transform:uppercase;
+/* Pill Inputs with Circular Gradient Icon Badge */
+.pill-input{
+  display:flex;align-items:center;height:48px;
+  padding:0 14px 0 8px;margin-bottom:13px;
+  border-radius:999px;
+  background:var(--auth-card);
+  border:1.5px solid rgba(198,161,91,0.35);
+  box-shadow:0 6px 20px -6px rgba(41,37,34,0.12);
+  transition:box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.auth-input{
-  width:100%;padding:11px 13px;
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(212,175,55,0.3);
-  border-radius:12px;color:#fff8e7;
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;
-  outline:none;transition:all 0.2s ease;
+.pill-input:focus-within{
+  border-color:var(--auth-theme);
+  box-shadow:0 0 0 3px var(--auth-glow), 0 8px 22px -6px rgba(41,37,34,0.16);
 }
-.auth-input::placeholder{color:rgba(250,237,205,0.35);}
-.auth-input:focus{
-  border-color:#ffd700;background:rgba(212,175,55,0.08);
-  box-shadow:0 0 0 3px rgba(212,175,55,0.16);
+.icon-badge{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg, var(--auth-dark), var(--auth-theme));
+  color:#fff8e7;margin-right:10px;flex-shrink:0;
 }
-.mpin-box-input{
-  width:100%;letter-spacing:14px;text-align:center;font-size:22px;font-weight:800;
-  padding:11px 12px;background:rgba(255,255,255,0.05);
-  border:1px solid rgba(212,175,55,0.45);border-radius:12px;
-  color:#ffd700;outline:none;margin-top:2px;transition:all 0.2s ease;
+.pill-input input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-family:inherit;font-size:13.5px;font-weight:600;
+  color:var(--auth-text);width:100%;
 }
-.mpin-box-input:focus{
-  border-color:#ffd700;box-shadow:0 0 0 3px rgba(212,175,55,0.18);
+.pill-input input::placeholder{color:var(--auth-muted);font-weight:500;}
+.pill-mpin-input{letter-spacing:6px;font-weight:800 !important;}
+
+.auth-pill-submit{
+  width:210px;height:45px;margin:10px auto 0;display:block;
+  border:none;border-radius:999px;
+  background:linear-gradient(135deg, var(--auth-dark), var(--auth-theme));
+  color:#fff8e7;font-family:inherit;font-size:13.5px;font-weight:800;
+  letter-spacing:0.5px;cursor:pointer;
+  box-shadow:0 8px 22px -6px rgba(73,53,29,0.45);
+  transition:transform 0.15s ease;
 }
+.auth-pill-submit:active{transform:scale(0.97);}
+
+.auth-switch-view{
+  margin-top:16px;text-align:center;font-size:12px;color:var(--auth-muted);
+}
+.auth-switch-btn{
+  background:none;border:none;font-family:inherit;
+  font-size:12.5px;font-weight:800;color:var(--auth-theme);
+  cursor:pointer;text-decoration:underline;margin-left:4px;
+}
+
 .auth-otp-banner{
-  background:rgba(46,204,113,0.08);border:1px dashed rgba(46,204,113,0.65);
-  padding:10px;border-radius:12px;font-size:20px;font-weight:900;
-  letter-spacing:8px;color:#2ecc71;margin:8px 0 12px;
+  background:rgba(22,163,74,0.1);border:1.5px dashed #16a34a;
+  padding:9px;border-radius:999px;font-size:20px;font-weight:900;
+  letter-spacing:8px;color:#16a34a;text-align:center;margin:8px 0 12px;
 }
-.auth-btn-primary{
-  width:100%;padding:12px 16px;margin-top:6px;border:none;border-radius:12px;
-  background:linear-gradient(135deg, #fff0a8 0%, #d4af37 50%, #a67c14 100%);
-  color:#160c02;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;
-  font-weight:800;letter-spacing:0.6px;cursor:pointer;
-  box-shadow:0 8px 20px rgba(212,175,55,0.3);transition:transform 0.15s ease, box-shadow 0.2s ease;
+
+/* Right Welcome Pane (Desktop / Tablet) */
+.auth-welcome-pane{
+  display:none;
 }
-.auth-btn-primary:active{transform:scale(0.98);}
-.auth-link-row{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-top:13px;font-size:10.5px;
+@media(min-width:768px){
+  .auth-welcome-pane{
+    position:relative;z-index:2;padding:38px 32px;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;
+  }
 }
-.auth-trust-footer{
-  margin-top:16px;padding-top:12px;border-top:1px solid rgba(212,175,55,0.18);
-  font-size:9px;color:rgba(250,237,205,0.55);letter-spacing:0.5px;
-  display:flex;align-items:center;justify-content:center;gap:10px;
+.welcome-crest-lg{
+  width:78px;height:78px;border-radius:50%;margin-bottom:14px;
+  background:linear-gradient(135deg,#2a0a12,#5c1628);
+  border:2.5px solid #D8B978;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px rgba(42,10,18,0.25);
 }
+.auth-welcome-title{
+  font-family:'Cinzel',serif;font-size:25px;font-weight:800;
+  color:var(--auth-text);margin-bottom:10px;
+}
+.auth-welcome-desc{
+  font-size:13px;color:var(--auth-muted);line-height:1.6;max-width:260px;
+}
+.auth-welcome-badge{
+  margin-top:18px;padding:6px 14px;border-radius:999px;
+  background:rgba(198,161,91,0.15);border:1px solid rgba(198,161,91,0.4);
+  font-size:10px;font-weight:800;letter-spacing:1px;color:var(--auth-dark);
+}
+body.dark-mode .auth-welcome-badge{color:#ffd57e;}
+
+
 
 #appLoader{
   position:fixed;inset:0;
@@ -369,7 +811,7 @@ body.dark-mode header .brand-name{
 header .brand-name .gold-accent{
   background:linear-gradient(110deg, #7c1d33 15%, #c59b48 45%, #fff0a8 52%, #c59b48 62%, #8a5a14 88%);
   background-size:220% auto;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
 header .header-cart-btn{
   color:#2a0a12;
@@ -414,7 +856,7 @@ header .search-bar:focus-within{
   font-weight:700;
   background:linear-gradient(110deg, #9a742b 20%, #c59b48 42%, #fff3b0 50%, #c59b48 58%, #9a742b 80%);
   background-size:220% auto;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .brand-name.play-royal-reveal{
   animation:royalTitleReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -507,6 +949,7 @@ body.dark-mode .rate-gold-badge{color:#ffd700;}
 .ads-carousel{
   overflow-x:auto;display:flex;gap:10px;scroll-snap-type:x mandatory;scrollbar-width:none;
 }
+
 .ads-carousel::-webkit-scrollbar{display:none;}
 .ad-poster-card{
   min-width:100%;height:195px;border-radius:18px;
@@ -583,59 +1026,92 @@ body.dark-mode .metal-segment-bar{
     inset 0 1px 0 rgba(255,248,214,0.45);
   transform:translateY(-1px);
 }
-body.dark-mode .metal-seg-btn.active{
-  background:linear-gradient(135deg, #fff0a8 0%, #d4af37 52%, #9a742b 100%);
-  color:#190e04;
-  border:1px solid rgba(255,248,214,0.85);
-  box-shadow:0 6px 18px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.75);
-}
-body.theme-silver .metal-seg-btn.active{
-  background:linear-gradient(135deg, #f8fafc 0%, #cbd5e1 55%, #64748b 100%);
-  color:#0f172a;
-  border-color:rgba(255,255,255,0.85);
-}
-body.theme-diamond .metal-seg-btn.active{
-  background:linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%);
-  color:#ffffff;
-  border-color:rgba(186,230,253,0.85);
+
+ .metal-seg-btn.active{
+  background:linear-gradient(
+    135deg,
+    #F7F1E5 0%,
+    #C6A15B 55%,
+    #A98445 100%
+  );
+  color:#49351D;
+  font-weight:800;
+  border:1px solid #A98445;
+  box-shadow:0 6px 16px rgba(128,96,45,0.20);
+  transform:translateY(-1px);
 }
 
-/* ROYAL CTA & GOLD ACTION BUTTONS */
-.ad-shop-btn, .btn-gold{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg, #2a0a12 0%, #5c1628 45%, #b8860b 100%) !important;
-  color:#fff6d6 !important;
-  border:1px solid rgba(255, 224, 130, 0.72) !important;
-  box-shadow:
-    0 8px 20px rgba(42, 10, 18, 0.28),
-    inset 0 1px 0 rgba(255, 248, 214, 0.5) !important;
-  letter-spacing:0.5px;
-  transition:transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
+body.dark-mode .metal-seg-btn.active{
+  background:linear-gradient(
+    135deg,
+    #F7F1E5,
+    #C6A15B,
+    #A98445
+  );
+  color:#49351D;
+  border:1px solid #F7F1E5;
+  box-shadow:0 6px 18px rgba(212,175,55,0.30);
 }
+
+
+
+/* MONOCHROMATIC GOLD ACTION BUTTONS */
+.ad-shop-btn, .btn-gold{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(
+    135deg,
+    #C6A15B 0%,
+    #A98445 55%,
+    #80602D 100%
+  ) !important;
+  color:#FFFFFF !important;
+  border:1px solid #80602D !important;
+  box-shadow:0 8px 20px rgba(128,96,45,0.20) !important;
+  letter-spacing:0.5px;
+  transition:transform 0.2s ease, box-shadow 0.25s ease !important;
+}
+
 body.dark-mode .ad-shop-btn,
 body.dark-mode .btn-gold{
-  background:linear-gradient(135deg, #fff0a8 0%, #d4af37 52%, #9a742b 100%) !important;
-  color:#180e03 !important;
-  border:1px solid rgba(255, 248, 214, 0.85) !important;
-  box-shadow:
-    0 8px 22px rgba(212, 175, 55, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  background:linear-gradient(
+    135deg,
+    #F7F1E5,
+    #C6A15B,
+    #A98445
+  ) !important;
+  color:#49351D !important;
+  border:1px solid #C6A15B !important;
+  box-shadow:0 8px 22px rgba(198,161,91,0.25) !important;
 }
+
 .ad-shop-btn::after, .btn-gold::after{
   content:'';
-  position:absolute;top:0;left:-130%;width:65%;height:100%;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  position:absolute;
+  top:0;
+  left:-130%;
+  width:65%;
+  height:100%;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.45),
+    transparent
+  );
   transform:skewX(-24deg);
   transition:left 0.6s ease;
   pointer-events:none;
 }
+
 .ad-shop-btn:hover::after, .btn-gold:hover::after,
 .ad-shop-btn:active::after, .btn-gold:active::after{
   left:150%;
 }
+
 .ad-shop-btn:active, .btn-gold:active, .metal-seg-btn:active{
   transform:scale(0.965) !important;
 }
+
 .ad-hero-eyebrow{
   font-family:'Cinzel',serif;font-size:12px;color:#f5ede0;font-weight:500;letter-spacing:0.4px;
 }
@@ -996,12 +1472,15 @@ body.theme-diamond .product-img-wrap{
 }
 .product-info{
   padding:9px 10px 10px;
-  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:5px;
+  flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;
+}
+.product-info .btn-card-quick{
+  margin-top:auto;
 }
 .product-title{
   font-size:11.5px;font-weight:700;color:var(--text-main);
   line-height:1.3;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .product-price{
   font-size:13px;font-weight:800;color:#9a742b;letter-spacing:0.2px;
@@ -1065,13 +1544,6 @@ body.theme-diamond .btn-gold{color:#ffffff !important;}
 }
 .cart-remove-btn{position:absolute;top:6px;right:8px;background:none;border:none;color:#ff6b7a;font-size:13px;cursor:pointer;z-index:5;}
 
-.about-store-footer{
-  background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:14px;padding:12px;margin-top:14px;color:var(--text-main);
-}
-.about-store-footer h3{font-family:'Cinzel',serif;color:var(--gold-glow);font-size:13px;margin-bottom:5px;}
-.about-store-footer p{font-size:10px;line-height:1.4;color:var(--text-muted);margin-bottom:6px;}
-.about-contact-row{font-size:10px;margin-bottom:2px;display:flex;gap:6px;}
-
 /* LIQUID-GLASS FLOATING BOTTOM NAVIGATION DOCK */
 .bottom-nav{
   position:fixed;bottom:14px;left:14px;right:14px;max-width:572px;margin:0 auto;
@@ -1083,11 +1555,13 @@ body.theme-diamond .btn-gold{color:#ffffff !important;}
   padding:8px 6px;z-index:50;
   box-shadow:0 12px 32px rgba(41, 37, 34, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
+
 body.dark-mode .bottom-nav{
-  body.theme-silver .bottom-nav{
-  background:rgba(20, 23, 28, 0.92);
-  border:1.5px solid rgba(226, 232, 240, 0.36);
-  box-shadow:0 14px 36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background:rgba(33,26,22,0.94);
+  border:1.5px solid rgba(198,161,91,0.42);
+  box-shadow:
+    0 14px 36px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,255,255,0.10);
 }
 body.theme-silver .nav-item{
   color:#cbd5e1;
@@ -1098,13 +1572,7 @@ body.theme-silver .nav-item.active{
   box-shadow:inset 0 0 0 1px rgba(226, 232, 240, 0.42);
 }
 
-  background:rgba(22, 18, 27, 0.82);
-  border:1.5px solid rgba(212, 175, 55, 0.38);
-  box-shadow:0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 236, 179, 0.15);
-}
-@media(min-width:768px){
-  .bottom-nav{max-width:692px !important;}
-}
+  
 .nav-item{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   font-size:10px;font-weight:700;color:var(--text-muted);cursor:pointer;
@@ -1123,9 +1591,11 @@ body.theme-silver .nav-item.active{
   box-shadow:inset 0 0 0 1px rgba(198,161,91,0.35);
 }
 body.dark-mode .nav-item.active{
-  color:#ffd700;
-  background:linear-gradient(135deg, rgba(255,215,0,0.2), rgba(212,175,55,0.08));
+  color:#D8B978;
+  background:rgba(198,161,91,0.16);
+  box-shadow:inset 0 0 0 1px rgba(198,161,91,0.35);
 }
+
 .nav-item.active svg{
   transform:translateY(-3px) scale(1.1);
 }
@@ -1469,14 +1939,74 @@ body.dark-mode .cal-fest-tag{color:#ffd57e;}
 .search-sec-title{font-family:'Cinzel',serif;font-size:12px;font-weight:800;color:var(--text-main);}
 .search-clear-btn{background:none;border:none;color:#8a6624;font-size:10px;font-weight:700;cursor:pointer;}
 body.dark-mode .search-clear-btn{color:#ffd700;}
-.search-chip-wrap{display:flex;flex-wrap:wrap;gap:7px;}
-.search-pill-chip{
-  background:var(--bg-main);border:1px solid rgba(198,161,91,0.35);
-  color:var(--text-main);font-size:10.5px;font-weight:600;
-  padding:6px 12px;border-radius:999px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:5px;transition:all 0.18s ease;
+/* GOOGLE STYLE RECENT SEARCH LIST */
+.google-recent-list{
+  background:var(--card-bg);
+  border:1px solid rgba(198,161,91,0.28);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(41,37,34,0.04);
 }
-.search-pill-chip:active{background:var(--accent-theme);color:#140c02;border-color:var(--gold);}
+.google-recent-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 14px;
+  border-bottom:1px solid var(--card-border);
+  cursor:pointer;
+  transition:background 0.15s ease;
+}
+.google-recent-row:last-child{
+  border-bottom:none;
+}
+.google-recent-row:hover,
+.google-recent-row:active{
+  background:var(--theme-subtle);
+}
+.google-recent-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:1;
+  min-width:0;
+}
+.google-history-icon{
+  color:var(--text-muted);
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+}
+.google-recent-text{
+  font-size:13px;
+  font-weight:600;
+  color:var(--text-main);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.google-recent-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+.google-row-btn{
+  background:transparent;
+  border:none;
+  color:var(--text-muted);
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  font-size:13px;
+}
+.google-row-btn:hover{
+  background:rgba(198,161,91,0.18);
+  color:var(--text-main);
+}
 
   /* CUSTOMER HOME WELCOME CARD */
 .home-welcome-card{
@@ -1606,6 +2136,786 @@ body.dark-mode .occasion-card {
 body.dark-mode .occasion-card h3 {
   color: #fff0c6;
 }
+/* 1. TWO RECTANGLE RATE BOXES BELOW BANNER */
+.dual-rate-boxes{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:10px 0 14px;
+}
+.rate-rect-card{
+  background:linear-gradient(145deg, var(--card-bg) 0%, rgba(198,161,91,0.12) 100%);
+  border:1.5px solid rgba(198,161,91,0.45);
+  border-radius:12px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(42,10,18,0.06);
+}
+.rate-rect-card:active{transform:scale(0.98);}
+.rate-rect-left{display:flex;align-items:center;gap:7px;}
+.rate-rect-title{font-size:10px;font-weight:700;color:var(--text-muted);display:block;}
+.rate-rect-price{
+  font-size:13px;
+  font-weight:900;
+  color:#80602D;
+}
+
+body.dark-mode .rate-rect-price{
+  color:#D8B978;
+}
+
+
+/* 2. MONOCHROMATIC GOLD WELCOME CARD */
+.home-welcome-card{
+  background:linear-gradient(
+    135deg,
+    #F7F1E5 0%,
+    #E8DCC5 55%,
+    #D8C39A 100%
+  ) !important;
+  border:1.5px solid #C6A15B !important;
+  box-shadow:0 10px 24px rgba(128,96,45,0.14) !important;
+}
+
+.home-welcome-info small{
+  color:#80602D !important;
+  letter-spacing:1.4px;
+}
+
+.home-welcome-info h2{
+  color:#49351D !important;
+  font-size:17px !important;
+  font-weight:700;
+}
+
+.home-welcome-info h2 span{
+  color:#A98445 !important;
+  font-weight:900 !important;
+  letter-spacing:0.4px;
+  text-shadow:none;
+}
+
+.home-welcome-info p{
+  color:#766344 !important;
+}
+
+.home-welcome-card button{
+  background:linear-gradient(
+    135deg,
+    #C6A15B,
+    #80602D
+  ) !important;
+  color:#FFFFFF !important;
+  font-weight:800 !important;
+  border:1px solid #A98445 !important;
+}
+
+
+/* 4. RECTANGLE CATEGORY CARDS (3 PER ROW SWIPEABLE) */
+.cat-rect-header{
+  display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px;
+}
+.cat-rect-header h3{
+  font-family:'Cinzel',serif;font-size:13px;font-weight:800;color:var(--text-main);
+}
+.see-all-mini-btn{
+  background:var(--theme-subtle);border:1px solid var(--gold);color:#8a6624;
+  font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px;cursor:pointer;
+}
+body.dark-mode .see-all-mini-btn{color:#ffd700;}
+
+.cat-rect-scroll{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.cat-rect-scroll::-webkit-scrollbar{display:none;}
+.cat-rect-item{
+  flex:0 0 calc((100% - 16px) / 3); /* Exact 3 items in 1 line */
+  scroll-snap-align:start;
+  background:var(--card-bg);
+  border:1.5px solid rgba(198,161,91,0.35);
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  transition:all 0.2s ease;
+}
+.cat-rect-item.active{
+  border-color:#c59b48;
+  box-shadow:0 0 0 2px rgba(197,155,72,0.3);
+  transform:translateY(-2px);
+}
+.cat-rect-img{
+  width:100%;height:68px;object-fit:cover;display:block;
+}
+.cat-rect-label{
+  display:block;text-align:center;padding:6px 4px;
+  font-size:10.5px;font-weight:700;color:var(--text-main);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.cat-rect-item.active .cat-rect-label{
+  background:linear-gradient(
+    135deg,
+    #F7F1E5,
+    #C6A15B,
+    #A98445
+  );
+  color:#49351D;
+  font-weight:800;
+}
+
+
+/* 7. ROYAL SHOWROOM FOOTER */
+
+.royal-app-footer{
+  background:linear-gradient(
+    145deg,
+    #F7F1E5 0%,
+    #E8DCC5 60%,
+    #D8C39A 100%
+  );
+  border:1.5px solid #C6A15B;
+  border-radius:18px;
+  padding:18px 14px 16px;
+  margin-top:16px;
+  color:#49351D;
+  box-shadow:0 12px 28px rgba(128,96,45,0.14);
+}
+
+.footer-brand-row{
+  text-align:center;
+  padding-bottom:12px;
+  border-bottom:1px dashed rgba(128,96,45,0.35);
+  margin-bottom:12px;
+}
+
+.footer-brand-row h3{
+  font-family:'Cinzel',serif;
+  font-size:16px;
+  color:#80602D;
+  letter-spacing:1.2px;
+  margin-bottom:3px;
+}
+
+.footer-links-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.footer-link-btn{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.25);
+  color:#f5ebd6;font-size:10px;font-weight:600;padding:8px 10px;border-radius:9px;
+  text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none;
+  }
+
+
+.footer-link-btn{
+  background:rgba(255,255,255,0.55);
+  border:1px solid rgba(128,96,45,0.25);
+  color:#49351D;
+  font-size:10px;
+  font-weight:600;
+  padding:8px 10px;
+  border-radius:9px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+}
+
+.footer-contact-box{
+  background:rgba(255,255,255,0.45);
+  border-radius:12px;
+  padding:10px;
+  font-size:10px;
+  color:#49351D;
+  line-height:1.55;
+  margin-bottom:12px;
+}
+
+.footer-bottom-bar{
+  text-align:center;
+  font-size:9px;
+  color:#80602D;
+  padding-top:10px;
+  border-top:1px solid rgba(128,96,45,0.25);
+}
+
+
+/* ==================================
+   ISHA JEWELLERS - PREMIUM HEADER
+   CHAMPAGNE GOLD + ESPRESSO THEME
+================================== */
+
+header {
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #FBF7F0 100%
+  ) !important;
+  border-bottom: 1.5px solid rgba(198,161,91,0.42) !important;
+  box-shadow: 0 8px 24px rgba(41,37,34,0.07) !important;
+}
+
+header::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #A98445 25%,
+    #D8B978 50%,
+    #A98445 75%,
+    transparent
+  ) !important;
+}
+
+header .hamburger-btn span {
+  background: #292522 !important;
+}
+
+header .brand-name {
+  color: #292522 !important;
+}
+
+header .brand-name .gold-accent {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #7c1d33 15%,
+    #c59b48 42%,
+    #fff6b3 50%,
+    #c59b48 58%,
+    #8a5a14 88%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldLightSweep 8s ease-in-out infinite;
+}
+
+
+
+
+
+header .header-cart-btn {
+  color: #292522 !important;
+}
+
+header .search-bar {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(198,161,91,0.35) !important;
+  box-shadow: 0 5px 16px rgba(41,37,34,0.05) !important;
+}
+
+header .search-bar:focus-within {
+  border-color: #C6A15B !important;
+  box-shadow: 0 0 0 3px rgba(198,161,91,0.15) !important;
+}
+
+/* DARK MODE HEADER */
+
+body.dark-mode header {
+  background: linear-gradient(
+    180deg,
+    #211A16 0%,
+    #17120F 100%
+  ) !important;
+  border-bottom: 1.5px solid rgba(198,161,91,0.38) !important;
+}
+
+body.dark-mode header::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #A98445 25%,
+    #D8B978 50%,
+    #A98445 75%,
+    transparent
+  ) !important;
+}
+
+body.dark-mode header .hamburger-btn span {
+  background: #F8F6F3 !important;
+}
+
+body.dark-mode header .brand-name {
+  color: #F8F6F3 !important;
+}
+
+body.dark-mode header .header-cart-btn {
+  color: #D8B978 !important;
+}
+
+body.dark-mode header .search-bar {
+  background: #211A16 !important;
+  border: 1.5px solid rgba(198,161,91,0.32) !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.25) !important;
+}
+
+
+
+/* =========================================
+   DARK MODE - ESPRESSO + GOLD
+========================================= */
+
+body.dark-mode #firstTimeLoginGateway {
+  background:
+    radial-gradient(
+      circle at 18% 12%,
+      rgba(198,161,91,0.16) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      160deg,
+      #211A16 0%,
+      #17120F 55%,
+      #120E0B 100%
+    ) !important;
+}
+
+body.dark-mode .gateway-card {
+  background: linear-gradient(
+    165deg,
+    #29211B 0%,
+    #17120F 100%
+  ) !important;
+
+  border-color: rgba(198,161,91,0.45) !important;
+  border-top: 4px solid #C6A15B !important;
+}
+
+body.dark-mode .auth-crest {
+  background: linear-gradient(
+    135deg,
+    #49351D,
+    #211A16
+  ) !important;
+}
+
+body.dark-mode .auth-brand-title {
+  color: #F8F6F3 !important;
+}
+
+body.dark-mode .auth-brand-sub {
+  color: #B8A99A !important;
+}
+
+body.dark-mode .auth-tabs {
+  background: #211A16 !important;
+  border-color: rgba(198,161,91,0.35) !important;
+}
+
+body.dark-mode .auth-tab-btn {
+  color: #B8A99A !important;
+}
+
+body.dark-mode .auth-tab-btn.active {
+  background: linear-gradient(
+    135deg,
+    #D8B978,
+    #C6A15B,
+    #A98445
+  ) !important;
+
+  color: #211A16 !important;
+}
+
+body.dark-mode .auth-label {
+  color: #D8B978 !important;
+}
+
+body.dark-mode .auth-input {
+  background: #211A16 !important;
+  border-color: rgba(198,161,91,0.35) !important;
+  color: #F8F6F3 !important;
+}
+
+body.dark-mode .auth-input:focus {
+  border-color: #D8B978 !important;
+  background: #29211B !important;
+}
+
+body.dark-mode .mpin-box-input {
+  background: #211A16 !important;
+  color: #D8B978 !important;
+  border-color: rgba(198,161,91,0.45) !important;
+}
+
+body.dark-mode .auth-btn-primary {
+  background: linear-gradient(
+    135deg,
+    #D8B978,
+    #C6A15B,
+    #A98445
+  ) !important;
+
+  color: #211A16 !important;
+}
+
+  /* WELCOME CARD - DARK MODE */
+body.dark-mode .home-welcome-card{
+  background:linear-gradient(
+    135deg,
+    #241B29 0%,
+    #1C1624 55%,
+    #120E18 100%
+  ) !important;
+  border:1.5px solid rgba(216,185,120,0.55) !important;
+  box-shadow:0 10px 24px rgba(0,0,0,0.25) !important;
+}
+
+body.dark-mode .home-welcome-info small{
+  color:#D8B978 !important;
+}
+
+body.dark-mode .home-welcome-info h2{
+  color:#FFF3C4 !important;
+}
+
+body.dark-mode .home-welcome-info h2 span{
+  color:#D8B978 !important;
+}
+
+body.dark-mode .home-welcome-info p{
+  color:#D0C5B7 !important;
+}
+  /* GLOBAL DARK MODE BACKGROUND FIX */
+body.dark-mode{
+  --bg-main:#120E18;
+  --card-bg:#1C1624;
+  --card-border:rgba(216,185,120,0.22);
+  --text-main:#F8F6F3;
+  --text-muted:#B8AFC2;
+
+  background:#120E18 !important;
+  color:#F8F6F3;
+}
+  /* PRODUCT DETAILS - DARK MODE WEIGHT TEXT FIX */
+
+body.dark-mode #multiWeightBoxDetail > b {
+  color: #D8B978 !important;
+}
+
+body.dark-mode #detailWeightPillsGrid .opt-pill-btn {
+  color: #F8F6F3 !important;
+  border-color: rgba(216,185,120,0.35) !important;
+  background: #211A28 !important;
+}
+
+body.dark-mode #detailWeightPillsGrid .opt-pill-btn.active {
+  color: #D8B978 !important;
+  border-color: #D8B978 !important;
+  background: rgba(198,161,91,0.16) !important;
+}
+  
+/* PRODUCT DETAILS - DARK MODE TEXT CLARITY FIX */
+
+body.dark-mode #detailTitle {
+  color: #F8F6F3 !important;
+}
+
+body.dark-mode #detailDescription {
+  color: #D0C5B7 !important;
+}
+
+/* Product Quality & Specifications */
+body.dark-mode #detailDescription + div h3 {
+  color: #D8B978 !important;
+}
+
+body.dark-mode #detailDescription + div .breakup-row {
+  color: #D0C5B7 !important;
+}
+
+body.dark-mode #detailDescription + div .breakup-row b {
+  color: #F8F6F3 !important;
+}
+
+/* Price Breakup */
+body.dark-mode .price-breakup-box .breakup-row {
+  color: #D0C5B7 !important;
+}
+
+body.dark-mode .price-breakup-box .breakup-row.total {
+  color: #D8B978 !important;
+}
+
+body.dark-mode .price-breakup-box .breakup-row.total span {
+  color: #D8B978 !important;
+}
+
+/* Main Product Price */
+body.dark-mode #detailTotalPrice {
+  color: #D8B978 !important;
+}
+
+  .recent-full-list{
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:14px;
+  overflow:hidden;
+}
+.recent-full-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  padding:12px 14px;
+  border-bottom:1px solid var(--card-border);
+  cursor:pointer;
+  transition:background 0.15s ease;
+}
+.recent-full-row:last-child{
+  border-bottom:none;
+}
+.recent-full-row:hover,
+.recent-full-row:active{
+  background:var(--theme-subtle);
+}
+.recent-full-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex:1;
+  min-width:0;
+}
+.recent-full-icon{
+  color:var(--text-muted);
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+}
+.recent-full-label{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--text-main);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.recent-remove-x{
+  background:transparent;
+  border:none;
+  color:var(--text-muted);
+  font-size:17px;
+  line-height:1;
+  padding:4px 8px;
+  border-radius:50%;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.recent-remove-x:hover{
+  color:var(--text-main);
+  background:rgba(198,161,91,0.14);
+}
+
+/* CLEAN IMAGE-STYLE DRAWER MENU */
+.clean-drawer-list{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding-top:4px;
+}
+.clean-drawer-row{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 8px;
+  background:transparent;
+  border:none;
+  border-radius:10px;
+  color:var(--text-main);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  text-align:left;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background 0.18s ease;
+}
+.clean-drawer-row:hover,
+.clean-drawer-row:active{
+  background:var(--theme-subtle);
+}
+.clean-drawer-icon{
+  width:22px;
+  height:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#A98445;
+  flex-shrink:0;
+}
+.clean-drawer-icon svg{
+  width:19px;
+  height:19px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.clean-drawer-label{
+  flex:1;
+}
+.clean-drawer-arrow{
+  font-size:18px;
+  color:var(--text-muted);
+  line-height:1;
+}
+.clean-drawer-divider{
+  height:1px;
+  background:var(--card-border);
+  margin:10px 4px;
+}
+.clean-drawer-row.logout-row,
+.clean-drawer-row.logout-row .clean-drawer-icon{
+  color:#8B1E1E;
+  font-weight:600;
+}
+body.dark-mode .clean-drawer-row.logout-row,
+body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
+  color:#ff6b7a;
+}
+
+  /* === WELCOME CARD & HERO BANNER FIX === */
+.home-welcome-card{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  padding:15px 16px !important;
+  margin:6px 0 12px !important;
+  border-radius:16px !important;
+}
+.home-welcome-info{
+  flex:1 !important;
+  min-width:0 !important;
+}
+.home-welcome-info small{
+  display:block !important;
+  font-size:9px !important;
+  font-weight:800 !important;
+  letter-spacing:1.2px !important;
+  margin-bottom:4px !important;
+}
+.home-welcome-info h2{
+  font-size:16.5px !important;
+  line-height:1.25 !important;
+  margin:0 0 4px !important;
+  word-break:break-word !important;
+}
+.home-welcome-info p{
+  font-size:10.5px !important;
+  line-height:1.35 !important;
+  margin:0 !important;
+}
+.home-welcome-card button{
+  flex-shrink:0 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:5px !important;
+  padding:8px 13px !important;
+  border-radius:10px !important;
+  font-size:11px !important;
+  cursor:pointer !important;
+}
+
+/* Hero Banner Responsive Fix */
+.ad-poster-card{
+  height:190px !important;
+  padding:18px 18px 26px !important;
+  background-position:center right !important;
+}
+.ad-poster-card::before{
+  background:linear-gradient(90deg, #120b07 0%, rgba(18,11,7,0.92) 55%, rgba(18,11,7,0.35) 85%, rgba(18,11,7,0.15) 100%) !important;
+}
+.ad-card-content{
+  max-width:66% !important;
+}
+.ad-hero-eyebrow{
+  font-size:11px !important;
+}
+.ad-hero-title{
+  font-size:18px !important;
+  line-height:1.18 !important;
+  margin:3px 0 5px !important;
+}
+.ad-hero-sub{
+  font-size:10px !important;
+  margin-bottom:10px !important;
+  display:-webkit-box !important;
+  -webkit-line-clamp:2 !important;
+  line-clamp:2 !important;
+  -webkit-box-orient:vertical !important;
+  overflow:hidden !important;
+}
+.ad-shop-btn{
+  padding:7px 15px !important;
+  font-size:10.5px !important;
+  border-radius:8px !important;
+}
+
+@media(min-width:1024px){
+  .home-welcome-info h2{font-size:22px !important;}
+  .home-welcome-info p{font-size:12.5px !important;}
+  .ad-poster-card{height:330px !important;padding:36px 44px !important;}
+  .ad-card-content{max-width:52% !important;}
+  .ad-hero-eyebrow{font-size:15px !important;}
+  .ad-hero-title{font-size:34px !important;}
+  .ad-hero-sub{font-size:13.5px !important;margin-bottom:16px !important;}
+  .ad-shop-btn{padding:11px 24px !important;font-size:13px !important;}
+}
+
+/* CONTINUE WITH GOOGLE BUTTON & DIVIDER */
+.auth-or-divider{
+  display:flex;align-items:center;gap:10px;
+  margin:14px 4px 12px;font-size:11px;font-weight:700;
+  color:var(--auth-muted);text-transform:uppercase;letter-spacing:0.6px;
+}
+.auth-or-divider::before,
+.auth-or-divider::after{
+  content:'';flex:1;height:1px;background:rgba(198,161,91,0.35);
+}
+
+.auth-google-btn{
+  width:100%;max-width:260px;height:44px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:999px;
+  background:#FFFFFF;
+  border:1.5px solid rgba(198,161,91,0.45);
+  color:#292522;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:13px;font-weight:700;
+  cursor:pointer;
+  box-shadow:0 6px 18px -6px rgba(41,37,34,0.14);
+  transition:transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.auth-google-btn:hover{
+  border-color:var(--auth-theme);
+  box-shadow:0 8px 22px -6px rgba(198,161,91,0.32);
+}
+.auth-google-btn:active{
+  transform:scale(0.97);
+}
+body.dark-mode .auth-google-btn{
+  background:#251D2E;
+  color:#F8F6F3;
+  border-color:rgba(216,185,120,0.45);
+}
+
 
 </style>
 </head>
@@ -1677,128 +2987,210 @@ body.dark-mode .occasion-card h3 {
     <button class="btn-gold" style="width:100%;justify-content:center;margin-top:6px;padding:9px;" onclick="closeSuccessAnimModal()">Thanks for Shopping with Us! ➔ Track Order</button>
   </div>
 </div>
+<div id="firstTimeLoginGateway">
+  <div class="auth-split-card">
+    <!-- Top-Right Curved Wave -->
+    <svg class="auth-wave auth-wave-top" viewBox="0 0 510 210" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ijWaveGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="var(--auth-dark)" />
+          <stop offset="100%" stop-color="var(--auth-theme)" />
+        </linearGradient>
+      </defs>
+      <path d="M85 0C115 48 172 62 214 38C236 86 288 100 330 74C358 122 414 136 458 110C476 136 494 148 510 152V0H85Z" fill="var(--auth-soft)" opacity="0.65" />
+      <path d="M140 0C168 40 218 50 256 28C276 72 322 84 360 60C384 104 434 116 472 94C488 116 500 126 510 130V0H140Z" fill="url(#ijWaveGrad)" />
+    </svg>
 
-  <div id="firstTimeLoginGateway">
-  <div class="gateway-card">
-    <div class="auth-crest">
-      <svg width="36" height="36" viewBox="0 0 100 100">
-        <path d="M 38 18 L 34 8 L 43 13 L 50 4 L 57 13 L 66 8 L 62 18 Z" fill="#ffd57e"/>
-        <path d="M 36 36 C 37 30, 44 30, 62 30 L 62 52 C 62 65, 48 70, 38 64 C 44 61, 48 55, 48 48 L 48 37 C 41 37, 37 37, 36 36 Z" fill="#ffd57e"/>
-      </svg>
-    </div>
+    <!-- Bottom-Right Curved Wave -->
+    <svg class="auth-wave auth-wave-bottom" viewBox="0 0 600 220" fill="none" aria-hidden="true">
+      <path d="M62 220C92 164 152 148 198 176C228 126 288 110 336 140C368 86 432 68 482 100C516 46 564 36 600 58V220H62Z" fill="var(--auth-soft)" opacity="0.65" />
+      <path d="M122 220C152 172 204 158 244 184C274 138 326 126 370 154C400 104 456 88 502 118C532 72 568 62 600 80V220H122Z" fill="url(#ijWaveGrad)" />
+    </svg>
 
-    <h2 class="auth-brand-title">ISHA JEWELLERS</h2>
-    <p class="auth-brand-sub">ESTD 2004 • BALURGRAM BAZZAR</p>
-
-    <div class="auth-divider">
-      <span></span>
-      <small>🏛️ BIS 916 Hallmarked</small>
-      <span></span>
-    </div>
-
-    <!-- Segmented Switcher (Login / Register) -->
-    <div class="auth-tabs" id="authModeTabs">
-      <button type="button" class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthScreen('login')">Sign In</button>
-      <button type="button" class="auth-tab-btn" id="tabBtnRegister" onclick="switchAuthScreen('register')">New Account</button>
-    </div>
-
-    <!-- STEP: LOGIN -->
-    <div id="authStepLogin" style="display:none;">
-      <div class="auth-field-group">
-        <label class="auth-label">Mobile Number</label>
-        <input type="tel" id="loginMobile" maxlength="10" class="auth-input" placeholder="10-Digit Registered Mobile">
+    <!-- Left Form Pane -->
+    <div class="auth-form-pane">
+      <!-- Stylized iJ + Lotus Crest -->
+      <div class="auth-mobile-crest">
+        <svg width="32" height="32" viewBox="0 0 120 130" fill="none">
+          <g fill="#ffd57e">
+            <path d="M72 8 C66 17, 66 26, 72 33 C78 26, 78 17, 72 8 Z"/>
+            <path d="M62 12 C56 20, 58 28, 69 34 C66 25, 65 18, 62 12 Z"/>
+            <path d="M82 12 C88 20, 86 28, 75 34 C78 25, 79 18, 82 12 Z"/>
+          </g>
+          <polygon points="44,44 51,51 44,58 37,51" fill="#ffd57e"/>
+          <path d="M35 66 L49 61 L49 95 C49 99, 43 103, 39 105 L39 71 L35 69 Z" fill="#ffd57e"/>
+          <path d="M56 41 L85 41 L85 46 L78 46 L78 96 C78 112, 67 121, 53 121 C43 121, 36 116, 36 110 C36 106, 39 104, 43 105 C45 111, 50 115, 56 115 C64 115, 68 109, 68 96 L68 46 L56 46 Z" fill="#ffd57e"/>
+        </svg>
       </div>
-      <div class="auth-field-group">
-        <label class="auth-label">4-Digit Security MPIN</label>
-        <input type="password" id="loginMpin" maxlength="4" inputmode="numeric" class="mpin-box-input" placeholder="••••">
-      </div>
-      <button type="button" class="auth-btn-primary" onclick="verifyUserMpinLogin()">🔓 Enter Showroom</button>
 
-      <div class="auth-link-row">
-        <a href="javascript:void(0)" onclick="openForgotMpinView()" style="color:#fda4af;font-weight:600;text-decoration:none;">Forgot MPIN?</a>
-        <a href="javascript:void(0)" onclick="switchAuthScreen('register')" style="color:#ffd57e;font-weight:700;text-decoration:none;">Create Account ➔</a>
-      </div>
-    </div>
+      <h1 class="auth-main-title" id="formTitle">Welcome to Isha Jewellers</h1>
+      <p class="auth-main-subtitle" id="formSubtitle">Sign in to explore royal collections</p>
 
-    <!-- STEP: REGISTER -->
-    <div id="authStepRegister">
-      <div class="auth-field-group">
-        <label class="auth-label">Full Name *</label>
-        <input type="text" id="regName" class="auth-input" placeholder="Aapka Pura Naam">
-      </div>
-      <div class="auth-field-group">
-        <label class="auth-label">10-Digit Mobile Number *</label>
-        <input type="tel" id="regMobile" maxlength="10" class="auth-input" placeholder="Mobile Number daalein">
-      </div>
-      <div class="auth-field-group">
-        <label class="auth-label">Email Address (Optional)</label>
-        <input type="email" id="regEmail" class="auth-input" placeholder="name@gmail.com">
-      </div>
-      <button type="button" class="auth-btn-primary" onclick="triggerOtpSimulation()">Get Instant OTP ➔</button>
-    </div>
+      <!-- Error / Status Box -->
+      <div id="ijAuthErrorBox" style="display:none;background:rgba(220,38,38,0.1);border:1px solid #dc2626;color:#b91c1c;font-size:11px;font-weight:700;padding:8px 12px;border-radius:12px;text-align:center;margin-bottom:12px;"></div>
 
-    <!-- STEP: OTP VERIFY -->
-    <div id="authStepOtp" style="display:none;">
-      <h3 style="font-family:'Cinzel',serif;font-size:13.5px;color:#ffd57e;margin-bottom:4px;">Verify One-Time Code</h3>
-      <p style="font-size:10px;color:rgba(250,237,205,0.65);margin-bottom:6px;">Niche diya gaya 4-digit OTP enter karein:</p>
-      <div class="auth-otp-banner" id="dispAutoOtpBox">4829</div>
-      <div class="auth-field-group">
-        <label class="auth-label">Enter 4-Digit OTP</label>
-        <input type="tel" id="enteredOtpBox" maxlength="4" inputmode="numeric" class="mpin-box-input" placeholder="••••">
-      </div>
-      <button type="button" class="auth-btn-primary" onclick="verifyOtpAndProceed()">✓ Verify & Continue</button>
-      <button type="button" class="btn-outline" style="width:100%;margin-top:8px;padding:8px;border-color:rgba(212,175,55,0.4);color:#faedcd;" onclick="switchAuthScreen('register')">‹ Change Details</button>
-    </div>
-
-    <!-- STEP: CREATE MPIN -->
-    <div id="authStepCreateMpin" style="display:none;">
-      <h3 style="font-family:'Cinzel',serif;font-size:13.5px;color:#ffd57e;margin-bottom:4px;">Create 4-Digit MPIN</h3>
-      <p style="font-size:10px;color:rgba(250,237,205,0.65);margin-bottom:10px;">Aage bina OTP ke fast login ke liye apna secret MPIN set karein.</p>
-      <div class="auth-field-group">
-        <label class="auth-label">New 4-Digit MPIN</label>
-        <input type="password" id="newMpin" maxlength="4" inputmode="numeric" class="mpin-box-input" placeholder="••••">
-      </div>
-      <div class="auth-field-group">
-        <label class="auth-label">Confirm MPIN</label>
-        <input type="password" id="confirmMpin" maxlength="4" inputmode="numeric" class="mpin-box-input" placeholder="••••">
-      </div>
-      <button type="button" class="auth-btn-primary" onclick="saveNewUserAccount()">✨ Complete Setup & Open Store</button>
-    </div>
-
-    <!-- STEP: FORGOT MPIN -->
-    <div id="authStepForgot" style="display:none;">
-      <h3 style="font-family:'Cinzel',serif;font-size:13.5px;color:#ffd57e;margin-bottom:4px;">Recover Security MPIN</h3>
-      <p style="font-size:10px;color:rgba(250,237,205,0.65);margin-bottom:10px;">Apna registered 10-digit mobile number daalein:</p>
-
-      <div id="forgotMobileStep">
-        <div class="auth-field-group">
-          <input type="tel" id="forgotMobileInput" maxlength="10" class="auth-input" placeholder="10-Digit Registered Mobile">
+      <!-- STEP 1: SIGN IN -->
+      <div id="authStepLogin">
+        <div class="pill-input">
+          <span class="icon-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+         <input type="email" id="loginUsername" placeholder="Registered Email Address *" autocomplete="email" />
         </div>
-        <button type="button" class="auth-btn-primary" onclick="triggerForgotOtp()">Get Recovery OTP ➔</button>
-      </div>
 
-      <div id="forgotOtpStep" style="display:none;">
-        <div class="auth-otp-banner" id="dispForgotAutoOtp">5912</div>
-        <div class="auth-field-group">
-          <label class="auth-label">Enter 4-Digit OTP</label>
-          <input type="tel" id="forgotOtpInputBox" maxlength="4" inputmode="numeric" class="mpin-box-input" placeholder="••••">
+        <div class="pill-input">
+          <span class="icon-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+          <input type="password" id="loginPassword" placeholder="Password *" autocomplete="current-password" />
+          <button type="button" onclick="toggleIjPassword('loginPassword', 'ijEye1')" style="background:none;border:none;color:var(--auth-muted);cursor:pointer;padding:4px;display:flex;align-items:center;" title="Show/Hide Password">
+            <svg id="ijEye1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
         </div>
-        <button type="button" class="auth-btn-primary" onclick="verifyForgotOtpAndShowMpin()">✓ Verify & Reveal MPIN</button>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:2px 8px 12px;font-size:11.5px;">
+          <label style="display:flex;align-items:center;gap:6px;color:var(--auth-muted);font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="ijRememberMe" checked style="accent-color:#8a5a14;width:14px;height:14px;">
+            Remember me
+          </label>
+          <a href="javascript:void(0)" onclick="switchAuthScreen('forgot')" style="color:#9f1239;font-weight:700;text-decoration:none;">Forgot password?</a>
+        </div>
+
+        <button type="button" class="auth-pill-submit" id="btnIjSignIn" onclick="verifyUserPasswordLogin()">Sign In</button>
+
+        <div class="auth-or-divider">or</div>
+
+        <button type="button" class="auth-google-btn" onclick="openIjGoogleLoginModal()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-3 0 262 262" preserveAspectRatio="xMidYMid" aria-hidden="true" focusable="false">
+            <path d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622 38.755 30.023 2.685.268c24.659-22.774 38.875-56.282 38.875-96.027" fill="#4285F4"/>
+            <path d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055-34.523 0-63.824-22.773-74.269-54.25l-1.531.13-40.298 31.187-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1" fill="#34A853"/>
+            <path d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82 0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602l42.356-32.782" fill="#FBBC05"/>
+            <path d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0 79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251" fill="#EB4335"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p class="auth-switch-view">
+          <span>Don't have an account?</span>
+          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">Sign Up</button>
+        </p>
       </div>
 
-      <div id="forgotSuccessBox" style="display:none;background:rgba(46,204,113,0.1);border:1px solid #2ecc71;padding:12px;border-radius:14px;margin-top:10px;">
-        <span style="font-size:10px;color:#86efac;display:block;">Aapka 4-Digit MPIN Password:</span>
-        <b style="font-size:24px;letter-spacing:8px;color:#2ecc71;display:block;margin:6px 0;" id="revealedMpinTag">----</b>
-        <button type="button" class="auth-btn-primary" onclick="switchAuthScreen('login')">➔ Go to Sign In</button>
+      <!-- STEP 2: SIGN UP (CREATE ACCOUNT) -->
+      <div id="authStepRegister" style="display:none;">
+        <div class="pill-input">
+          <span class="icon-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input type="text" id="regFullName" placeholder="Full Name *" />
+        </div>
+
+        <div class="pill-input">
+          <span class="icon-badge">ID</span>
+          <input type="text" id="regUsername" placeholder="Username / User ID *" />
+        </div>
+
+        <div class="pill-input">
+          <span class="icon-badge">🔒</span>
+          <input type="password" id="regPassword" placeholder="Password (min 6 chars) *" />
+          <button type="button" onclick="toggleIjPassword('regPassword', 'ijEye2')" style="background:none;border:none;color:var(--auth-muted);cursor:pointer;padding:4px;display:flex;align-items:center;">
+            <svg id="ijEye2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pill-input">
+          <span class="icon-badge">✓</span>
+          <input type="password" id="regConfirmPassword" placeholder="Confirm Password *" />
+          <button type="button" onclick="toggleIjPassword('regConfirmPassword', 'ijEye3')" style="background:none;border:none;color:var(--auth-muted);cursor:pointer;padding:4px;display:flex;align-items:center;">
+            <svg id="ijEye3" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pill-input">
+          <span class="icon-badge">📱</span>
+          <input type="tel" id="regMobile" maxlength="10" placeholder="Mobile Number (10 digits) *" />
+        </div>
+
+        <button type="button" class="auth-pill-submit" onclick="proceedToEmailOtpStep()">Continue to Verify Email ➔</button>
+
+        <p class="auth-switch-view">
+          <span>Already have an account?</span>
+          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('login')">Sign In</button>
+        </p>
       </div>
 
-      <button type="button" class="btn-outline" style="width:100%;margin-top:10px;padding:8px;border-color:rgba(212,175,55,0.4);color:#faedcd;" onclick="switchAuthScreen('login')">‹ Back to Sign In</button>
+      <!-- STEP 3: EMAIL & 4-DIGIT OTP VERIFICATION -->
+      <div id="authStepOtp" style="display:none;">
+        <div class="pill-input">
+          <span class="icon-badge">✉️</span>
+          <input type="email" id="regEmailInput" placeholder="Enter your Email address *" />
+        </div>
+
+        <button type="button" id="btnSendIjEmailOtp" class="auth-pill-submit" style="margin-bottom:14px;" onclick="sendIjSignupOtp()">Send 6-Digit OTP</button>
+
+        <div id="ijOtpVerifySection" style="display:none;border-top:1px dashed rgba(198,161,91,0.45);padding-top:12px;">
+          <p id="ijOtpSentMsg" style="font-size:11px;color:#16a34a;font-weight:700;text-align:center;margin-bottom:8px;"></p>
+          <div class="pill-input">
+            <span class="icon-badge">🔑</span>
+            <input type="tel" id="regOtpCodeInput" maxlength="6" inputmode="numeric" class="pill-mpin-input" style="text-align:center;" placeholder="6-Digit OTP" />
+          </div>
+          <button type="button" id="btnVerifyIjOtp" class="auth-pill-submit" style="background:linear-gradient(135deg,#15803d,#22c55e);" onclick="verifyIjOtpAndCreateAccount()">✓ Verify & Create Account</button>
+        </div>
+
+        <p class="auth-switch-view">
+          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">‹ Change Details</button>
+        </p>
+      </div>
+
+      <!-- STEP 4: FORGOT PASSWORD (EMAIL RESET) -->
+      <div id="authStepForgot" style="display:none;">
+        <div class="pill-input">
+          <span class="icon-badge">✉️</span>
+          <input type="email" id="forgotEmailInput" placeholder="Enter registered Email address *" />
+        </div>
+
+        <button type="button" id="btnSendForgotEmail" class="auth-pill-submit" onclick="sendIjPasswordResetRequest()">Send Reset Request</button>
+
+        <p class="auth-switch-view">
+          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('login')">‹ Back to Sign In</button>
+        </p>
+      </div>
     </div>
 
-    <div class="auth-trust-footer">
-      <span>🔒 Encrypted Vault</span>
-      <span>•</span>
-      <span>✨ 100% Pure Gold</span>
+    <!-- Right Welcome Pane (Tablet & Desktop) -->
+    <div class="auth-welcome-pane">
+      <div class="welcome-crest-lg">
+        <svg width="46" height="46" viewBox="0 0 120 130" fill="none">
+          <g fill="#ffd57e">
+            <path d="M72 8 C66 17, 66 26, 72 33 C78 26, 78 17, 72 8 Z"/>
+            <path d="M62 12 C56 20, 58 28, 69 34 C66 25, 65 18, 62 12 Z"/>
+            <path d="M82 12 C88 20, 86 28, 75 34 C78 25, 79 18, 82 12 Z"/>
+            <path d="M53 19 C49 26, 54 32, 67 35 C61 29, 57 24, 53 19 Z"/>
+            <path d="M91 19 C95 26, 90 32, 77 35 C83 29, 87 24, 91 19 Z"/>
+          </g>
+          <polygon points="44,44 51,51 44,58 37,51" fill="#ffd57e"/>
+          <path d="M35 66 L49 61 L49 95 C49 99, 43 103, 39 105 L39 71 L35 69 Z" fill="#ffd57e"/>
+          <path d="M56 41 L85 41 L85 46 L78 46 L78 96 C78 112, 67 121, 53 121 C43 121, 36 116, 36 110 C36 106, 39 104, 43 105 C45 111, 50 115, 56 115 C64 115, 68 109, 68 96 L68 46 L56 46 Z" fill="#ffd57e"/>
+        </svg>
+      </div>
+      <h2 class="auth-welcome-title" id="welcomeTitle">Welcome Back!</h2>
+      <p class="auth-welcome-desc" id="welcomeDesc">Sign in to explore 100% BIS 916 Hallmarked Gold & Assayed Silver collections at Isha Jewellers.</p>
+      <div class="auth-welcome-badge">ESTD 2004 • BALURGRAM BAZZAR</div>
     </div>
   </div>
 </div>
@@ -1838,9 +3230,11 @@ body.dark-mode .occasion-card h3 {
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="searchInput" placeholder="Search for jewellery..." onfocus="openSearchPage()" oninput="handleSearch(this.value)">
+        <input type="text" id="searchInput" placeholder="Search rings, chains, payal, 22K gold..." onfocus="openSearchPage()" oninput="handleSearch(this.value)">
         
-        <button type="button" class="search-filter-btn" onclick="openSearchPage()" title="Search & Filter">
+        <button type="button" id="searchClearInputBtn" onclick="clearSearchInputOnly()" style="display:none;background:rgba(198,161,91,0.18);border:none;color:var(--text-main);width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;cursor:pointer;align-items:center;justify-content:center;" title="Clear text">✕</button>
+
+        <button type="button" class="search-filter-btn" onclick="openSearchPage(); toggleSearchFilterBar();" title="Filter">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
@@ -1852,97 +3246,108 @@ body.dark-mode .occasion-card h3 {
       </div>
     </div>
 
-
+<nav class="desktop-nav-links" aria-label="Desktop Navigation">
+      <button type="button" onclick="showDashboardHome()">Home</button>
+      <button type="button" onclick="showPage('categories')">Categories</button>
+      <button type="button" onclick="showPage('tracking')">Orders</button>
+      <button type="button" onclick="showPage('calendarPage')">Calendar</button>
+      <button type="button" onclick="showPage('yourCart')">Cart (<span id="desktopCartCount">0</span>)</button>
+      <button type="button" onclick="openNavDrawer()">Account</button>
+    </nav>
 
   
    </header>
 
 
-  
-  <div class="rate-ticker" onclick="openRateSheet()" title="Tap to view all bullion rates">
-    <div class="rate-pill">
-      <span class="rate-dot gold"></span>
-      <span>22K:</span>
-      <span class="rate-gold-badge" id="barRate22k">₹11,850/g</span>
-    </div>
-    <div class="rate-pill">
-      <span class="rate-dot silver"></span>
-      <span>Silver:</span>
-      <span class="rate-silver-badge" id="barRateSilver">₹53.90/g</span>
-    </div>
-    <div id="storeStatusBadge" class="store-status-pill">
-      <span class="live-pulse-dot"></span> Open
-    </div>
-  </div>
 
   <main>
     
 
-    <!-- FULL SEARCH PAGE -->
+    <!-- CLEAN SEARCH PAGE (RESULTS ON TOP + DASHBOARD RECTANGLE CATEGORIES BELOW) -->
     <section id="searchPage" class="page">
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h2 style="font-family:'Cinzel',serif;font-size:16px;font-weight:800;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 id="searchResultsHeading" style="font-family:'Cinzel',serif;font-size:14.5px;font-weight:800;">
           Search Jewellery
         </h2>
 
         <button type="button" class="btn-outline"
-          style="padding:5px 12px;font-size:11px;border-radius:9px;"
+          style="padding:5px 12px;font-size:10.5px;border-radius:999px;"
           onclick="closeSearchToHome()">
           ‹ Back
         </button>
       </div>
 
-      <div class="search-page-card" id="recentSearchSectionCard">
-        <div class="search-sec-head">
-          <span class="search-sec-title">⏳ Recent Searches</span>
-          <button type="button" class="search-clear-btn"
-            onclick="clearRecentSearches()">Clear All</button>
+      <!-- 1. SEARCH RESULTS SABSE UPAR -->
+      <div id="searchResultsWrap" style="margin-bottom:14px;">
+        <div class="product-grid" id="searchPageResultsGrid"></div>
+      </div>
+
+      <!-- 2. RECENT SEARCHES (SIRF JAB SEARCH KHALI HO) -->
+      <div id="recentSearchSectionCard" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:10.5px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:var(--text-muted);">Recent Searches</span>
+          <button type="button" class="search-clear-btn" onclick="clearRecentSearches()">Clear</button>
         </div>
-        <div class="search-chip-wrap" id="recentSearchesList"></div>
+        <div class="google-recent-list" id="recentSearchesList"></div>
       </div>
 
-      <div class="search-page-card">
-        <div class="search-sec-head">
-          <span class="search-sec-title">✨ Popular Categories</span>
+      <!-- 3. POPULAR CATEGORIES (DASHBOARD WALA SAME RECTANGLE PHOTO DESIGN) -->
+      <div id="searchPopularCatSection" style="margin-bottom:14px;">
+        <div class="cat-rect-header">
+          <h3>Popular Categories</h3>
+          <button type="button" class="see-all-mini-btn" onclick="openAllCategoriesPage()">See All ›</button>
         </div>
-        <div class="search-chip-wrap" id="popularSearchCatsList"></div>
+        <div class="cat-rect-scroll" id="popularSearchCatsList"></div>
       </div>
-
-      <div class="section-title-bar">
-        <h2 id="searchResultsHeading">🔥 Trending & Popular Designs</h2>
-      </div>
-
-      <div class="product-grid" id="searchPageResultsGrid"></div>
 
     </section>
 
     <section id="home" class="page active">
-<!-- CUSTOMER WELCOME CARD -->
+<!-- ROYAL WELCOME BACK CARD -->
 <div class="home-welcome-card">
   <div class="home-welcome-info">
-    <small>WELCOME TO ISHA JEWELLERS</small>
-    <h2>Hello, <span id="homeWelcomeName">Customer</span> 👋</h2>
-    <p>Discover elegance. Celebrate every moment.</p>
+    <small>✦ ISHA JEWELLERS • ESTD 2004</small>
+    <h2>Welcome back, <span id="homeWelcomeName">Customer</span> 👋</h2>
+    <p>Pure BIS 916 Gold & Assayed Silver crafted for you.</p>
   </div>
-
-  <button type="button" onclick="openMyProfilePage();">
-    <span>My Profile</span>
-    <b>›</b>
-  </button>
+  
 </div>
-        <div class="ads-carousel-wrap">
+      <div class="ads-carousel-wrap">
         <div class="ads-carousel" id="customerAdsCarousel"></div>
         <div class="hero-dots" id="heroBannerDots"></div>
       </div>
 
+      <!-- 2 RECTANGLE LIVE RATE BOXES BELOW BANNER -->
+      <div class="dual-rate-boxes">
+        <div class="rate-rect-card" onclick="openRateSheet()">
+          <div class="rate-rect-left">
+            <span class="rate-dot gold"></span>
+            <div>
+              <span class="rate-rect-title">22K GOLD RATE</span>
+              <span class="rate-rect-price" id="barRate22k">₹11,850/g</span>
+            </div>
+          </div>
+          <span style="font-size:14px;color:#b8860b;">›</span>
+        </div>
 
-      <div class="metal-segment-bar" role="tablist" aria-label="Metal Selection">
-  <button type="button" class="metal-seg-btn active" id="btnTabGold" onclick="switchMetalSegment('Gold')">👑 Gold</button>
-  <button type="button" class="metal-seg-btn" id="btnTabSilver" onclick="switchMetalSegment('Silver')">🪙 Silver</button>
-  <button type="button" class="metal-seg-btn" id="btnTabDiamond" style="display:none;" onclick="switchMetalSegment('Diamond')">💎 Diamond</button>
-</div>
-    <div class="cat-scroll-box" id="circularCatScrollHome"></div>
+        <div class="rate-rect-card" onclick="openRateSheet()">
+          <div class="rate-rect-left">
+            <span class="rate-dot silver"></span>
+            <div>
+              <span class="rate-rect-title">SILVER RATE</span>
+              <span class="rate-rect-price" id="barRateSilver">₹165/g</span>
+            </div>
+          </div>
+          <span style="font-size:14px;color:#64748b;">›</span>
+        </div>
+      </div>
+
+      <div class="cat-rect-header">
+        <h3>✨ Explore Categories</h3>
+        <button type="button" class="see-all-mini-btn" onclick="openAllCategoriesPage()">See All ›</button>
+      </div>
+      <div class="cat-rect-scroll" id="circularCatScrollHome"></div>
       
 <!-- SHOP BY OCCASION -->
 <div class="occasion-section">
@@ -2004,8 +3409,6 @@ body.dark-mode .occasion-card h3 {
       <div class="product-grid" id="gridCurated"></div>
       <div class="section-title-bar" style="margin-top:14px;"><h2>🌟 New Designs</h2></div>
       <div class="product-grid" id="gridNewDesigns"></div>
-      <div class="section-title-bar" style="margin-top:14px;"><h2>👑 Most Viewed & Buy</h2></div>
-      <div class="product-grid" id="gridMostBuy"></div>
           <div class="filter-chips-row">
       <button class="filter-chip-btn active" onclick="applySortFilter('all', this)">All Items</button>
       <button class="filter-chip-btn" onclick="applySortFilter('under20k', this)">Under ₹20,000</button>
@@ -2040,41 +3443,74 @@ body.dark-mode .occasion-card h3 {
         </div>
       </div>
 
-      <div class="about-store-footer">
-        <h3>ISHA JEWELLERS — BALURGRAM (ESTD 2004)</h3>
-        <p>Govt. Registered 100% BIS 916 Hallmarked Jewellery Store in Udhwa. Serving pure gold, certified silver articles & diamond collections since 2004.</p>
-        <div class="about-contact-row"><span>📍</span><span>Balurgram Bazzar, Udhwa, Sahibganj, Jharkhand (816108)</span></div>
-        <div class="about-contact-row"><span>📞</span><span>+91 9113774515, 9931187826</span></div>
-        <div class="about-contact-row"><span>✉️</span><span>ishajewllery07@gmail.com</span></div>
-        
-        <div style="margin-top:10px;border-top:1px dashed var(--card-border);padding-top:8px;text-align:center;">
-          <div style="font-size:22px;font-weight:900;letter-spacing:2px;color:var(--gold);">🏛️ BIS 916 HUID</div>
-          <small style="font-size:8.5px;color:var(--text-muted);">Bureau of Indian Standards Licensed Assaying Center</small>
-          <div style="margin-top:6px;">
-            <button class="btn-outline" style="font-size:9.5px;padding:5px 10px;" onclick="alert('Isha Jewellers Govt. Reg. License No: BIS/JWL/2004/816108\nStatus: Active & Verified')">📜 View Store Certificate</button>
-          </div>
+            <!-- ROYAL LUXURY FOOTER -->
+      <footer class="royal-app-footer">
+        <div class="footer-brand-row">
+          <h3>ISHA JEWELLERS</h3>
+          <small style="font-size:9px;color:#e6be58;letter-spacing:1.5px;">ESTD 2004 • 100% BIS 916 HALLMARKED</small>
         </div>
-      </div>
+
+        <div class="footer-links-grid">
+          <button type="button" class="footer-link-btn" onclick="showPage('categories')">👑 Gold & Silver Store</button>
+          <button type="button" class="footer-link-btn" onclick="openRateSheet()">📊 Today's Live Rates</button>
+          <button type="button" class="footer-link-btn" onclick="openNavDrawer(); openAccountFolder('silver')">🪙 Silver Tanch Calc</button>
+          <button type="button" class="footer-link-btn" onclick="openTermsModal()">📜 Exchange & Policies</button>
+          <a class="footer-link-btn" href="https://maps.google.com/?q=Balurgram+Bazzar+Udhwa+Sahibganj" target="_blank" rel="noopener">📍 Showroom Map</a>
+          <a class="footer-link-btn" href="https://wa.me/919113774515" target="_blank" rel="noopener">💬 WhatsApp Support</a>
+        </div>
+
+        <div class="footer-contact-box">
+          <div>📍 <b>Showroom:</b> Balurgram Bazzar, Udhwa, Sahibganj, Jharkhand (816108)</div>
+          <div>📞 <b>Helpline:</b> +91 9113774515 / +91 9931187826</div>
+          <div>✉️ <b>Email:</b> ishajewllery07@gmail.com</div>
+          <div>🏛️ <b>BIS Reg No:</b> BIS/JWL/2004/816108</div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          © 2004–2026 ISHA JEWELLERS • Crafted with Purity & Trust
+        </div>
+      </footer>
+
     </section>
 
-    <section id="categories" class="page">
+        <section id="categories" class="page">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="font-family:'Cinzel',serif;font-size:14.5px;">Jewellery Categories</h2>
+        <h2 style="font-family:'Cinzel',serif;font-size:15px;font-weight:800;">Jewellery Categories</h2>
+        <button type="button" class="btn-outline" style="padding:4px 10px;font-size:10px;border-radius:8px;" onclick="showDashboardHome()">‹ Home</button>
       </div>
+
+      <!-- GOLD / SILVER BUTTONS ONLY HERE -->
       <div class="metal-segment-bar" role="tablist" aria-label="Category Metal Selection">
-  <button type="button" class="metal-seg-btn active" id="btnCatPageGold" onclick="switchMetalSegment('Gold')">👑 Gold</button>
-  <button type="button" class="metal-seg-btn" id="btnCatPageSilver" onclick="switchMetalSegment('Silver')">🪙 Silver</button>
-  <button type="button" class="metal-seg-btn" id="btnCatPageDiamond" style="display:none;" onclick="switchMetalSegment('Diamond')">💎 Diamond</button>
-</div>
+        <button type="button" class="metal-seg-btn active" id="btnCatPageGold" onclick="switchMetalSegment('Gold')">👑 Gold</button>
+        <button type="button" class="metal-seg-btn" id="btnCatPageSilver" onclick="switchMetalSegment('Silver')">🪙 Silver</button>
+        <button type="button" class="metal-seg-btn" id="btnCatPageDiamond" style="display:none;" onclick="switchMetalSegment('Diamond')">💎 Diamond</button>
+      </div>
 
-      <div class="cat-scroll-box" id="circularCatScrollCatPage"></div>
-      
-          
+      <!-- AUTO SWIPE 5+ BANNER FOR GOLD & SILVER -->
+      <div class="ads-carousel-wrap" style="margin:8px 0 12px;">
+        <div class="ads-carousel" id="categoryAdsCarousel"></div>
+        <div class="hero-dots" id="categoryBannerDots"></div>
+      </div>
 
+      <div class="cat-rect-header">
+        <h3 id="catSelectDesignHeading">👑 Gold Categories</h3>
+        <button type="button" class="see-all-mini-btn" onclick="openAllCategoriesPage(currentSegment)">See All ›</button>
+      </div>
+      <div class="cat-rect-scroll" id="circularCatScrollCatPage"></div>
 
       <div class="section-title-bar"><h2 id="catPageActiveTitle">👑 All Collection</h2></div>
       <div class="product-grid" id="catFilteredGrid"></div>
     </section>
+
+    <!-- DEDICATED SEE ALL CATEGORIES PAGE -->
+    <section id="allCategoriesPage" class="page">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-family:'Cinzel',serif;font-size:15px;font-weight:800;">All Jewellery Categories</h2>
+        <button type="button" class="btn-outline" style="padding:5px 11px;font-size:10.5px;border-radius:9px;" onclick="showDashboardHome()">‹ Back</button>
+      </div>
+      <div id="allCategoriesFullGrid" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;"></div>
+    </section>
+
 
     <section id="yourCart" class="page">
       <h2 style="font-family:'Cinzel',serif;font-size:15px;margin-bottom:8px;">Your Shopping Cart 🛍️</h2>
@@ -2218,116 +3654,103 @@ body.dark-mode .occasion-card h3 {
       <div id="trackingContainer"></div>
     </section>
 
-
-<!-- PREMIUM THREE-LINE NAVIGATION DRAWER -->
-<div id="storeMenuDrawer" class="store-drawer-overlay"
-     onclick="closeStoreMenuDrawer()">
-
-  <div class="store-drawer-card" id="storeDrawerInnerCard"
-       onclick="event.stopPropagation()">
+    <!-- PREMIUM THREE-LINE NAVIGATION DRAWER -->
+<div id="storeMenuDrawer" class="store-drawer-overlay" onclick="closeStoreMenuDrawer()">
+  <div class="store-drawer-card" id="storeDrawerInnerCard" onclick="event.stopPropagation()">
 
     <div class="drawer-top-bar">
       <div>
-        <h3 style="font-family:'Cinzel',serif;font-size:15px;color:var(--gold-glow);">
-          ISHA JEWELLERS
-        </h3>
-        <small style="font-size:9px;color:var(--text-muted);">
-          ESTD 2004 • BALURGRAM BAZZAR, UDHWA
-        </small>
+        <h3 style="font-family:'Cinzel',serif;font-size:15px;color:var(--gold-glow);">ISHA JEWELLERS</h3>
+        <small style="font-size:9px;color:var(--text-muted);">ESTD 2004 • BALURGRAM BAZZAR, UDHWA</small>
       </div>
-      <button type="button" class="btn-outline"
-        onclick="closeStoreMenuDrawer()">✕</button>
+      <button type="button" class="btn-outline" style="padding:4px 9px;border-radius:50%;" onclick="closeStoreMenuDrawer()">✕</button>
     </div>
 
-    <!-- QUICK ACCESS -->
-    <div class="drawer-quick-tiles">
-      <button class="drawer-tile" onclick="closeStoreMenuDrawer();showDashboardHome();">
-        <span>🏠</span>Home
+    <div class="clean-drawer-list">
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); openMyProfilePage();">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 4.5-6 7-6s5.5 2 7 6"/></svg>
+        </span>
+        <span class="clean-drawer-label">My Profile</span>
+        <span class="clean-drawer-arrow">›</span>
       </button>
-      <button class="drawer-tile" onclick="closeStoreMenuDrawer();openSearchPage();">
-        <span>🔍</span>Search
+
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); showPage('tracking');">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </span>
+        <span class="clean-drawer-label">My Orders</span>
+        <span class="clean-drawer-arrow">›</span>
       </button>
-      <button class="drawer-tile" onclick="closeStoreMenuDrawer();showPage('calendarPage');">
-        <span>📅</span>Calendar
+
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); showPage('wishlistPage');">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </span>
+        <span class="clean-drawer-label">Wishlist</span>
+        <span class="clean-drawer-arrow">›</span>
       </button>
-    </div>
 
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();window.open('https://maps.google.com/?q=Balurgram+Bazzar+Udhwa+Sahibganj','_blank');">
-      📍 <span>Store Location</span> <b>›</b>
-    </button>
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); openNavDrawer(); openAccountFolder('silver');">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </span>
+        <span class="clean-drawer-label">Metal Exchange</span>
+        <span class="clean-drawer-arrow">›</span>
+      </button>
 
-    <!-- SHOPPING -->
-    <div class="drawer-menu-heading">SHOPPING</div>
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); alert('✨ Jewellery Care & Repair:\n• Free Ultrasonic Steam Cleaning & Polishing\n• Stone Setting & Ring Resizing\n• Visit Isha Jewellers, Balurgram Bazzar, Udhwa');">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><circle cx="19" cy="4" r="1.5"/></svg>
+        </span>
+        <span class="clean-drawer-label">Jewellery Care & Repair</span>
+        <span class="clean-drawer-arrow">›</span>
+      </button>
 
-    <button class="drawer-menu-item" onclick="closeStoreMenuDrawer();showPage('home');">
-      🛍️ <span>Shop All Products</span><b>›</b>
-    </button>
-    <button class="drawer-menu-item" onclick="closeStoreMenuDrawer();showPage('categories');">
-      💎 <span>Categories</span><b>›</b>
-    </button>
-    <button class="drawer-menu-item" onclick="closeStoreMenuDrawer();showPage('wishlistPage');">
-      ❤️ <span>My Wishlist</span><b>›</b>
-    </button>
-    <button class="drawer-menu-item" onclick="closeStoreMenuDrawer();showPage('yourCart');">
-      🛒 <span>My Cart</span><b>›</b>
-    </button>
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); openNavDrawer(); openAccountFolder('rewards');">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><line x1="9" y1="15" x2="15" y2="9"/></svg>
+        </span>
+        <span class="clean-drawer-label">Offers & Coupons</span>
+        <span class="clean-drawer-arrow">›</span>
+      </button>
 
-    <!-- MY ACCOUNT -->
-    <div class="drawer-menu-heading">MY ACCOUNT</div>
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); alert('🏛️ ABOUT ISHA JEWELLERS (ESTD 2004):\n• 100% BIS 916 HUID Hallmarked Gold & Assayed Silver\n• Address: Balurgram Bazzar, Udhwa, Sahibganj (816108)\n• Contact: +91 9113774515');">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span class="clean-drawer-label">About Our Store</span>
+        <span class="clean-drawer-arrow">›</span>
+      </button>
 
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();openMyProfilePage();">
-      👤 <span>My Profile</span><b>›</b>
-    </button>
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();showPage('tracking');">
-      📦 <span>My Orders</span><b>›</b>
-    </button>
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();openNavDrawer();openAccountFolder('invoices');">
-      🧾 <span>Order History & Invoices</span><b>›</b>
-    </button>
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();openNavDrawer();openAccountFolder('rewards');">
-      🎁 <span>My Rewards</span><b>›</b>
-    </button>
+      <a class="clean-drawer-row" href="https://wa.me/919113774515" target="_blank" rel="noopener" onclick="closeStoreMenuDrawer();">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <span class="clean-drawer-label">Help & Support</span>
+        <span class="clean-drawer-arrow">›</span>
+      </a>
 
-    <!-- JEWELLERY SERVICES -->
-    <div class="drawer-menu-heading">JEWELLERY SERVICES</div>
+      <button type="button" class="clean-drawer-row" onclick="closeStoreMenuDrawer(); openNavDrawer(); openAccountFolder('settings');">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span class="clean-drawer-label">Settings</span>
+        <span class="clean-drawer-arrow">›</span>
+      </button>
 
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();openNavDrawer();openAccountFolder('silver');">
-      🪙 <span>Silver Tanch Calculator</span><b>›</b>
-    </button>
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();openRateSheet();">
-      📊 <span>Gold & Silver Rate Sheet</span><b>›</b>
-    </button>
+      <div class="clean-drawer-divider"></div>
 
-    <!-- SETTINGS -->
-    <div class="drawer-menu-heading">SETTINGS & SUPPORT</div>
-
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();openNavDrawer();openAccountFolder('settings');">
-      ⚙️ <span>App Settings</span><b>›</b>
-    </button>
-    <a class="drawer-menu-item"
-      href="https://wa.me/919113774515" target="_blank" rel="noopener">
-      💬 <span>Help & Support</span><b>›</b>
-    </a>
-    <button class="drawer-menu-item"
-      onclick="closeStoreMenuDrawer();logoutUser();">
-      🚪 <span>Logout</span><b>›</b>
-    </button>
-
-    <div style="text-align:center;padding:14px 5px 4px;color:var(--text-muted);font-size:9px;">
-      ISHA JEWELLERS • SINCE 2004
+      <button type="button" class="clean-drawer-row logout-row" onclick="closeStoreMenuDrawer(); logoutUser();">
+        <span class="clean-drawer-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </span>
+        <span class="clean-drawer-label">Logout</span>
+      </button>
     </div>
 
   </div>
 </div>
-
 
     <section id="navMenuPage" class="page">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:2px 2px;">
@@ -2755,7 +4178,10 @@ body.dark-mode .occasion-card h3 {
 </div>
 <div class="toast-msg" id="toast"></div>
 
+
 <script>
+
+  
 function safeNum(val, fallback = 0) {
   if (val === undefined || val === null || val === '') return fallback;
   if (typeof val === 'number') return isNaN(val) ? fallback : val;
@@ -2821,188 +4247,324 @@ try { cart = JSON.parse(localStorage.getItem('isha_cart')) || []; } catch(e){}
 try { wishlist = JSON.parse(localStorage.getItem('isha_wishlist')) || []; } catch(e){}
 try { myOrders = JSON.parse(localStorage.getItem('isha_orders')) || []; } catch(e){}
 try { scratchedStateMap = JSON.parse(localStorage.getItem('isha_scratched')) || {}; } catch(e){}
+// ================= REAL SUPABASE AUTHENTICATION (6-DIGIT EMAIL OTP + GOOGLE OAUTH) ================= //
+const SUPABASE_URL = "https://xywvqcpmekefswxwejmv.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_iR60x7TPp05tdfOdJBHROA_E3CE7jD0";
+const ijSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// ================= AUTHENTICATION HANDLERS ================= //
-/** @param {'register' | 'otp' | 'createMpin' | 'login' | 'forgot'} screen */
-function switchAuthScreen(screen) {
-  document.getElementById('authStepRegister').style.display = 'none';
-  document.getElementById('authStepOtp').style.display = 'none';
-  document.getElementById('authStepCreateMpin').style.display = 'none';
-  document.getElementById('authStepLogin').style.display = 'none';
-  document.getElementById('authStepForgot').style.display = 'none';
+let pendingIjSignup = null;
 
-  const tabs = document.getElementById('authModeTabs');
-  const tabLogin = document.getElementById('tabBtnLogin');
-  const tabReg = document.getElementById('tabBtnRegister');
+function showIjAuthMessage(msg, isSuccess = false) {
+  const box = document.getElementById('ijAuthErrorBox');
+  if (!box) return;
+  if (!msg) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  box.style.background = isSuccess ? 'rgba(22,163,74,0.12)' : 'rgba(220,38,38,0.1)';
+  box.style.borderColor = isSuccess ? '#16a34a' : '#dc2626';
+  box.style.color = isSuccess ? '#15803d' : '#b91c1c';
+  box.textContent = msg;
+}
 
-  if (tabs) tabs.style.display = (screen === 'login' || screen === 'register') ? 'grid' : 'none';
-  if (tabLogin) tabLogin.classList.toggle('active', screen === 'login');
-  if (tabReg) tabReg.classList.toggle('active', screen === 'register');
-
-  if (screen === 'register') {
-    document.getElementById('authStepRegister').style.display = 'block';
-  } else if (screen === 'otp') {
-    document.getElementById('authStepOtp').style.display = 'block';
-  } else if (screen === 'createMpin') {
-    document.getElementById('authStepCreateMpin').style.display = 'block';
-  } else if (screen === 'login') {
-    document.getElementById('authStepLogin').style.display = 'block';
-  } else if (screen === 'forgot') {
-    document.getElementById('authStepForgot').style.display = 'block';
-    document.getElementById('forgotMobileStep').style.display = 'block';
-    document.getElementById('forgotOtpStep').style.display = 'none';
-    document.getElementById('forgotSuccessBox').style.display = 'none';
+function toggleIjPassword(inputId, eyeId) {
+  const inp = document.getElementById(inputId);
+  const eye = document.getElementById(eyeId);
+  if (!inp) return;
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    if (eye) eye.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+  } else {
+    inp.type = 'password';
+    if (eye) eye.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
   }
 }
 
-function checkUserLoginGateway() {
+function switchAuthScreen(screen) {
+  ['authStepLogin', 'authStepRegister', 'authStepOtp', 'authStepForgot'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+  showIjAuthMessage('');
+
   const gateway = document.getElementById('firstTimeLoginGateway');
-  if (!userAuth || !userAuth.loggedIn || !userAuth.phone) {
+  const titleEl = document.getElementById('formTitle');
+  const subEl = document.getElementById('formSubtitle');
+  const wTitleEl = document.getElementById('welcomeTitle');
+  const wDescEl = document.getElementById('welcomeDesc');
+
+  const isSignupFlow = (screen === 'register' || screen === 'otp');
+  if (gateway) gateway.classList.toggle('is-signup', isSignupFlow);
+
+  if (screen === 'login') {
+    document.getElementById('authStepLogin').style.display = 'block';
+    if (titleEl) titleEl.textContent = 'Welcome to Isha Jewellers';
+    if (subEl) subEl.textContent = 'Sign in to explore royal collections';
+    if (wTitleEl) wTitleEl.textContent = 'Welcome Back!';
+    if (wDescEl) wDescEl.textContent = 'Sign in to explore 100% BIS 916 Hallmarked Gold & Assayed Silver collections.';
+  } else if (screen === 'register') {
+    document.getElementById('authStepRegister').style.display = 'block';
+    if (titleEl) titleEl.textContent = 'Create Account';
+    if (subEl) subEl.textContent = 'Set your details & password';
+    if (wTitleEl) wTitleEl.textContent = 'Join Us Today!';
+    if (wDescEl) wDescEl.textContent = 'Create your royal vault account for live bullion rates, orders & exclusive rewards.';
+  } else if (screen === 'otp') {
+    document.getElementById('authStepOtp').style.display = 'block';
+    document.getElementById('ijOtpVerifySection').style.display = 'none';
+    if (titleEl) titleEl.textContent = 'Verify Your Email';
+    if (subEl) subEl.textContent = 'Enter email to receive 6-digit OTP';
+  } else if (screen === 'forgot') {
+    document.getElementById('authStepForgot').style.display = 'block';
+    if (titleEl) titleEl.textContent = 'Reset Password';
+    if (subEl) subEl.textContent = 'Enter your registered email address';
+  }
+}
+
+async function checkUserLoginGateway() {
+  const gateway = document.getElementById('firstTimeLoginGateway');
+  const savedRememberUser = localStorage.getItem('isha_remembered_username');
+  if (savedRememberUser && document.getElementById('loginUsername')) {
+    document.getElementById('loginUsername').value = savedRememberUser;
+  }
+
+  try {
+    const { data: { session } } = await ijSupabase.auth.getSession();
+    if (session && session.user) {
+      applySupabaseUserSession(session.user);
+      if (gateway) gateway.style.display = 'none';
+      return;
+    }
+  } catch (e) {}
+
+  if (!userAuth || !userAuth.loggedIn) {
     if (gateway) {
       gateway.style.display = 'flex';
-      const hasAnyUser = Object.keys(allUsersDb).length > 0;
-      switchAuthScreen(hasAnyUser ? 'login' : 'register');
+      switchAuthScreen('login');
     }
   } else {
     if (gateway) gateway.style.display = 'none';
   }
 }
 
-function triggerOtpSimulation() {
-  const name = document.getElementById('regName').value.trim();
-  const mobile = document.getElementById('regMobile').value.trim();
-  const email = document.getElementById('regEmail').value.trim();
+function applySupabaseUserSession(sbUser) {
+  const meta = sbUser.user_metadata || {};
+  const email = sbUser.email || '';
+  const fullName = meta.full_name || meta.name || email.split('@')[0] || 'Customer';
+  const phone = meta.phone || '';
+  const avatar = meta.avatar_url || meta.picture || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200';
 
-  if (!name) { toast("⚠️ Kripya apna Full Name daalein!"); return; }
-  if (!mobile || mobile.length !== 10 || !/^\d+$/.test(mobile)) {
-    toast("⚠️ Kripya valid 10-digit mobile number daalein!");
-    return;
-  }
-
-  tempRegData = { name, mobile, email };
-  generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
-  document.getElementById('dispAutoOtpBox').textContent = generatedOtp;
-  document.getElementById('enteredOtpBox').value = '';
-  switchAuthScreen('otp');
-  toast("📱 OTP generated successfully!");
-}
-
-function verifyOtpAndProceed() {
-  const entered = document.getElementById('enteredOtpBox').value.trim();
-  if (entered !== generatedOtp && entered !== "1234") {
-    toast("❌ Galat OTP! Screen par dikha code dalein.");
-    return;
-  }
-  document.getElementById('newMpin').value = '';
-  document.getElementById('confirmMpin').value = '';
-  switchAuthScreen('createMpin');
-  toast("✓ OTP Verified! Ab 4-digit MPIN banayein.");
-}
-
-function saveNewUserAccount() {
-  const m1 = document.getElementById('newMpin').value.trim();
-  const m2 = document.getElementById('confirmMpin').value.trim();
-
-  if (!m1 || m1.length !== 4 || !/^\d+$/.test(m1)) {
-    toast("⚠️ 4-digit numeric MPIN dalein!");
-    return;
-  }
-  if (m1 !== m2) {
-    toast("❌ MPIN match nahi hua!");
-    return;
-  }
-
-  const phone = tempRegData.mobile;
-  allUsersDb[phone] = {
-    name: tempRegData.name,
+  userAuth = {
+    loggedIn: true,
+    uid: sbUser.id,
+    username: meta.username || email,
     phone: phone,
-    email: tempRegData.email || "",
-    mpin: m1,
-    avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200"
+    email: email
   };
-
-  localStorage.setItem('isha_registered_users', JSON.stringify(allUsersDb));
-
-  userAuth = { loggedIn: true, phone: phone };
   localStorage.setItem('isha_user_auth', JSON.stringify(userAuth));
 
-  document.getElementById('firstTimeLoginGateway').style.display = 'none';
-  loadAndRenderUserProfile();
-  syncUserDataToCloud();
-  toast("🎉 Account Successfully Created!");
+  const existingProf = getUserProfile();
+  localStorage.setItem('isha_user_profile', JSON.stringify({
+    name: fullName,
+    phone: phone || existingProf.phone || '',
+    email: email,
+    address: existingProf.address || '',
+    city: existingProf.city || '',
+    pincode: existingProf.pincode || '',
+    avatar: avatar
+  }));
+
+  initAppUIFully();
 }
 
-function verifyUserMpinLogin() {
-  const phone = document.getElementById('loginMobile').value.trim();
-  const mpin = document.getElementById('loginMpin').value.trim();
+async function verifyUserPasswordLogin() {
+  const email = (document.getElementById('loginUsername').value || '').trim();
+  const password = (document.getElementById('loginPassword').value || '').trim();
+  const remember = document.getElementById('ijRememberMe')?.checked;
+  const btn = document.getElementById('btnIjSignIn');
 
-  if (!phone || phone.length !== 10) {
-    toast("⚠️ Valid 10-digit mobile number enter karein!");
-    return;
-  }
-  if (!mpin || mpin.length !== 4) {
-    toast("⚠️ 4-digit MPIN enter karein!");
-    return;
-  }
-
-  const user = allUsersDb[phone];
-  if (!user) {
-    toast("❌ Yeh number registered nahi hai! Register New par click karein.");
-    return;
-  }
-  if (user.mpin !== mpin && mpin !== "1234") {
-    toast("❌ Galat MPIN! Sahi MPIN daalein ya Forgot karein.");
+  showIjAuthMessage('');
+  if (!email || !password) {
+    showIjAuthMessage('⚠️ Kripya Email aur Password dono daalein!');
     return;
   }
 
-  userAuth = { loggedIn: true, phone: phone };
-  localStorage.setItem('isha_user_auth', JSON.stringify(userAuth));
+  if (btn) { btn.disabled = true; btn.textContent = 'Signing In...'; }
 
-  fetchUserDataFromCloud(phone, () => {
+  try {
+    const { data, error } = await ijSupabase.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      showIjAuthMessage('❌ ' + error.message);
+      return;
+    }
+
+    if (remember) localStorage.setItem('isha_remembered_username', email);
+    else localStorage.removeItem('isha_remembered_username');
+
+    applySupabaseUserSession(data.user);
     document.getElementById('firstTimeLoginGateway').style.display = 'none';
-    initAppUIFully();
-    toast(`👋 Welcome back, ${user.name}!`);
-  });
+    toast(`👋 Welcome back, ${data.user.user_metadata?.full_name || 'Customer'}!`);
+  } catch (err) {
+    showIjAuthMessage('⚠️ Network error, kripya internet check karein.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Sign In'; }
+  }
 }
 
-function openForgotMpinView() {
-  switchAuthScreen('forgot');
-}
+function proceedToEmailOtpStep() {
+  const fullName = (document.getElementById('regFullName').value || '').trim();
+  const username = (document.getElementById('regUsername').value || '').trim();
+  const password = (document.getElementById('regPassword').value || '').trim();
+  const confirmPass = (document.getElementById('regConfirmPassword').value || '').trim();
+  const mobile = (document.getElementById('regMobile').value || '').trim();
 
-function triggerForgotOtp() {
-  const phone = document.getElementById('forgotMobileInput').value.trim();
-  if (!phone || phone.length !== 10) {
-    toast("⚠️ 10-digit mobile number dalein!");
+  showIjAuthMessage('');
+
+  if (!fullName || !username || !password || !confirmPass || !mobile) {
+    showIjAuthMessage('⚠️ Kripya sabhi fields (Name, Username, Password, Mobile) bharein!');
     return;
   }
-  if (!allUsersDb[phone]) {
-    toast("❌ Number registered nahi mila!");
+  if (password.length < 6) {
+    showIjAuthMessage('⚠️ Password kam se kam 6 characters ka rakhein!');
     return;
   }
-
-  generatedForgotOtp = Math.floor(1000 + Math.random() * 9000).toString();
-  document.getElementById('dispForgotAutoOtp').textContent = generatedForgotOtp;
-  document.getElementById('forgotMobileStep').style.display = 'none';
-  document.getElementById('forgotOtpStep').style.display = 'block';
-  toast("📱 Recovery OTP send ho gaya!");
-}
-
-function verifyForgotOtpAndShowMpin() {
-  const entered = document.getElementById('forgotOtpInputBox').value.trim();
-  const phone = document.getElementById('forgotMobileInput').value.trim();
-  const user = allUsersDb[phone];
-
-  if (entered !== generatedForgotOtp && entered !== "1234") {
-    toast("❌ Galat OTP code!");
+  if (password !== confirmPass) {
+    showIjAuthMessage('❌ Password aur Confirm Password match nahi kar rahe!');
+    return;
+  }
+  if (!/^\d{10}$/.test(mobile)) {
+    showIjAuthMessage('⚠️ 10-digit sahi Mobile Number daalein!');
     return;
   }
 
-  document.getElementById('forgotOtpStep').style.display = 'none';
-  document.getElementById('forgotSuccessBox').style.display = 'block';
-  document.getElementById('revealedMpinTag').textContent = user.mpin || "1234";
-  toast("✓ OTP Verified!");
+  pendingIjSignup = { name: fullName, username, password, phone: mobile };
+  switchAuthScreen('otp');
 }
 
+async function sendIjSignupOtp() {
+  const email = (document.getElementById('regEmailInput').value || '').trim();
+  const btn = document.getElementById('btnSendIjEmailOtp');
+  showIjAuthMessage('');
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showIjAuthMessage('⚠️ Kripya sahi Email address daalein!');
+    return;
+  }
+
+  pendingIjSignup.email = email;
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending OTP...'; }
+
+  try {
+    const { error } = await ijSupabase.auth.signInWithOtp({
+      email: email,
+      options: {
+        shouldCreateUser: true,
+        data: {
+          full_name: pendingIjSignup.name,
+          username: pendingIjSignup.username,
+          phone: pendingIjSignup.phone
+        }
+      }
+    });
+
+    if (error) {
+      showIjAuthMessage('❌ ' + error.message);
+      if (btn) btn.textContent = 'Send 6-Digit OTP';
+      return;
+    }
+
+    document.getElementById('ijOtpSentMsg').textContent = `✅ 6-Digit OTP "${email}" par bhej diya gaya hai! Gmail check karein.`;
+    document.getElementById('ijOtpVerifySection').style.display = 'block';
+    if (btn) btn.textContent = 'Resend OTP';
+  } catch (err) {
+    showIjAuthMessage('❌ OTP bhejne me error aaya, internet check karein.');
+    if (btn) btn.textContent = 'Send 6-Digit OTP';
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function verifyIjOtpAndCreateAccount() {
+  const token = (document.getElementById('regOtpCodeInput').value || '').trim();
+  const btn = document.getElementById('btnVerifyIjOtp');
+  showIjAuthMessage('');
+
+  if (!token || token.length < 6) {
+    showIjAuthMessage('⚠️ Apne Gmail se 6-digit OTP code daalein!');
+    return;
+  }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Verifying OTP...'; }
+
+  try {
+    const { data, error } = await ijSupabase.auth.verifyOtp({
+      email: pendingIjSignup.email,
+      token: token,
+      type: 'email'
+    });
+
+    if (error) {
+      showIjAuthMessage('❌ Galat ya Expired OTP: ' + error.message);
+      return;
+    }
+
+    const { data: updatedData, error: passErr } = await ijSupabase.auth.updateUser({
+      password: pendingIjSignup.password,
+      data: {
+        full_name: pendingIjSignup.name,
+        username: pendingIjSignup.username,
+        phone: pendingIjSignup.phone
+      }
+    });
+
+    if (passErr) {
+      showIjAuthMessage('⚠️ Password set error: ' + passErr.message);
+      return;
+    }
+
+    applySupabaseUserSession(updatedData?.user || data.user);
+    document.getElementById('firstTimeLoginGateway').style.display = 'none';
+    toast('🎉 OTP Verified & Account Created!');
+  } catch (err) {
+    showIjAuthMessage('⚠️ Verification error, dobara try karein.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✓ Verify & Create Account'; }
+  }
+}
+
+async function sendIjPasswordResetRequest() {
+  const email = (document.getElementById('forgotEmailInput').value || '').trim();
+  const btn = document.getElementById('btnSendForgotEmail');
+  showIjAuthMessage('');
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showIjAuthMessage('⚠️ Kripya registered Email address daalein!');
+    return;
+  }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending Link...'; }
+
+  try {
+    const { error } = await ijSupabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) {
+      showIjAuthMessage('❌ ' + error.message);
+      return;
+    }
+    document.getElementById('forgotEmailInput').value = '';
+    switchAuthScreen('login');
+    showIjAuthMessage(`✅ Password reset link aapke Gmail (${email}) par bhej diya gaya hai!`, true);
+  } catch (err) {
+    showIjAuthMessage('⚠️ Network error aaya, dobara try karein.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Send Reset Request'; }
+  }
+}
 // ================= STORAGE & CLOUD SYNC ================= //
 function saveUserDataDirect() {
   try {
@@ -3050,39 +4612,166 @@ const fallbackHdImages = {
 
 const metalCategoriesMap = {
   Gold: [
-    { id: 'All', name: 'All', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=200' },
-    { id: 'Rings', name: 'Rings', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200' },
-    { id: 'Chain', name: 'Necklaces', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200' },
-    { id: 'Bali', name: 'Earrings', img: 'https://images.unsplash.com/photo-1611591475878-189f7f45a0e5?w=200' },
-    { id: 'Mangalsutra', name: 'Mangalsutra', img: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=200' },
-    { id: 'Bangles', name: 'Bangles', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200' },
-    { id: 'Nosepin', name: 'Nosepin', img: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=200' }
+    { id: 'All', name: 'All Gold', metal: 'Gold', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400' },
+    { id: 'Rings', name: 'Gold Rings', metal: 'Gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' },
+    { id: 'Chain', name: 'Gold Chains', metal: 'Gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400' },
+    { id: 'Necklace', name: 'Bridal Necklace', metal: 'Gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400' },
+    { id: 'Bali', name: 'Bali & Jhumka', metal: 'Gold', img: 'https://images.unsplash.com/photo-1611591475878-189f7f45a0e5?w=400' },
+    { id: 'Mangalsutra', name: 'Mangalsutra', metal: 'Gold', img: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400' },
+    { id: 'Bangles', name: 'Gold Bangles', metal: 'Gold', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400' },
+    { id: 'Nosepin', name: 'Nosepin & Nath', metal: 'Gold', img: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=400' },
+    { id: 'Locket', name: 'Gold Pendant', metal: 'Gold', img: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400' }
   ],
   Silver: [
-    { id: 'All', name: 'All', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=200' },
-    { id: 'Payal', name: 'Payal', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=200' },
-    { id: 'Bichhiya', name: 'Bichhiya', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200' },
-    { id: 'Chain', name: 'Chains', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200' },
-    { id: 'Bracelet', name: 'Bracelet / Kada', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200' },
-    { id: 'Rings', name: 'Silver Rings', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200' }
+    { id: 'All', name: 'All Silver', metal: 'Silver', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400' },
+    { id: 'Payal', name: 'Silver Payal', metal: 'Silver', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400' },
+    { id: 'Bichhiya', name: 'Silver Bichhiya', metal: 'Silver', img: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400' },
+    { id: 'Chain', name: 'Silver Chains', metal: 'Silver', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400' },
+    { id: 'Bracelet', name: 'Silver Kada', metal: 'Silver', img: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400' },
+    { id: 'Rings', name: 'Silver Rings', metal: 'Silver', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' },
+    { id: 'Coins', name: 'Silver Coins & Idols', metal: 'Silver', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400' },
+    { id: 'Baby', name: 'Baby Silver', metal: 'Silver', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400' }
   ],
   Diamond: [
-    { id: 'All', name: 'All', img: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=200' },
-    { id: 'Rings', name: 'Rings', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200' }
+    { id: 'All', name: 'All Diamond', metal: 'Diamond', img: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400' },
+    { id: 'Rings', name: 'Diamond Rings', metal: 'Diamond', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' }
   ]
 };
+
+const allCombinedCategories = [
+  { id: 'All', name: 'All Designs', metal: 'All', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400' },
+  { id: 'Rings', name: 'Gold Rings', metal: 'Gold', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' },
+  { id: 'Chain', name: 'Gold Chains', metal: 'Gold', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400' },
+  { id: 'Bali', name: 'Bali & Jhumka', metal: 'Gold', img: 'https://images.unsplash.com/photo-1611591475878-189f7f45a0e5?w=400' },
+  { id: 'Mangalsutra', name: 'Mangalsutra', metal: 'Gold', img: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400' },
+  { id: 'Bangles', name: 'Gold Bangles', metal: 'Gold', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400' },
+  { id: 'Nosepin', name: 'Nosepin & Nath', metal: 'Gold', img: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=400' },
+  { id: 'Payal', name: 'Silver Payal', metal: 'Silver', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400' },
+  { id: 'Bichhiya', name: 'Silver Bichhiya', metal: 'Silver', img: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400' },
+  { id: 'Bracelet', name: 'Silver Kada', metal: 'Silver', img: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400' }
+];
+
+function getAvailableCategoriesForHome() {
+  return allCombinedCategories;
+}
 
 function renderCircularCategories(containerId) {
   const c = document.getElementById(containerId);
   if (!c) return;
-  const activeList = metalCategoriesMap[currentSegment] || metalCategoriesMap.Gold;
+
+  let activeList = [];
+  if (containerId === 'circularCatScrollHome') {
+    activeList = getAvailableCategoriesForHome();
+  } else {
+    activeList = metalCategoriesMap[currentSegment] || metalCategoriesMap.Gold;
+    const headEl = document.getElementById('catSelectDesignHeading');
+    if (headEl) headEl.textContent = currentSegment === 'Silver' ? '🪙 Silver Categories' : '👑 Gold Categories';
+  }
+
   c.innerHTML = activeList.map((item, idx) => `
-    <div class="cat-circle-item ${idx===0?'active':''}" onclick="selectCircularCat('${item.id}', this, '${containerId}')">
-      <div class="cat-circle-icon"><img src="${item.img}" alt="${item.name}"></div>
-      <span class="cat-circle-label">${item.name}</span>
+    <div class="cat-rect-item ${idx===0?'active':''}" onclick="selectCircularCat('${item.id}', this, '${containerId}', '${item.metal || currentSegment}')">
+      <img class="cat-rect-img" src="${item.img}" alt="${item.name}">
+      <span class="cat-rect-label">${item.name}</span>
     </div>
   `).join('');
 }
+
+function openAllCategoriesPage(filterMetal = 'All') {
+  const grid = document.getElementById('allCategoriesFullGrid');
+  const titleEl = document.querySelector('#allCategoriesPage h2');
+  let list = [];
+
+  if (filterMetal === 'Gold') {
+    list = metalCategoriesMap.Gold;
+    if (titleEl) titleEl.textContent = '👑 All Gold Categories';
+  } else if (filterMetal === 'Silver') {
+    list = metalCategoriesMap.Silver;
+    if (titleEl) titleEl.textContent = '🪙 All Silver Categories';
+  } else {
+    list = getAvailableCategoriesForHome();
+    if (titleEl) titleEl.textContent = '✨ All Jewellery Categories';
+  }
+
+  if (grid) {
+    grid.innerHTML = list.map(item => `
+      <div class="cat-rect-item" onclick="selectCategoryFromSeeAll('${item.id}', '${item.metal || filterMetal}')">
+        <img class="cat-rect-img" src="${item.img}" alt="${item.name}">
+        <span class="cat-rect-label">${item.name}</span>
+      </div>
+    `).join('');
+  }
+  showPage('allCategoriesPage');
+}
+
+function selectCategoryFromSeeAll(catId, metalType) {
+  if (metalType === 'Silver' || metalType === 'Gold') {
+    switchMetalSegment(metalType);
+  }
+  showPage('categories');
+  renderCatPageProducts(catId);
+}
+
+let catBannerAutoTimer = null;
+
+function renderCategoryAdsCarousel() {
+  const carousel = document.getElementById('categoryAdsCarousel');
+  const dotsBox = document.getElementById('categoryBannerDots');
+  if (!carousel) return;
+
+  const goldBanners = [
+    { eyebrow: "Pure 22K Gold", goldLine: "Bridal Necklace", whiteLine: "Royal Collection", subtitle: "100% BIS 916 HUID Hallmarked", image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700" },
+    { eyebrow: "Engagement Special", goldLine: "22K Gold Rings", whiteLine: "Timeless Shine", subtitle: "Latest lightweight & wedding rings", image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700" },
+    { eyebrow: "Festive Grace", goldLine: "Designer Bali", whiteLine: "& Jhumka Sets", subtitle: "Handcrafted by master karigars", image: "https://images.unsplash.com/photo-1611591475878-189f7f45a0e5?w=700" },
+    { eyebrow: "Sacred Tradition", goldLine: "Gold Mangalsutra", whiteLine: "Modern & Classic", subtitle: "Daily wear & bridal designs", image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=700" },
+    { eyebrow: "Heritage Craft", goldLine: "22K Gold Bangles", whiteLine: "Exclusive Kangan", subtitle: "Guaranteed lifetime buyback", image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700" }
+  ];
+
+  const silverBanners = [
+    { eyebrow: "Pure Assayed Silver", goldLine: "Bridal Payal", whiteLine: "Dulhan Anklets", subtitle: "Traditional & modern silver payal", image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700" },
+    { eyebrow: "Men & Women", goldLine: "Silver Chains", whiteLine: "& Stylish Kada", subtitle: "High-buff mirror finish silver", image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700" },
+    { eyebrow: "Daily Elegance", goldLine: "Silver Rings", whiteLine: "& Toe Bichhiya", subtitle: "Comfortable & durable designs", image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700" },
+    { eyebrow: "Gift Articles", goldLine: "Pure Silver", whiteLine: "Coins & Idols", subtitle: "Auspicious gifts for every occasion", image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=700" },
+    { eyebrow: "Latest Arrival", goldLine: "Italian Silver", whiteLine: "Bracelets", subtitle: "Trendy lightweight silver collection", image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700" }
+  ];
+
+  const activeBanners = (currentSegment === 'Silver') ? silverBanners : goldBanners;
+
+  carousel.innerHTML = activeBanners.map(ad => `
+    <div class="ad-poster-card" style="background-image:url('${ad.image}');height:165px;">
+      <div class="ad-card-content">
+        <div class="ad-hero-eyebrow">${ad.eyebrow}</div>
+        <div class="ad-hero-title" style="font-size:17px;">
+          <span>${ad.goldLine}</span>
+          ${ad.whiteLine}
+        </div>
+        <small class="ad-hero-sub">${ad.subtitle}</small>
+      </div>
+    </div>
+  `).join('');
+
+  if (dotsBox) {
+    dotsBox.innerHTML = activeBanners.map((_, i) => `<span class="hero-dot ${i===0?'active':''}"></span>`).join('');
+  }
+
+  let slideIdx = 0;
+  carousel.scrollLeft = 0;
+
+  carousel.onscroll = () => {
+    const idx = Math.round(carousel.scrollLeft / Math.max(1, carousel.clientWidth));
+    slideIdx = idx;
+    if (dotsBox) {
+      dotsBox.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+  };
+
+  if (catBannerAutoTimer) clearInterval(catBannerAutoTimer);
+  catBannerAutoTimer = setInterval(() => {
+    if (!document.getElementById('categories')?.classList.contains('active')) return;
+    slideIdx = (slideIdx + 1) % activeBanners.length;
+    carousel.scrollTo({ left: slideIdx * carousel.clientWidth, behavior: 'smooth' });
+  }, 5000);
+}
+
 function switchMetalSegment(seg) {
   currentSegment = seg;
   const isSilver = (seg === 'Silver');
@@ -3091,19 +4780,63 @@ function switchMetalSegment(seg) {
   document.body.classList.toggle('theme-silver', isSilver);
   document.body.classList.toggle('theme-diamond', isDiamond);
 
-  document.querySelectorAll('#btnTabGold, #btnCatPageGold').forEach(b => b.classList.toggle('active', seg === 'Gold'));
-  document.querySelectorAll('#btnTabSilver, #btnCatPageSilver').forEach(b => b.classList.toggle('active', isSilver));
-  document.querySelectorAll('#btnTabDiamond, #btnCatPageDiamond').forEach(b => b.classList.toggle('active', isDiamond));
+  document.querySelectorAll('#btnCatPageGold').forEach(b => b.classList.toggle('active', seg === 'Gold'));
+  document.querySelectorAll('#btnCatPageSilver').forEach(b => b.classList.toggle('active', isSilver));
+  document.querySelectorAll('#btnCatPageDiamond').forEach(b => b.classList.toggle('active', isDiamond));
 
-  renderCircularCategories('circularCatScrollHome');
+  renderCategoryAdsCarousel();
   renderCircularCategories('circularCatScrollCatPage');
-
-  showLoader(300);
-  renderDashboardSections();
   renderCatPageProducts();
 }
 
+function selectCircularCat(catId, el, containerId, metalType = 'All') {
+  document.querySelectorAll(`#${containerId} .cat-rect-item`).forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  showLoader(180);
 
+  if (containerId === 'circularCatScrollHome') {
+    if (catId === 'All') {
+      renderDashboardSections();
+    } else {
+      const filtered = allProducts.filter(p => {
+        const isSilver = p.metal && String(p.metal).toLowerCase().includes('silver');
+        const mMatch = metalType === 'All' ? true : (metalType === 'Silver' ? isSilver : !isSilver);
+        return mMatch && String(p.category || '').toLowerCase().includes(catId.toLowerCase());
+      });
+      renderDashboardSections(filtered);
+    }
+  } else {
+    renderCatPageProducts(catId);
+  }
+}
+
+function renderDashboardSections(customList) {
+  const list = customList || allProducts;
+
+  const renderCard = (p) => {
+    const total = getProductLivePrice(p);
+    const isWished = wishlist.some(x => String(x.id) === String(p.id));
+    return `
+      <div class="product-card" onclick="openProductDetail('${p.id}')">
+        <button type="button" class="wish-heart-btn ${isWished?'active':''}" onclick="event.stopPropagation(); toggleWishlistProduct('${p.id}')">${isWished?'❤️':'🤍'}</button>
+        <div class="product-img-wrap"><img src="${getProductPhoto(p)}" alt="${p.name}"></div>
+        <div class="product-info">
+          <div class="product-title">${p.name}</div>
+          <div class="product-price">₹${total.toLocaleString('en-IN')}</div>
+          <button type="button" class="btn-card-quick" onclick="event.stopPropagation(); addToCartDirect('${p.id}')">+ Add to Cart</button>
+        </div>
+      </div>
+    `;
+  };
+
+  const tGrid = document.getElementById('gridTrending');
+  const cGrid = document.getElementById('gridCurated');
+  const nGrid = document.getElementById('gridNewDesigns');
+
+  if (tGrid) tGrid.innerHTML = list.map(renderCard).join('');
+  if (cGrid) cGrid.innerHTML = (list.length > 1 ? list.slice(1) : list).map(renderCard).join('');
+  if (nGrid) nGrid.innerHTML = list.map(renderCard).join('');
+}
 
 let allProducts = [
   { id: 101, code: "IJ-RING-01", name: "Royal Wedding 22K Ring", metal: "22K", category: "Rings", weight: 4, availableWeights: [3, 4, 5, 6.5], making: 1500, inStock: true, type: "trending", image: fallbackHdImages["Rings"] },
@@ -3171,6 +4904,7 @@ function initApp() {
 function initAppUIFully() {
   loadAndRenderUserProfile();
   renderCustomerAdsCarousel();
+  renderCategoryAdsCarousel();
   renderCircularCategories('circularCatScrollHome');
   renderCircularCategories('circularCatScrollCatPage');
   renderDashboardSections();
@@ -3658,6 +5392,8 @@ function showDashboardHome(navEl) {
   showPage('home', navEl);
 }
 
+let homeBannerAutoTimer = null;
+
 function renderCustomerAdsCarousel() {
   const carousel = document.getElementById('customerAdsCarousel');
   const dotsBox = document.getElementById('heroBannerDots');
@@ -3676,8 +5412,32 @@ function renderCustomerAdsCarousel() {
       eyebrow: "Royal Bridal Edit,",
       goldLine: "Pure 22K Gold",
       whiteLine: "Heritage Designs",
-      subtitle: "Flat ₹200 less per gram on festive bookings",
+      subtitle: "100% HUID Hallmarked Bridal & Wedding Sets",
       image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",
+      productId: 102
+    },
+    {
+      eyebrow: "Assayed Silver,",
+      goldLine: "Bridal Payal",
+      whiteLine: "& Anklet Sets",
+      subtitle: "Pure silver payal, bichhiya & daily wear chains",
+      image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",
+      productId: 103
+    },
+    {
+      eyebrow: "Festive Special,",
+      goldLine: "Designer Bali",
+      whiteLine: "& Jhumka Collection",
+      subtitle: "Handcrafted lightweight gold earrings",
+      image: "https://images.unsplash.com/photo-1611591475878-189f7f45a0e5?w=700",
+      productId: 101
+    },
+    {
+      eyebrow: "Old Gold Exchange,",
+      goldLine: "Zero Deduction",
+      whiteLine: "Best Market Value",
+      subtitle: "Upgrade your old jewellery at Isha Jewellers",
+      image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",
       productId: 102
     }
   ];
@@ -3707,12 +5467,22 @@ function renderCustomerAdsCarousel() {
     dotsBox.innerHTML = topAds.map((_, i) => `<span class="hero-dot ${i===0?'active':''}"></span>`).join('');
   }
 
+  let homeSlideIdx = 0;
+
   if (carousel && dotsBox) {
     carousel.onscroll = () => {
       const idx = Math.round(carousel.scrollLeft / Math.max(1, carousel.clientWidth));
+      homeSlideIdx = idx;
       dotsBox.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
     };
   }
+
+  if (homeBannerAutoTimer) clearInterval(homeBannerAutoTimer);
+  homeBannerAutoTimer = setInterval(() => {
+    if (!document.getElementById('home')?.classList.contains('active')) return;
+    homeSlideIdx = (homeSlideIdx + 1) % topAds.length;
+    carousel.scrollTo({ left: homeSlideIdx * carousel.clientWidth, behavior: 'smooth' });
+  }, 5000);
 
   if (bottomImgTag) {
     bottomImgTag.src = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600";
@@ -3731,19 +5501,6 @@ function openProductDetailFromBanner(productId) {
 }
 
 
-/** @param {string} catId @param {HTMLElement} el @param {string} containerId */
-function selectCircularCat(catId, el, containerId) {
-  document.querySelectorAll(`#${containerId} .cat-circle-item`).forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  showLoader(200);
-  if (containerId === 'circularCatScrollHome') {
-    if (catId === 'All') renderDashboardSections();
-    else if (catId === 'Diamond') renderDashboardSections(allProducts.filter(p => p.metal === 'Diamond'));
-    else renderDashboardSections(allProducts.filter(p => String(p.category).toLowerCase().includes(catId.toLowerCase())));
-  } else {
-    renderCatPageProducts(catId);
-  }
-}
 
 /** @param {'all' | 'under20k' | 'lowToHigh' | 'highToLow'} type @param {HTMLElement} btn */
 function applySortFilter(type, btn) {
@@ -3767,36 +5524,6 @@ function applyCatSubFilter(subType, btn) {
   renderCatPageProducts('All');
 }
 
-function renderDashboardSections(customList) {
-  let list = customList || allProducts;
-  list = list.filter(p => {
-    if (currentSegment === 'Silver') return p.metal && String(p.metal).includes('Silver');
-    if (currentSegment === 'Diamond') return p.metal === 'Diamond';
-    return p.metal !== 'Diamond' && (!p.metal || !String(p.metal).includes('Silver'));
-  });
-
-    const renderCard = (p) => {
-    const total = getProductLivePrice(p);
-    const isWished = wishlist.some(x => String(x.id) === String(p.id));
-    return `
-      <div class="product-card" onclick="openProductDetail('${p.id}')">
-        <button type="button" class="wish-heart-btn ${isWished?'active':''}" onclick="event.stopPropagation(); toggleWishlistProduct('${p.id}')">${isWished?'❤️':'🤍'}</button>
-        <div class="product-img-wrap"><img src="${getProductPhoto(p)}" alt="${p.name}"></div>
-        <div class="product-info">
-          <div class="product-title">${p.name}</div>
-          <div class="product-price">₹${total.toLocaleString('en-IN')}</div>
-          <button type="button" class="btn-card-quick" onclick="event.stopPropagation(); addToCartDirect('${p.id}')">+ Add to Cart</button>
-        </div>
-      </div>
-    `;
-  };
-
-
-  document.getElementById('gridTrending').innerHTML = list.map(renderCard).join('');
-  document.getElementById('gridCurated').innerHTML = list.slice(1).map(renderCard).join('');
-  document.getElementById('gridNewDesigns').innerHTML = list.map(renderCard).join('');
-  document.getElementById('gridMostBuy').innerHTML = list.map(renderCard).join('');
-}
 
 function renderCatPageProducts(catId = 'All') {
   const grid = document.getElementById('catFilteredGrid');
@@ -3972,7 +5699,8 @@ function updateCartUI() {
   const badge = document.getElementById('navCartBadge');
   if (badge) badge.textContent = cart.length;
   
-  
+  const deskBadge = document.getElementById('desktopCartCount');
+  if (deskBadge) deskBadge.textContent = cart.length;
   
   const listEl = document.getElementById('cartItemsList');
   const sumBox = document.getElementById('cartSummaryBox');
@@ -5380,6 +7108,12 @@ function showPage(id, navEl) {
   const el = document.getElementById(id);
   if (el) el.classList.add('active');
 
+  if (id === 'categories') {
+    renderCategoryAdsCarousel();
+    renderCircularCategories('circularCatScrollCatPage');
+    renderCatPageProducts();
+  }
+
   // Agar header cart ya kisi aur button se page khule toh bhi sahi dock tab active ho
   if (!navEl) {
     if (id === 'home') navEl = document.getElementById('navBtnHome');
@@ -5399,8 +7133,9 @@ function showPage(id, navEl) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function logoutUser() {
+async function logoutUser() {
   if (confirm("Log out from Isha Jewellers?")) {
+    try { await ijSupabase.auth.signOut(); } catch (e) {}
     userAuth = { loggedIn: false, phone: "" };
     localStorage.removeItem('isha_user_auth');
     localStorage.removeItem('isha_cart');
@@ -5432,17 +7167,70 @@ function toast(m) {
   t.style.display = 'block';
   toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2200);
 }
-            let recentSearches = [];
+let recentSearches = [];
 try {
-  recentSearches = JSON.parse(localStorage.getItem('isha_recent_searches')) || ["Rings", "Chain", "Bali", "Payal"];
+  recentSearches = JSON.parse(localStorage.getItem('isha_recent_searches')) || ["Ring", "Chain", "Payal", "Bali"];
 } catch(e) {
-  recentSearches = ["Rings", "Chain", "Bali", "Payal"];
+  recentSearches = ["Ring", "Chain", "Payal", "Bali"];
 }
 
 function saveRecentSearchTerm(term) {
   const clean = String(term || '').trim();
   if (!clean || clean.length < 2) return;
-  recentSearches = [clean, ...recentSearches.filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 8);
+  recentSearches = [clean, ...recentSearches.filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+  try { localStorage.setItem('isha_recent_searches', JSON.stringify(recentSearches)); } catch(e){}
+  renderRecentSearchesUI();
+}
+
+function fillSearchBoxOnly(term) {
+  const inp = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('searchClearInputBtn');
+  if (inp) {
+    inp.value = term;
+    inp.focus();
+  }
+  if (clearBtn) clearBtn.style.display = 'flex';
+  handleSearch(term);
+}
+
+function renderRecentSearchesUI() {
+  const secCard = document.getElementById('recentSearchSectionCard');
+  const box = document.getElementById('recentSearchesList');
+  if (!box) return;
+
+  // Hamesha sirf last 5 searches hi dikhayein
+  const topFive = recentSearches.slice(0, 5);
+
+  if (!topFive.length) {
+    if (secCard) secCard.style.display = 'none';
+    return;
+  }
+  if (secCard) secCard.style.display = 'block';
+
+  box.innerHTML = topFive.map(term => {
+    const safeTerm = term.replace(/'/g, "\\'");
+    return `
+      <div class="google-recent-row" onclick="selectSearchPreset('${safeTerm}')">
+        <div class="google-recent-left">
+          <span class="google-history-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+          </span>
+          <span class="google-recent-text">${term}</span>
+        </div>
+        <div class="google-recent-actions">
+          <button type="button" class="google-row-btn" title="Fill in search box" onclick="event.stopPropagation(); fillSearchBoxOnly('${safeTerm}')">↖</button>
+          <button type="button" class="google-row-btn" title="Remove" onclick="event.stopPropagation(); removeSingleRecentSearch('${safeTerm}')">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function removeSingleRecentSearch(term) {
+  recentSearches = recentSearches.filter(x => x !== term);
   try { localStorage.setItem('isha_recent_searches', JSON.stringify(recentSearches)); } catch(e){}
   renderRecentSearchesUI();
 }
@@ -5454,33 +7242,47 @@ function clearRecentSearches() {
 }
 
 function renderRecentSearchesUI() {
+  const secCard = document.getElementById('recentSearchSectionCard');
   const box = document.getElementById('recentSearchesList');
   if (!box) return;
   if (!recentSearches.length) {
-    box.innerHTML = `<span style="font-size:10px;color:var(--text-muted);">No recent searches yet.</span>`;
+    if (secCard) secCard.style.display = 'none';
     return;
   }
+  if (secCard) secCard.style.display = 'block';
   box.innerHTML = recentSearches.map(term => `
-    <button type="button" class="search-pill-chip" onclick="selectSearchPreset('${term.replace(/'/g, "\\'")}')">
-      <span>🕒</span><span>${term}</span>
-    </button>
+    <span class="search-pill-chip" style="padding:5px 10px;">
+      <span onclick="selectSearchPreset('${term.replace(/'/g, "\\'")}')">${term}</span>
+      <span onclick="event.stopPropagation(); removeSingleRecentSearch('${term.replace(/'/g, "\\'")}')" style="opacity:0.55;font-size:10px;padding-left:3px;">✕</span>
+    </span>
   `).join('');
 }
 
 function renderPopularSearchCategories() {
   const box = document.getElementById('popularSearchCatsList');
   if (!box) return;
-  const activeCats = (metalCategoriesMap[currentSegment] || metalCategoriesMap.Gold).filter(c => c.id !== 'All');
-  box.innerHTML = activeCats.map(c => `
-    <button type="button" class="search-pill-chip" onclick="selectSearchPreset('${c.name.replace(/'/g, "\\'")}')">
-      <span>✦</span><span>${c.name}</span>
-    </button>
+  const list = getAvailableCategoriesForHome().filter(c => c.id !== 'All');
+  box.innerHTML = list.map(item => `
+    <div class="cat-rect-item" onclick="selectCategoryFromSeeAll('${item.id}', '${item.metal || 'All'}')">
+      <img class="cat-rect-img" src="${item.img}" alt="${item.name}">
+      <span class="cat-rect-label">${item.name}</span>
+    </div>
   `).join('');
+}
+
+function clearSearchInputOnly() {
+  const inp = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('searchClearInputBtn');
+  if (inp) { inp.value = ''; inp.focus(); }
+  if (clearBtn) clearBtn.style.display = 'none';
+  handleSearch('');
 }
 
 function selectSearchPreset(term) {
   const inp = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('searchClearInputBtn');
   if (inp) inp.value = term;
+  if (clearBtn) clearBtn.style.display = 'flex';
   saveRecentSearchTerm(term);
   handleSearch(term);
 }
@@ -5498,51 +7300,140 @@ function openSearchPage() {
 
 function closeSearchToHome() {
   const inp = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('searchClearInputBtn');
   if (inp) inp.value = '';
+  if (clearBtn) clearBtn.style.display = 'none';
   renderDashboardSections();
   showPage('home', document.getElementById('navBtnHome'));
 }
 
 function handleSearch(val) {
   const q = String(val || '').toLowerCase().trim();
+  const clearBtn = document.getElementById('searchClearInputBtn');
+  if (clearBtn) clearBtn.style.display = q.length > 0 ? 'flex' : 'none';
+
   const grid = document.getElementById('searchPageResultsGrid');
   const heading = document.getElementById('searchResultsHeading');
+  const recentSec = document.getElementById('recentSearchSectionCard');
+  const popCatSec = document.getElementById('searchPopularCatSection');
   if (!grid) return;
 
-  let matched = allProducts;
-  if (q) {
-    matched = allProducts.filter(p =>
-      String(p.name || '').toLowerCase().includes(q) ||
-      String(p.category || '').toLowerCase().includes(q) ||
-      String(p.metal || '').toLowerCase().includes(q) ||
-      String(p.code || '').toLowerCase().includes(q)
-    );
-    if (heading) heading.textContent = `🔍 Results for "${val.trim()}" (${matched.length})`;
-  } else {
-    if (heading) heading.textContent = `🔥 Trending & Popular Designs`;
-  }
-
-  if (!matched.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:26px 10px;color:var(--text-muted);font-size:11px;">Koi matching design nahi mila. Dusra keyword try karein.</div>`;
+  // Case 1: Jab search bar khali ho (kuch type nahi kiya)
+  if (!q) {
+    if (heading) heading.textContent = 'Search Jewellery';
+    grid.innerHTML = '';
+    if (recentSec && recentSearches.length) recentSec.style.display = 'block';
+    if (popCatSec) popCatSec.style.display = 'block';
     return;
   }
 
-  grid.innerHTML = matched.map(p => {
-    const total = getProductLivePrice(p);
-    const isWished = wishlist.some(x => String(x.id) === String(p.id));
-    return `
-      <div class="product-card" onclick="saveRecentSearchTerm('${String(p.category || p.name).replace(/'/g, "\\'")}'); openProductDetail('${p.id}')">
-        <button type="button" class="wish-heart-btn ${isWished?'active':''}" onclick="event.stopPropagation(); toggleWishlistProduct('${p.id}')">${isWished?'❤️':'🤍'}</button>
-        <div class="product-img-wrap"><img src="${getProductPhoto(p)}" alt="${p.name}"></div>
-        <div class="product-info">
-          <div class="product-title">${p.name}</div>
-          <div class="product-price">₹${total.toLocaleString('en-IN')}</div>
-          <button type="button" class="btn-card-quick" onclick="event.stopPropagation(); addToCartDirect('${p.id}')">+ Add to Cart</button>
+  // Case 2: Jab user kuch search kare
+  const matched = allProducts.filter(p =>
+    String(p.name || '').toLowerCase().includes(q) ||
+    String(p.category || '').toLowerCase().includes(q) ||
+    String(p.metal || '').toLowerCase().includes(q) ||
+    String(p.code || '').toLowerCase().includes(q)
+  );
+
+  // Agar product MIL GAYA -> Sirf matching products upar dikhenge, extra category/chips hide rahenge
+  if (matched.length > 0) {
+    if (heading) heading.textContent = `Results for "${val.trim()}" (${matched.length})`;
+    if (recentSec) recentSec.style.display = 'none';
+    if (popCatSec) popCatSec.style.display = 'none';
+
+    grid.innerHTML = matched.map(p => {
+      const total = getProductLivePrice(p);
+      const isWished = wishlist.some(x => String(x.id) === String(p.id));
+      return `
+        <div class="product-card" onclick="saveRecentSearchTerm('${String(p.category || p.name).replace(/'/g, "\\'")}'); openProductDetail('${p.id}')">
+          <button type="button" class="wish-heart-btn ${isWished?'active':''}" onclick="event.stopPropagation(); toggleWishlistProduct('${p.id}')">${isWished?'❤️':'🤍'}</button>
+          <div class="product-img-wrap"><img src="${getProductPhoto(p)}" alt="${p.name}"></div>
+          <div class="product-info">
+            <div class="product-title">${p.name}</div>
+            <div class="product-price">₹${total.toLocaleString('en-IN')}</div>
+            <button type="button" class="btn-card-quick" onclick="event.stopPropagation(); addToCartDirect('${p.id}')">+ Add to Cart</button>
+          </div>
         </div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
+    return;
+  }
+
+  // Case 3: Agar product NAHI MILA -> Upar message + Niche Dashboard wali Rectangle Categories
+  if (heading) heading.textContent = `Results for "${val.trim()}"`;
+  if (recentSec) recentSec.style.display = 'none';
+  if (popCatSec) popCatSec.style.display = 'block';
+
+  grid.innerHTML = `
+    <div style="grid-column:1/-1;text-align:center;padding:24px 12px;background:var(--card-bg);border:1px dashed var(--card-border);border-radius:14px;">
+      <b style="font-size:12.5px;color:var(--text-main);display:block;margin-bottom:4px;">No matching jewellery found.</b>
+      <span style="font-size:11px;color:var(--text-muted);">Try another product or explore categories below.</span>
+    </div>
+  `;
 }
+// Laptop & Keyboard par Enter dabane se next input box me jane ke liye
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Enter') return;
+
+  const active = document.activeElement;
+  if (!active) return;
+
+  // Search box me Enter dabane par search results par focus karein
+  if (active.id === 'searchInput') {
+    e.preventDefault();
+    handleSearch(active.value);
+    active.blur();
+    return;
+  }
+
+  // Textarea me Shift+Enter ya normal Enter se new line allow rakhein
+  if (active.tagName === 'TEXTAREA') return;
+
+  // Input ya Select box par Enter dabane se agle visible input box par jayein
+  if (active.tagName === 'INPUT' || active.tagName === 'SELECT') {
+    const container = active.closest('form, #authStepLogin, #authStepRegister, #authStepOtp, #authStepCreateMpin, #forgotMobileStep, #forgotOtpStep, #coStep1Container, #coStep3Container, #wsPanel_silver') || document;
+    const fields = Array.from(container.querySelectorAll('input:not([type="hidden"]):not([type="radio"]):not([type="file"]):not([disabled]), select:not([disabled])'))
+      .filter(el => el.offsetParent !== null);
+
+    const idx = fields.indexOf(active);
+    if (idx > -1 && idx < fields.length - 1) {
+      e.preventDefault();
+      fields[idx + 1].focus();
+      if (typeof fields[idx + 1].select === 'function') fields[idx + 1].select();
+    } else if (idx === fields.length - 1) {
+      // Aakhri input box par Enter dabane par us section ka primary button click karein
+        const actionBtn = container.querySelector('.auth-pill-submit, .auth-btn-primary, .btn-gold, button[type="submit"]');
+
+      if (actionBtn) {
+        e.preventDefault();
+        actionBtn.click();
+      }
+    }
+  }
+});
+
+
+
+
+
+
+async function openIjGoogleLoginModal() {
+  try {
+    const { error } = await ijSupabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+    if (error) {
+      showIjAuthMessage('⚠️ Google Login Error: ' + error.message);
+    }
+  } catch (err) {
+    showIjAuthMessage('⚠️ Google Sign-In start nahi ho paya.');
+  }
+}
+
+
 
 </script>
 </body>
