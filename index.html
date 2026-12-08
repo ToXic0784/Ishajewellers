@@ -17,7 +17,13 @@
 <script>
   emailjs.init("h9o1GWgQ7XfnvzNEn");
 </script>
-
+<!-- Supabase Cloud Sync Engine -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://xywvqcpmekefswxwejmv.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5d3ZxY3BtZWtlZnN3eHdlam12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNTIzNTYsImV4cCI6MjExMTYyODM1Nn0.prS4LRCL4_ZuQSUjPxzpgWztiTxdajPyRGEhA3CVCWo";
+  const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+</script>
 <style>
 
 
@@ -483,11 +489,18 @@ body{
 
 
 #splashScreen{
-  position:fixed;inset:0;
+  position:fixed;
+  top:0;left:0;
+  width:100vw;
+  height:100vh;
   background:#faf8f5;
   z-index:999999999;
-  display:flex;align-items:center;justify-content:center;
-  opacity:1;visibility:visible;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  opacity:1;
+  visibility:visible;
   transition:opacity 0.55s ease, visibility 0.55s ease;
 }
 #splashScreen.splash-exit{
@@ -496,9 +509,11 @@ body{
   pointer-events:none;
 }
 #splashVideo{
-  width:100%;height:100%;
-  max-width:480px;
-  object-fit:contain;
+  width:100vw;
+  height:100vh;
+  max-width:none;
+  object-fit:cover;
+  object-position:center center;
   display:block;
   transition:transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
 }
@@ -2889,9 +2904,8 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
 <body>
 
 <div id="splashScreen">
-  <video id="splashVideo" src="./splash.mp4" autoplay muted playsinline preload="auto"></video>
+  <video id="splashVideo" src="splash.mp4" autoplay muted playsinline preload="auto"></video>
 </div>
-
 <!-- UPI SELECTOR MODAL -->
 <div id="upiPaymentSheetModal" style="position:fixed;inset:0;background:rgba(5,4,8,0.96);z-index:999999999;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(14px);">
   <div style="background:#14111c;border:2px solid var(--gold);border-radius:20px;padding:20px 16px;width:100%;max-width:350px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.9);">
@@ -4426,9 +4440,35 @@ async function triggerLoginOtp() {
     return;
   }
 
-  let foundUser = allUsersDb[email];
-  if (!foundUser) {
-    foundUser = Object.values(allUsersDb).find(u => u && String(u.email || '').toLowerCase() === email);
+let foundUser = allUsersDb[email] || Object.values(allUsersDb).find(u => u && String(u.email || '').toLowerCase() === email);
+
+  if (!foundUser && typeof sbClient !== 'undefined') {
+    toast("🔍 Cloud account check ho raha hai...");
+    const { data } = await sbClient
+      .from('isha_users')
+      .select('*')
+      .eq('email', email)
+      .maybeSingle();
+
+    if (data) {
+      foundUser = {
+        firstName: data.first_name || '',
+        middleName: data.middle_name || '',
+        lastName: data.last_name || '',
+        name: data.full_name || 'Customer',
+        phone: data.phone || '',
+        email: data.email,
+        address: data.address || '',
+        city: data.city || '',
+        pincode: data.pincode || '',
+        avatar: data.avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200",
+        cloudCart: data.cart || [],
+        cloudWishlist: data.wishlist || [],
+        cloudOrders: data.orders || []
+      };
+      allUsersDb[email] = foundUser;
+      localStorage.setItem('isha_registered_users', JSON.stringify(allUsersDb));
+    }
   }
 
   if (!foundUser) {
@@ -4508,9 +4548,10 @@ function verifyOtpAndOpenApp() {
     localStorage.setItem('isha_registered_users', JSON.stringify(allUsersDb));
     localStorage.setItem('isha_user_profile', JSON.stringify(newUser));
 
-    userAuth = { loggedIn: true, email: tempRegData.email, phone: tempRegData.mobile };
+   userAuth = { loggedIn: true, email: tempRegData.email, phone: tempRegData.mobile };
     localStorage.setItem('isha_user_auth', JSON.stringify(userAuth));
 
+    syncUserDataToCloud();
     document.getElementById('firstTimeLoginGateway').style.display = 'none';
     initAppUIFully();
     toast(`🎉 Welcome, ${newUser.name}!`);
@@ -4522,6 +4563,11 @@ function verifyOtpAndOpenApp() {
     };
     localStorage.setItem('isha_user_auth', JSON.stringify(userAuth));
     localStorage.setItem('isha_user_profile', JSON.stringify(pendingLoginUser));
+
+    if (Array.isArray(pendingLoginUser.cloudCart)) cart = pendingLoginUser.cloudCart;
+    if (Array.isArray(pendingLoginUser.cloudWishlist)) wishlist = pendingLoginUser.cloudWishlist;
+    if (Array.isArray(pendingLoginUser.cloudOrders)) myOrders = pendingLoginUser.cloudOrders;
+    saveUserDataDirect();
 
     document.getElementById('firstTimeLoginGateway').style.display = 'none';
     initAppUIFully();
@@ -4545,8 +4591,32 @@ function cleanDataForCloud(obj) {
   return JSON.parse(JSON.stringify(obj, (k, v) => (v === undefined || Number.isNaN(v) ? null : v)));
 }
 
-function syncUserDataToCloud() {
+async function syncUserDataToCloud() {
   saveUserDataDirect();
+  const activeEmail = (userAuth && userAuth.email) ? userAuth.email.trim().toLowerCase() : '';
+  if (!activeEmail || typeof sbClient === 'undefined') return;
+
+  const prof = getUserProfile();
+  try {
+    await sbClient.from('isha_users').upsert({
+      email: activeEmail,
+      first_name: prof.firstName || (prof.name ? prof.name.split(' ')[0] : ''),
+      middle_name: prof.middleName || '',
+      last_name: prof.lastName || '',
+      full_name: prof.name || 'Customer',
+      phone: prof.phone || userAuth.phone || '',
+      address: prof.address || '',
+      city: prof.city || '',
+      pincode: prof.pincode || '',
+      avatar: prof.avatar || '',
+      cart: cart || [],
+      wishlist: wishlist || [],
+      orders: myOrders || [],
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'email' });
+  } catch (err) {
+    console.error("Cloud Sync Error:", err);
+  }
 }
 
 function fetchUserDataFromCloud(phone, callback) {
@@ -4597,11 +4667,8 @@ const metalCategoriesMap = {
     { id: 'Rings', name: 'Silver Rings', metal: 'Silver', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' },
     { id: 'Coins', name: 'Silver Coins & Idols', metal: 'Silver', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400' },
     { id: 'Baby', name: 'Baby Silver', metal: 'Silver', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400' }
-  ],
-  Diamond: [
-    { id: 'All', name: 'All Diamond', metal: 'Diamond', img: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400' },
-    { id: 'Rings', name: 'Diamond Rings', metal: 'Diamond', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400' }
   ]
+  
 };
 
 const allCombinedCategories = [
@@ -4847,12 +4914,46 @@ window.addEventListener('DOMContentLoaded', () => {
     replayHeaderLogoAnim();
   }
 
-  if (spVid) {
+ if (spVid) {
+    const videoCandidates = ['splash.mp4', './splash.mp4', 'Splash.mp4'];
+    let vidAttempt = 0;
+
+    spVid.muted = true;
+    spVid.playsInline = true;
     spVid.addEventListener('ended', hideSplashSmoothly);
-    spVid.addEventListener('error', () => setTimeout(hideSplashSmoothly, 800));
+
+    spVid.addEventListener('error', () => {
+      vidAttempt++;
+      if (vidAttempt < videoCandidates.length) {
+        spVid.src = videoCandidates[vidAttempt];
+        spVid.load();
+        spVid.play().catch(() => {});
+      } else {
+        spVid.style.display = 'none';
+        if (sp) {
+          sp.innerHTML = `
+            <div style="text-align:center;animation:royalTitleReveal 0.9s ease forwards;">
+              <div style="font-family:'Cinzel',serif;font-size:34px;font-weight:900;color:#2a0a12;letter-spacing:2px;">
+                ISHA <span style="color:#b8860b;">JEWELLERS</span>
+              </div>
+              <div style="font-size:11px;font-weight:700;color:#80602D;letter-spacing:3px;margin-top:6px;">
+                ESTD 2004 • BALURGRAM BAZZAR
+              </div>
+            </div>
+          `;
+        }
+        setTimeout(hideSplashSmoothly, 1800);
+      }
+    });
+
+    spVid.src = videoCandidates[0];
+    spVid.load();
     const playPromise = spVid.play();
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => setTimeout(hideSplashSmoothly, 1200));
+      playPromise.catch(() => {
+        spVid.muted = true;
+        spVid.play().catch(() => setTimeout(hideSplashSmoothly, 1500));
+      });
     }
   }
   setTimeout(hideSplashSmoothly, 5500);
@@ -4981,11 +5082,12 @@ function getUserProfile() {
     savedStandalone = JSON.parse(localStorage.getItem('isha_user_profile')) || {};
   } catch(e){}
 
-  const authUser = (userAuth.phone && allUsersDb[userAuth.phone]) ? allUsersDb[userAuth.phone] : {};
+  const lookupKey = (userAuth.email || userAuth.phone || '').toLowerCase();
+  const authUser = (lookupKey && allUsersDb[lookupKey]) ? allUsersDb[lookupKey] : {};
   return {
     name: savedStandalone.name || authUser.name || "Customer Name",
     phone: savedStandalone.phone || authUser.phone || userAuth.phone || "",
-    email: savedStandalone.email || authUser.email || "",
+    email: savedStandalone.email || authUser.email || userAuth.email || "",
     address: savedStandalone.address || authUser.address || "",
     city: savedStandalone.city || authUser.city || "",
     pincode: savedStandalone.pincode || authUser.pincode || "",
@@ -7250,6 +7352,12 @@ function selectSearchPreset(term) {
   if (clearBtn) clearBtn.style.display = 'flex';
   saveRecentSearchTerm(term);
   handleSearch(term);
+}
+
+function toggleSearchFilterBar() {
+  const inp = document.getElementById('searchInput');
+  if (inp) inp.focus();
+  toast("🔍 Search by Ring, Chain, Payal, 22K Gold or Silver");
 }
 
 function openSearchPage() {
