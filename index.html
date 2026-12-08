@@ -815,7 +815,7 @@ body.dark-mode header .brand-name{
 header .brand-name .gold-accent{
   background:linear-gradient(110deg, #7c1d33 15%, #c59b48 45%, #fff0a8 52%, #c59b48 62%, #8a5a14 88%);
   background-size:220% auto;
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 header .header-cart-btn{
   color:#2a0a12;
@@ -860,6 +860,7 @@ header .search-bar:focus-within{
   font-weight:700;
   background:linear-gradient(110deg, #9a742b 20%, #c59b48 42%, #fff3b0 50%, #c59b48 58%, #9a742b 80%);
   background-size:220% auto;
+  background-clip:text;
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .brand-name.play-royal-reveal{
@@ -1484,7 +1485,7 @@ body.theme-diamond .product-img-wrap{
 .product-title{
   font-size:11.5px;font-weight:700;color:var(--text-main);
   line-height:1.3;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .product-price{
   font-size:13px;font-weight:800;color:#9a742b;letter-spacing:0.2px;
@@ -2011,7 +2012,6 @@ body.dark-mode .search-clear-btn{color:#ffd700;}
   background:rgba(198,161,91,0.18);
   color:var(--text-main);
 }
-:var(--gold);}
 
   /* CUSTOMER HOME WELCOME CARD */
 .home-welcome-card{
@@ -2400,6 +2400,7 @@ header .brand-name .gold-accent {
     #8a5a14 88%
   );
   background-size: 220% auto;
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: goldLightSweep 8s ease-in-out infinite;
@@ -2861,6 +2862,7 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
   font-size:10px !important;
   margin-bottom:10px !important;
   display:-webkit-box !important;
+  line-clamp:2 !important;
   -webkit-line-clamp:2 !important;
   -webkit-box-orient:vertical !important;
   overflow:hidden !important;
@@ -2990,39 +2992,26 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
       <h1 class="auth-main-title" id="formTitle">Hello!</h1>
       <p class="auth-main-subtitle" id="formSubtitle">Sign in to Isha Jewellers</p>
 
-      <!-- STEP 1: SIGN IN -->
+    <!-- STEP 1: SIGN IN (EMAIL + OTP ONLY) -->
       <div id="authStepLogin" style="display:none;">
         <div class="pill-input">
           <span class="icon-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+              <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
           </span>
-          <input type="tel" id="loginMobile" maxlength="10" placeholder="10-Digit Mobile Number" />
+          <input type="email" id="loginEmail" placeholder="Registered E-mail ID *" required />
         </div>
 
-        <div class="pill-input">
-          <span class="icon-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </span>
-          <input type="password" id="loginMpin" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="4-Digit MPIN" />
-        </div>
-
-        <div style="text-align:right;margin:-4px 8px 8px;">
-          <a href="javascript:void(0)" onclick="openForgotMpinView()" style="font-size:11px;color:#9f1239;font-weight:700;text-decoration:none;">Forgot MPIN?</a>
-        </div>
-
-        <button type="button" class="auth-pill-submit" onclick="verifyUserMpinLogin()">Sign In</button>
+        <button type="button" class="auth-pill-submit" onclick="triggerLoginOtp()">Send OTP</button>
 
         <p class="auth-switch-view">
           <span>Don't have an account?</span>
-          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">Create</button>
+          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">Create New</button>
         </p>
       </div>
 
-      <!-- STEP 2: NEW ACCOUNT -->
+      <!-- STEP 2: CREATE NEW ACCOUNT -->
       <div id="authStepRegister">
         <div class="pill-input">
           <span class="icon-badge">
@@ -3030,7 +3019,25 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
               <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
             </svg>
           </span>
-          <input type="text" id="regName" placeholder="Full Name *" />
+          <input type="text" id="regFirstName" placeholder="First Name *" required />
+        </div>
+
+        <div class="pill-input">
+          <span class="icon-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input type="text" id="regMiddleName" placeholder="Middle Name (Optional)" />
+        </div>
+
+        <div class="pill-input">
+          <span class="icon-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input type="text" id="regLastName" placeholder="Last Name *" required />
         </div>
 
         <div class="pill-input">
@@ -3039,7 +3046,7 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
               <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
             </svg>
           </span>
-          <input type="tel" id="regMobile" maxlength="10" placeholder="10-Digit Mobile *" />
+          <input type="tel" id="regMobile" maxlength="10" placeholder="10-Digit Mobile No *" required />
         </div>
 
         <div class="pill-input">
@@ -3049,10 +3056,9 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
             </svg>
           </span>
           <input type="email" id="regEmail" placeholder="E-mail Address *" required />
-
         </div>
 
-        <button type="button" class="auth-pill-submit" onclick="triggerOtpSimulation()">Get Instant OTP</button>
+        <button type="button" class="auth-pill-submit" onclick="triggerOtpSimulation()">Send OTP</button>
 
         <p class="auth-switch-view">
           <span>Already have an account?</span>
@@ -3060,59 +3066,28 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
         </p>
       </div>
 
-      <!-- STEP 3: OTP VERIFY -->
+      <!-- STEP 3: OTP VERIFICATION + 2-MIN EXPIRY + 5-MIN RESEND -->
       <div id="authStepOtp" style="display:none;">
-        <div class="auth-otp-banner" id="dispAutoOtpBox">4829</div>
+        <div id="otpExpiryTimerBox" style="text-align:center;font-size:12px;font-weight:800;color:#b45309;background:rgba(198,161,91,0.14);border:1px solid rgba(198,161,91,0.4);padding:7px 12px;border-radius:999px;margin-bottom:12px;">
+          ⏳ OTP Valid for: <span id="otpExpiryCountdown">02:00</span>
+        </div>
+
         <div class="pill-input">
           <span class="icon-badge">🔑</span>
-          <input type="tel" id="enteredOtpBox" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="Enter 4-Digit OTP" />
-        </div>
-        <button type="button" class="auth-pill-submit" onclick="verifyOtpAndProceed()">Verify OTP</button>
-        <p class="auth-switch-view">
-          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">‹ Change Details</button>
-        </p>
-      </div>
-
-      <!-- STEP 4: CREATE MPIN -->
-      <div id="authStepCreateMpin" style="display:none;">
-        <div class="pill-input">
-          <span class="icon-badge">🔒</span>
-          <input type="password" id="newMpin" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="New 4-Digit MPIN" />
-        </div>
-        <div class="pill-input">
-          <span class="icon-badge">✓</span>
-          <input type="password" id="confirmMpin" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="Confirm MPIN" />
-        </div>
-        <button type="button" class="auth-pill-submit" onclick="saveNewUserAccount()">Complete Setup</button>
-      </div>
-
-      <!-- STEP 5: FORGOT MPIN -->
-      <div id="authStepForgot" style="display:none;">
-        <div id="forgotMobileStep">
-          <div class="pill-input">
-            <span class="icon-badge">📱</span>
-            <input type="tel" id="forgotMobileInput" maxlength="10" placeholder="Registered 10-Digit Mobile" />
-          </div>
-          <button type="button" class="auth-pill-submit" onclick="triggerForgotOtp()">Get Recovery OTP</button>
+          <input type="tel" id="enteredOtpBox" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="Enter 4-Digit OTP *" />
         </div>
 
-        <div id="forgotOtpStep" style="display:none;">
-          <div class="auth-otp-banner" id="dispForgotAutoOtp">5912</div>
-          <div class="pill-input">
-            <span class="icon-badge">🔑</span>
-            <input type="tel" id="forgotOtpInputBox" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="Enter 4-Digit OTP" />
-          </div>
-          <button type="button" class="auth-pill-submit" onclick="verifyForgotOtpAndShowMpin()">Reveal MPIN</button>
+        <button type="button" class="auth-pill-submit" id="btnVerifyOtpSubmit" onclick="verifyOtpAndOpenApp()">Verify OTP & Open App</button>
+
+        <div style="text-align:center;margin-top:12px;">
+          <button type="button" id="btnResendOtp" class="auth-switch-btn" onclick="handleResendOtp()" disabled style="opacity:0.55;cursor:not-allowed;text-decoration:none;">
+            Resend OTP in 05:00
+          </button>
+          <div id="otpDailyQuotaTag" style="font-size:10.5px;color:var(--auth-muted);margin-top:4px;"></div>
         </div>
 
-        <div id="forgotSuccessBox" style="display:none;background:rgba(46,204,113,0.12);border:1px solid #2ecc71;padding:12px;border-radius:16px;text-align:center;">
-          <span style="font-size:11px;color:#16a34a;font-weight:700;">Aapka 4-Digit MPIN:</span>
-          <b style="font-size:24px;letter-spacing:8px;color:#16a34a;display:block;margin:6px 0;" id="revealedMpinTag">----</b>
-          <button type="button" class="auth-pill-submit" onclick="switchAuthScreen('login')">Go to Sign In</button>
-        </div>
-
-        <p class="auth-switch-view">
-          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('login')">‹ Back to Sign In</button>
+        <p class="auth-switch-view" style="margin-top:10px;">
+          <button type="button" class="auth-switch-btn" id="otpBackBtn" onclick="switchAuthScreen('register')">‹ Change Details</button>
         </p>
       </div>
     </div>
@@ -4190,10 +4165,153 @@ try { wishlist = JSON.parse(localStorage.getItem('isha_wishlist')) || []; } catc
 try { myOrders = JSON.parse(localStorage.getItem('isha_orders')) || []; } catch(e){}
 try { scratchedStateMap = JSON.parse(localStorage.getItem('isha_scratched')) || {}; } catch(e){}
 
-// ================= AUTHENTICATION HANDLERS ================= //
-/** @param {'register' | 'otp' | 'createMpin' | 'login' | 'forgot'} screen */
+// ================= AUTHENTICATION HANDLERS (EMAIL OTP + LIMITS & TIMERS) ================= //
+let authFlowMode = 'register'; // 'register' | 'login'
+let pendingLoginUser = null;
+let otpCreatedAt = 0;
+let otpIsExpired = false;
+let otpExpiryInterval = null;
+let resendCooldownInterval = null;
+
+const OTP_EXPIRY_MS = 2 * 60 * 1000;      // 2 Minutes OTP validity
+const OTP_RESEND_WAIT_MS = 5 * 60 * 1000; // 5 Minutes gap between OTPs
+const MAX_DAILY_OTPS = 3;                 // Max 3 OTPs per day per email
+
+function getTodayDateKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+function getOtpQuotaRecord(email) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  const today = getTodayDateKey();
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem('isha_otp_limits')) || {}; } catch(e){}
+  const rec = store[cleanEmail];
+  if (!rec || rec.date !== today) {
+    return { date: today, count: 0, lastSentAt: 0 };
+  }
+  return rec;
+}
+
+function saveOtpQuotaRecord(email, rec) {
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem('isha_otp_limits')) || {}; } catch(e){}
+  store[cleanEmail] = rec;
+  try { localStorage.setItem('isha_otp_limits', JSON.stringify(store)); } catch(e){}
+}
+
+function formatMinSec(totalSec) {
+  const m = Math.floor(Math.max(0, totalSec) / 60);
+  const s = Math.floor(Math.max(0, totalSec) % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function checkCanSendOtp(email) {
+  const rec = getOtpQuotaRecord(email);
+  const now = Date.now();
+
+  if (rec.count >= MAX_DAILY_OTPS) {
+    toast("🚫 Aaj ki limit (3 OTP/day) poori ho gayi hai. Kal dobara try karein.");
+    return false;
+  }
+
+  const elapsed = now - (rec.lastSentAt || 0);
+  if (rec.lastSentAt && elapsed < OTP_RESEND_WAIT_MS) {
+    const waitSec = Math.ceil((OTP_RESEND_WAIT_MS - elapsed) / 1000);
+    toast(`⏳ Agla OTP bhejne ke liye ${formatMinSec(waitSec)} wait karein.`);
+    return false;
+  }
+
+  return true;
+}
+
+function startOtpTimers(email) {
+  if (otpExpiryInterval) clearInterval(otpExpiryInterval);
+  if (resendCooldownInterval) clearInterval(resendCooldownInterval);
+
+  otpCreatedAt = Date.now();
+  otpIsExpired = false;
+
+  const expBox = document.getElementById('otpExpiryTimerBox');
+  const expText = document.getElementById('otpExpiryCountdown');
+  const verifyBtn = document.getElementById('btnVerifyOtpSubmit');
+  const resendBtn = document.getElementById('btnResendOtp');
+  const quotaTag = document.getElementById('otpDailyQuotaTag');
+
+  const rec = getOtpQuotaRecord(email);
+  const leftToday = Math.max(0, MAX_DAILY_OTPS - rec.count);
+  if (quotaTag) quotaTag.textContent = `Today's remaining OTPs: ${leftToday} of ${MAX_DAILY_OTPS}`;
+
+  if (expBox) {
+    expBox.style.color = '#b45309';
+    expBox.style.borderColor = 'rgba(198,161,91,0.4)';
+    expBox.innerHTML = `⏳ OTP Valid for: <span id="otpExpiryCountdown">02:00</span>`;
+  }
+  if (verifyBtn) {
+    verifyBtn.disabled = false;
+    verifyBtn.style.opacity = '1';
+  }
+
+  // 1. 2-Minute OTP Expiry Countdown
+  otpExpiryInterval = setInterval(() => {
+    const remainingMs = OTP_EXPIRY_MS - (Date.now() - otpCreatedAt);
+    const liveSpan = document.getElementById('otpExpiryCountdown');
+    if (remainingMs <= 0) {
+      clearInterval(otpExpiryInterval);
+      otpIsExpired = true;
+      if (expBox) {
+        expBox.style.color = '#dc2626';
+        expBox.style.borderColor = '#dc2626';
+        expBox.innerHTML = `❌ OTP Expired! 5 minutes baad Resend OTP karein.`;
+      }
+      if (verifyBtn) {
+        verifyBtn.disabled = true;
+        verifyBtn.style.opacity = '0.5';
+      }
+    } else if (liveSpan) {
+      liveSpan.textContent = formatMinSec(Math.ceil(remainingMs / 1000));
+    }
+  }, 1000);
+
+  // 2. 5-Minute Resend Cooldown Countdown
+  function updateResendState() {
+    const latestRec = getOtpQuotaRecord(email);
+    if (!resendBtn) return;
+
+    if (latestRec.count >= MAX_DAILY_OTPS) {
+      resendBtn.disabled = true;
+      resendBtn.style.opacity = '0.5';
+      resendBtn.style.cursor = 'not-allowed';
+      resendBtn.textContent = 'Daily Limit Reached (3/3 OTPs Used)';
+      if (resendCooldownInterval) clearInterval(resendCooldownInterval);
+      return;
+    }
+
+    const waitMs = OTP_RESEND_WAIT_MS - (Date.now() - latestRec.lastSentAt);
+    if (waitMs > 0) {
+      resendBtn.disabled = true;
+      resendBtn.style.opacity = '0.55';
+      resendBtn.style.cursor = 'not-allowed';
+      resendBtn.style.textDecoration = 'none';
+      resendBtn.textContent = `Resend OTP in ${formatMinSec(Math.ceil(waitMs / 1000))}`;
+    } else {
+      resendBtn.disabled = false;
+      resendBtn.style.opacity = '1';
+      resendBtn.style.cursor = 'pointer';
+      resendBtn.style.textDecoration = 'underline';
+      resendBtn.textContent = '🔄 Resend OTP Now';
+      if (resendCooldownInterval) clearInterval(resendCooldownInterval);
+    }
+  }
+
+  updateResendState();
+  resendCooldownInterval = setInterval(updateResendState, 1000);
+}
+
 function switchAuthScreen(screen) {
-  ['authStepRegister', 'authStepOtp', 'authStepCreateMpin', 'authStepLogin', 'authStepForgot'].forEach(id => {
+  ['authStepRegister', 'authStepOtp', 'authStepLogin'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -4203,139 +4321,211 @@ function switchAuthScreen(screen) {
   const subEl = document.getElementById('formSubtitle');
   const wTitleEl = document.getElementById('welcomeTitle');
   const wDescEl = document.getElementById('welcomeDesc');
+  const backBtn = document.getElementById('otpBackBtn');
 
-  const isSignupFlow = (screen === 'register' || screen === 'otp' || screen === 'createMpin');
+  const isSignupFlow = (screen === 'register' || (screen === 'otp' && authFlowMode === 'register'));
   if (gateway) gateway.classList.toggle('is-signup', isSignupFlow);
 
   if (screen === 'register') {
+    authFlowMode = 'register';
     document.getElementById('authStepRegister').style.display = 'block';
     if (titleEl) titleEl.textContent = 'Create Account';
-    if (subEl) subEl.textContent = 'Join Isha Jewellers family';
+    if (subEl) subEl.textContent = 'All * marked fields are compulsory';
     if (wTitleEl) wTitleEl.textContent = 'Join Us Today!';
     if (wDescEl) wDescEl.textContent = 'Create your royal vault account for live bullion rates, orders & exclusive rewards.';
+  } else if (screen === 'login') {
+    authFlowMode = 'login';
+    document.getElementById('authStepLogin').style.display = 'block';
+    if (titleEl) titleEl.textContent = 'Sign In';
+    if (subEl) subEl.textContent = 'Enter your registered Email ID *';
+    if (wTitleEl) wTitleEl.textContent = 'Welcome Back!';
+    if (wDescEl) wDescEl.textContent = 'Sign in with instant Email OTP to explore 100% BIS 916 Hallmarked Jewellery.';
   } else if (screen === 'otp') {
     document.getElementById('authStepOtp').style.display = 'block';
     if (titleEl) titleEl.textContent = 'Verify OTP';
-    if (subEl) subEl.textContent = 'Enter the 4-digit code shown below';
-  } else if (screen === 'createMpin') {
-    document.getElementById('authStepCreateMpin').style.display = 'block';
-    if (titleEl) titleEl.textContent = 'Set Security MPIN';
-    if (subEl) subEl.textContent = 'Create a 4-digit PIN for fast sign in';
-  } else if (screen === 'login') {
-    document.getElementById('authStepLogin').style.display = 'block';
-    if (titleEl) titleEl.textContent = 'Hello!';
-    if (subEl) subEl.textContent = 'Sign in to your account';
-    if (wTitleEl) wTitleEl.textContent = 'Welcome Back!';
-    if (wDescEl) wDescEl.textContent = 'Sign in to explore 100% BIS 916 Hallmarked Gold & Assayed Silver collections.';
-  } else if (screen === 'forgot') {
-    document.getElementById('authStepForgot').style.display = 'block';
-    document.getElementById('forgotMobileStep').style.display = 'block';
-    document.getElementById('forgotOtpStep').style.display = 'none';
-    document.getElementById('forgotSuccessBox').style.display = 'none';
-    if (titleEl) titleEl.textContent = 'Recover MPIN';
-    if (subEl) subEl.textContent = 'Verify mobile to view your MPIN';
+    const targetMail = authFlowMode === 'login'
+      ? (pendingLoginUser ? pendingLoginUser.email : '')
+      : (tempRegData.email || '');
+    if (subEl) subEl.textContent = `Enter 4-digit OTP sent to ${targetMail}`;
+    if (backBtn) {
+      backBtn.textContent = authFlowMode === 'login' ? '‹ Change Email' : '‹ Change Details';
+      backBtn.onclick = () => switchAuthScreen(authFlowMode);
+    }
   }
 }
-
 
 function checkUserLoginGateway() {
   const gateway = document.getElementById('firstTimeLoginGateway');
-  if (!userAuth || !userAuth.loggedIn || !userAuth.phone) {
-    if (gateway) {
-      gateway.style.display = 'flex';
-      const hasAnyUser = Object.keys(allUsersDb).length > 0;
-      switchAuthScreen(hasAnyUser ? 'login' : 'register');
-    }
-  } else {
+  if (userAuth && userAuth.loggedIn && (userAuth.email || userAuth.phone)) {
     if (gateway) gateway.style.display = 'none';
+    return;
+  }
+
+  if (gateway) {
+    gateway.style.display = 'flex';
+    const hasAnyUser = Object.keys(allUsersDb).length > 0;
+    switchAuthScreen(hasAnyUser ? 'login' : 'register');
   }
 }
 
-
- async function triggerOtpSimulation() {
-  const name = document.getElementById('regName').value.trim();
+// 1. CREATE NEW ACCOUNT -> SEND OTP
+async function triggerOtpSimulation() {
+  const fName = document.getElementById('regFirstName').value.trim();
+  const mName = document.getElementById('regMiddleName').value.trim();
+  const lName = document.getElementById('regLastName').value.trim();
   const mobile = document.getElementById('regMobile').value.trim();
-  const email = document.getElementById('regEmail').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
 
-  if (!name) { toast("⚠️ Kripya apna Full Name daalein!"); return; }
+  if (!fName) { toast("⚠️ First Name (*) compulsory hai!"); return; }
+  if (!lName) { toast("⚠️ Last Name (*) compulsory hai!"); return; }
   if (!mobile || mobile.length !== 10 || !/^\d+$/.test(mobile)) {
-    toast("⚠️ Kripya valid 10-digit mobile number daalein!");
+    toast("⚠️ 10-Digit Mobile Number (*) compulsory hai!");
     return;
   }
   if (!email || !email.includes('@')) {
-    toast("⚠️ OTP ke liye valid Email address daalein!");
+    toast("⚠️ Valid Email Address (*) compulsory hai!");
     return;
   }
 
-  tempRegData = { name, mobile, email };
+  if (!checkCanSendOtp(email)) return;
+
+  const fullName = [fName, mName, lName].filter(Boolean).join(' ');
+  tempRegData = { firstName: fName, middleName: mName, lastName: lName, name: fullName, mobile, email };
   generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  authFlowMode = 'register';
+
   toast("⏳ Email par OTP bheja ja raha hai...");
 
   try {
     await emailjs.send("service_gsky9d9", "template_hl3jqwk", {
-      to_name: name,
+      to_name: fullName,
       to_email: email,
       otp: generatedOtp
     });
 
-    const otpBanner = document.getElementById('dispAutoOtpBox');
-    if (otpBanner) otpBanner.style.display = 'none';
+    const rec = getOtpQuotaRecord(email);
+    rec.count += 1;
+    rec.lastSentAt = Date.now();
+    saveOtpQuotaRecord(email, rec);
 
     document.getElementById('enteredOtpBox').value = '';
     switchAuthScreen('otp');
-    toast("📧 OTP aapke Email par bhej diya gaya hai!");
+    startOtpTimers(email);
+    toast("📧 OTP bhej diya gaya hai! (2 min mein verify karein)");
   } catch (err) {
     console.error("EmailJS Error:", err);
-    const reason = (err && (err.text || err.message)) ? (err.text || err.message) : "Unknown Error";
-    alert("EmailJS Error: " + reason);
-    toast("❌ " + reason);
+    toast("❌ Email bhejne mein error aaya, internet check karein.");
   }
-
 }
 
-function verifyOtpAndProceed() {
-  const entered = document.getElementById('enteredOtpBox').value.trim();
-  if (entered !== generatedOtp) {
-    toast("❌ Galat OTP! Apna Email inbox check karein.");
-    return;
-  }
-  document.getElementById('newMpin').value = '';
-  document.getElementById('confirmMpin').value = '';
-  switchAuthScreen('createMpin');
-  toast("✓ Email OTP Verified! Ab 4-digit MPIN banayein.");
-}
-
-async function triggerForgotOtp() {
-  const phone = document.getElementById('forgotMobileInput').value.trim();
-  const user = allUsersDb[phone];
-  if (!phone || phone.length !== 10 || !user) {
-    toast("❌ Yeh mobile number registered nahi hai!");
-    return;
-  }
-  if (!user.email) {
-    toast("⚠️ Is account mein Email ID link nahi hai!");
+// 2. SIGN IN -> EMAIL SE OTP BHEJEIN
+async function triggerLoginOtp() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  if (!email || !email.includes('@')) {
+    toast("⚠️ Registered Email ID (*) compulsory hai!");
     return;
   }
 
-  generatedForgotOtp = Math.floor(1000 + Math.random() * 9000).toString();
-  toast("⏳ Registered Email par recovery OTP bheja ja raha hai...");
+  let foundUser = allUsersDb[email];
+  if (!foundUser) {
+    foundUser = Object.values(allUsersDb).find(u => u && String(u.email || '').toLowerCase() === email);
+  }
+
+  if (!foundUser) {
+    toast("❌ Yeh Email registered nahi hai! Pehle Create New karein.");
+    return;
+  }
+
+  if (!checkCanSendOtp(email)) return;
+
+  pendingLoginUser = foundUser;
+  generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  authFlowMode = 'login';
+
+  toast("⏳ Email par Sign In OTP bheja ja raha hai...");
 
   try {
     await emailjs.send("service_gsky9d9", "template_hl3jqwk", {
-      to_name: user.name || "Customer",
-      to_email: user.email,
-      otp: generatedForgotOtp
+      to_name: foundUser.name || "Customer",
+      to_email: email,
+      otp: generatedOtp
     });
 
-    const fBanner = document.getElementById('dispForgotAutoOtp');
-    if (fBanner) fBanner.style.display = 'none';
+    const rec = getOtpQuotaRecord(email);
+    rec.count += 1;
+    rec.lastSentAt = Date.now();
+    saveOtpQuotaRecord(email, rec);
 
-    document.getElementById('forgotMobileStep').style.display = 'none';
-    document.getElementById('forgotOtpStep').style.display = 'block';
-    toast(`📧 OTP (${user.email}) par bhej diya gaya hai!`);
+    document.getElementById('enteredOtpBox').value = '';
+    switchAuthScreen('otp');
+    startOtpTimers(email);
+    toast("📧 Sign In OTP bhej diya gaya hai! (2 min mein verify karein)");
   } catch (err) {
     console.error("EmailJS Error:", err);
-    toast("❌ Recovery email bhejne mein error aaya.");
+    toast("❌ OTP bhejne mein error aaya, internet check karein.");
+  }
+}
+
+// 3. RESEND OTP (5 MINUTE BAAD HI ACTIVE HOGA)
+function handleResendOtp() {
+  if (authFlowMode === 'login') {
+    triggerLoginOtp();
+  } else {
+    triggerOtpSimulation();
+  }
+}
+
+// 4. OTP VERIFY (2 MINUTE VALIDITY CHECK + AUTO OPEN APP)
+function verifyOtpAndOpenApp() {
+  const entered = document.getElementById('enteredOtpBox').value.trim();
+
+  if (otpIsExpired || (Date.now() - otpCreatedAt > OTP_EXPIRY_MS)) {
+    otpIsExpired = true;
+    toast("❌ Yeh OTP 2 minute baad invalid ho chuka hai! Resend OTP karein.");
+    return;
+  }
+
+  if (!entered || entered !== generatedOtp) {
+    toast("❌ Galat OTP! Apna Email inbox check karein.");
+    return;
+  }
+
+  if (otpExpiryInterval) clearInterval(otpExpiryInterval);
+  if (resendCooldownInterval) clearInterval(resendCooldownInterval);
+
+  if (authFlowMode === 'register') {
+    const newUser = {
+      firstName: tempRegData.firstName,
+      middleName: tempRegData.middleName,
+      lastName: tempRegData.lastName,
+      name: tempRegData.name,
+      phone: tempRegData.mobile,
+      email: tempRegData.email,
+      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200"
+    };
+
+    allUsersDb[tempRegData.email] = newUser;
+    localStorage.setItem('isha_registered_users', JSON.stringify(allUsersDb));
+    localStorage.setItem('isha_user_profile', JSON.stringify(newUser));
+
+    userAuth = { loggedIn: true, email: tempRegData.email, phone: tempRegData.mobile };
+    localStorage.setItem('isha_user_auth', JSON.stringify(userAuth));
+
+    document.getElementById('firstTimeLoginGateway').style.display = 'none';
+    initAppUIFully();
+    toast(`🎉 Welcome, ${newUser.name}!`);
+  } else if (authFlowMode === 'login' && pendingLoginUser) {
+    userAuth = {
+      loggedIn: true,
+      email: pendingLoginUser.email,
+      phone: pendingLoginUser.phone || ""
+    };
+    localStorage.setItem('isha_user_auth', JSON.stringify(userAuth));
+    localStorage.setItem('isha_user_profile', JSON.stringify(pendingLoginUser));
+
+    document.getElementById('firstTimeLoginGateway').style.display = 'none';
+    initAppUIFully();
+    toast(`👋 Welcome back, ${pendingLoginUser.name}!`);
   }
 }
 
@@ -6911,7 +7101,7 @@ function showPage(id, navEl) {
 
 function logoutUser() {
   if (confirm("Log out from Isha Jewellers?")) {
-    userAuth = { loggedIn: false, phone: "" };
+    userAuth = { loggedIn: false, email: "", phone: "" };
     localStorage.removeItem('isha_user_auth');
     localStorage.removeItem('isha_cart');
     localStorage.removeItem('isha_wishlist');
