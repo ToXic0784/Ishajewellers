@@ -12,7 +12,11 @@
 <!-- Vector PDF Engine -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- EmailJS Real OTP Engine -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init("h9o1GWgQ7XfnvzNEn");
+</script>
 
 <style>
 
@@ -811,7 +815,7 @@ body.dark-mode header .brand-name{
 header .brand-name .gold-accent{
   background:linear-gradient(110deg, #7c1d33 15%, #c59b48 45%, #fff0a8 52%, #c59b48 62%, #8a5a14 88%);
   background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 header .header-cart-btn{
   color:#2a0a12;
@@ -856,7 +860,7 @@ header .search-bar:focus-within{
   font-weight:700;
   background:linear-gradient(110deg, #9a742b 20%, #c59b48 42%, #fff3b0 50%, #c59b48 58%, #9a742b 80%);
   background-size:220% auto;
-  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .brand-name.play-royal-reveal{
   animation:royalTitleReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1480,7 +1484,7 @@ body.theme-diamond .product-img-wrap{
 .product-title{
   font-size:11.5px;font-weight:700;color:var(--text-main);
   line-height:1.3;
-  display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .product-price{
   font-size:13px;font-weight:800;color:#9a742b;letter-spacing:0.2px;
@@ -2007,6 +2011,7 @@ body.dark-mode .search-clear-btn{color:#ffd700;}
   background:rgba(198,161,91,0.18);
   color:var(--text-main);
 }
+:var(--gold);}
 
   /* CUSTOMER HOME WELCOME CARD */
 .home-welcome-card{
@@ -2396,7 +2401,6 @@ header .brand-name .gold-accent {
   );
   background-size: 220% auto;
   -webkit-background-clip: text;
-  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: goldLightSweep 8s ease-in-out infinite;
 }
@@ -2858,7 +2862,6 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
   margin-bottom:10px !important;
   display:-webkit-box !important;
   -webkit-line-clamp:2 !important;
-  line-clamp:2 !important;
   -webkit-box-orient:vertical !important;
   overflow:hidden !important;
 }
@@ -2878,44 +2881,6 @@ body.dark-mode .clean-drawer-row.logout-row .clean-drawer-icon{
   .ad-hero-sub{font-size:13.5px !important;margin-bottom:16px !important;}
   .ad-shop-btn{padding:11px 24px !important;font-size:13px !important;}
 }
-
-/* CONTINUE WITH GOOGLE BUTTON & DIVIDER */
-.auth-or-divider{
-  display:flex;align-items:center;gap:10px;
-  margin:14px 4px 12px;font-size:11px;font-weight:700;
-  color:var(--auth-muted);text-transform:uppercase;letter-spacing:0.6px;
-}
-.auth-or-divider::before,
-.auth-or-divider::after{
-  content:'';flex:1;height:1px;background:rgba(198,161,91,0.35);
-}
-
-.auth-google-btn{
-  width:100%;max-width:260px;height:44px;margin:0 auto;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  border-radius:999px;
-  background:#FFFFFF;
-  border:1.5px solid rgba(198,161,91,0.45);
-  color:#292522;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:13px;font-weight:700;
-  cursor:pointer;
-  box-shadow:0 6px 18px -6px rgba(41,37,34,0.14);
-  transition:transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.auth-google-btn:hover{
-  border-color:var(--auth-theme);
-  box-shadow:0 8px 22px -6px rgba(198,161,91,0.32);
-}
-.auth-google-btn:active{
-  transform:scale(0.97);
-}
-body.dark-mode .auth-google-btn{
-  background:#251D2E;
-  color:#F8F6F3;
-  border-color:rgba(216,185,120,0.45);
-}
-
 
 </style>
 </head>
@@ -3009,7 +2974,6 @@ body.dark-mode .auth-google-btn{
 
     <!-- Left Form Pane -->
     <div class="auth-form-pane">
-      <!-- Stylized iJ + Lotus Crest -->
       <div class="auth-mobile-crest">
         <svg width="32" height="32" viewBox="0 0 120 130" fill="none">
           <g fill="#ffd57e">
@@ -3023,21 +2987,18 @@ body.dark-mode .auth-google-btn{
         </svg>
       </div>
 
-      <h1 class="auth-main-title" id="formTitle">Welcome to Isha Jewellers</h1>
-      <p class="auth-main-subtitle" id="formSubtitle">Sign in to explore royal collections</p>
-
-      <!-- Error / Status Box -->
-      <div id="ijAuthErrorBox" style="display:none;background:rgba(220,38,38,0.1);border:1px solid #dc2626;color:#b91c1c;font-size:11px;font-weight:700;padding:8px 12px;border-radius:12px;text-align:center;margin-bottom:12px;"></div>
+      <h1 class="auth-main-title" id="formTitle">Hello!</h1>
+      <p class="auth-main-subtitle" id="formSubtitle">Sign in to Isha Jewellers</p>
 
       <!-- STEP 1: SIGN IN -->
-      <div id="authStepLogin">
+      <div id="authStepLogin" style="display:none;">
         <div class="pill-input">
           <span class="icon-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+              <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
             </svg>
           </span>
-         <input type="email" id="loginUsername" placeholder="Registered Email Address *" autocomplete="email" />
+          <input type="tel" id="loginMobile" maxlength="10" placeholder="10-Digit Mobile Number" />
         </div>
 
         <div class="pill-input">
@@ -3046,87 +3007,52 @@ body.dark-mode .auth-google-btn{
               <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </span>
-          <input type="password" id="loginPassword" placeholder="Password *" autocomplete="current-password" />
-          <button type="button" onclick="toggleIjPassword('loginPassword', 'ijEye1')" style="background:none;border:none;color:var(--auth-muted);cursor:pointer;padding:4px;display:flex;align-items:center;" title="Show/Hide Password">
-            <svg id="ijEye1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </button>
+          <input type="password" id="loginMpin" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="4-Digit MPIN" />
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;margin:2px 8px 12px;font-size:11.5px;">
-          <label style="display:flex;align-items:center;gap:6px;color:var(--auth-muted);font-weight:600;cursor:pointer;">
-            <input type="checkbox" id="ijRememberMe" checked style="accent-color:#8a5a14;width:14px;height:14px;">
-            Remember me
-          </label>
-          <a href="javascript:void(0)" onclick="switchAuthScreen('forgot')" style="color:#9f1239;font-weight:700;text-decoration:none;">Forgot password?</a>
+        <div style="text-align:right;margin:-4px 8px 8px;">
+          <a href="javascript:void(0)" onclick="openForgotMpinView()" style="font-size:11px;color:#9f1239;font-weight:700;text-decoration:none;">Forgot MPIN?</a>
         </div>
 
-        <button type="button" class="auth-pill-submit" id="btnIjSignIn" onclick="verifyUserPasswordLogin()">Sign In</button>
-
-        <div class="auth-or-divider">or</div>
-
-        <button type="button" class="auth-google-btn" onclick="openIjGoogleLoginModal()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-3 0 262 262" preserveAspectRatio="xMidYMid" aria-hidden="true" focusable="false">
-            <path d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622 38.755 30.023 2.685.268c24.659-22.774 38.875-56.282 38.875-96.027" fill="#4285F4"/>
-            <path d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055-34.523 0-63.824-22.773-74.269-54.25l-1.531.13-40.298 31.187-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1" fill="#34A853"/>
-            <path d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82 0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602l42.356-32.782" fill="#FBBC05"/>
-            <path d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0 79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251" fill="#EB4335"/>
-          </svg>
-          <span>Continue with Google</span>
-        </button>
+        <button type="button" class="auth-pill-submit" onclick="verifyUserMpinLogin()">Sign In</button>
 
         <p class="auth-switch-view">
           <span>Don't have an account?</span>
-          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">Sign Up</button>
+          <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">Create</button>
         </p>
       </div>
 
-      <!-- STEP 2: SIGN UP (CREATE ACCOUNT) -->
-      <div id="authStepRegister" style="display:none;">
+      <!-- STEP 2: NEW ACCOUNT -->
+      <div id="authStepRegister">
         <div class="pill-input">
           <span class="icon-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
             </svg>
           </span>
-          <input type="text" id="regFullName" placeholder="Full Name *" />
+          <input type="text" id="regName" placeholder="Full Name *" />
         </div>
 
         <div class="pill-input">
-          <span class="icon-badge">ID</span>
-          <input type="text" id="regUsername" placeholder="Username / User ID *" />
-        </div>
-
-        <div class="pill-input">
-          <span class="icon-badge">🔒</span>
-          <input type="password" id="regPassword" placeholder="Password (min 6 chars) *" />
-          <button type="button" onclick="toggleIjPassword('regPassword', 'ijEye2')" style="background:none;border:none;color:var(--auth-muted);cursor:pointer;padding:4px;display:flex;align-items:center;">
-            <svg id="ijEye2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
+          <span class="icon-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
             </svg>
-          </button>
+          </span>
+          <input type="tel" id="regMobile" maxlength="10" placeholder="10-Digit Mobile *" />
         </div>
 
         <div class="pill-input">
-          <span class="icon-badge">✓</span>
-          <input type="password" id="regConfirmPassword" placeholder="Confirm Password *" />
-          <button type="button" onclick="toggleIjPassword('regConfirmPassword', 'ijEye3')" style="background:none;border:none;color:var(--auth-muted);cursor:pointer;padding:4px;display:flex;align-items:center;">
-            <svg id="ijEye3" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
+          <span class="icon-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
-          </button>
+          </span>
+          <input type="email" id="regEmail" placeholder="E-mail Address *" required />
+
         </div>
 
-        <div class="pill-input">
-          <span class="icon-badge">📱</span>
-          <input type="tel" id="regMobile" maxlength="10" placeholder="Mobile Number (10 digits) *" />
-        </div>
-
-        <button type="button" class="auth-pill-submit" onclick="proceedToEmailOtpStep()">Continue to Verify Email ➔</button>
+        <button type="button" class="auth-pill-submit" onclick="triggerOtpSimulation()">Get Instant OTP</button>
 
         <p class="auth-switch-view">
           <span>Already have an account?</span>
@@ -3134,37 +3060,56 @@ body.dark-mode .auth-google-btn{
         </p>
       </div>
 
-      <!-- STEP 3: EMAIL & 4-DIGIT OTP VERIFICATION -->
+      <!-- STEP 3: OTP VERIFY -->
       <div id="authStepOtp" style="display:none;">
+        <div class="auth-otp-banner" id="dispAutoOtpBox">4829</div>
         <div class="pill-input">
-          <span class="icon-badge">✉️</span>
-          <input type="email" id="regEmailInput" placeholder="Enter your Email address *" />
+          <span class="icon-badge">🔑</span>
+          <input type="tel" id="enteredOtpBox" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="Enter 4-Digit OTP" />
         </div>
-
-        <button type="button" id="btnSendIjEmailOtp" class="auth-pill-submit" style="margin-bottom:14px;" onclick="sendIjSignupOtp()">Send 6-Digit OTP</button>
-
-        <div id="ijOtpVerifySection" style="display:none;border-top:1px dashed rgba(198,161,91,0.45);padding-top:12px;">
-          <p id="ijOtpSentMsg" style="font-size:11px;color:#16a34a;font-weight:700;text-align:center;margin-bottom:8px;"></p>
-          <div class="pill-input">
-            <span class="icon-badge">🔑</span>
-            <input type="tel" id="regOtpCodeInput" maxlength="6" inputmode="numeric" class="pill-mpin-input" style="text-align:center;" placeholder="6-Digit OTP" />
-          </div>
-          <button type="button" id="btnVerifyIjOtp" class="auth-pill-submit" style="background:linear-gradient(135deg,#15803d,#22c55e);" onclick="verifyIjOtpAndCreateAccount()">✓ Verify & Create Account</button>
-        </div>
-
+        <button type="button" class="auth-pill-submit" onclick="verifyOtpAndProceed()">Verify OTP</button>
         <p class="auth-switch-view">
           <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('register')">‹ Change Details</button>
         </p>
       </div>
 
-      <!-- STEP 4: FORGOT PASSWORD (EMAIL RESET) -->
-      <div id="authStepForgot" style="display:none;">
+      <!-- STEP 4: CREATE MPIN -->
+      <div id="authStepCreateMpin" style="display:none;">
         <div class="pill-input">
-          <span class="icon-badge">✉️</span>
-          <input type="email" id="forgotEmailInput" placeholder="Enter registered Email address *" />
+          <span class="icon-badge">🔒</span>
+          <input type="password" id="newMpin" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="New 4-Digit MPIN" />
+        </div>
+        <div class="pill-input">
+          <span class="icon-badge">✓</span>
+          <input type="password" id="confirmMpin" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="Confirm MPIN" />
+        </div>
+        <button type="button" class="auth-pill-submit" onclick="saveNewUserAccount()">Complete Setup</button>
+      </div>
+
+      <!-- STEP 5: FORGOT MPIN -->
+      <div id="authStepForgot" style="display:none;">
+        <div id="forgotMobileStep">
+          <div class="pill-input">
+            <span class="icon-badge">📱</span>
+            <input type="tel" id="forgotMobileInput" maxlength="10" placeholder="Registered 10-Digit Mobile" />
+          </div>
+          <button type="button" class="auth-pill-submit" onclick="triggerForgotOtp()">Get Recovery OTP</button>
         </div>
 
-        <button type="button" id="btnSendForgotEmail" class="auth-pill-submit" onclick="sendIjPasswordResetRequest()">Send Reset Request</button>
+        <div id="forgotOtpStep" style="display:none;">
+          <div class="auth-otp-banner" id="dispForgotAutoOtp">5912</div>
+          <div class="pill-input">
+            <span class="icon-badge">🔑</span>
+            <input type="tel" id="forgotOtpInputBox" maxlength="4" inputmode="numeric" class="pill-mpin-input" placeholder="Enter 4-Digit OTP" />
+          </div>
+          <button type="button" class="auth-pill-submit" onclick="verifyForgotOtpAndShowMpin()">Reveal MPIN</button>
+        </div>
+
+        <div id="forgotSuccessBox" style="display:none;background:rgba(46,204,113,0.12);border:1px solid #2ecc71;padding:12px;border-radius:16px;text-align:center;">
+          <span style="font-size:11px;color:#16a34a;font-weight:700;">Aapka 4-Digit MPIN:</span>
+          <b style="font-size:24px;letter-spacing:8px;color:#16a34a;display:block;margin:6px 0;" id="revealedMpinTag">----</b>
+          <button type="button" class="auth-pill-submit" onclick="switchAuthScreen('login')">Go to Sign In</button>
+        </div>
 
         <p class="auth-switch-view">
           <button type="button" class="auth-switch-btn" onclick="switchAuthScreen('login')">‹ Back to Sign In</button>
@@ -3172,7 +3117,7 @@ body.dark-mode .auth-google-btn{
       </div>
     </div>
 
-    <!-- Right Welcome Pane (Tablet & Desktop) -->
+    <!-- Right Welcome Pane (Shows on Tablet & Laptop) -->
     <div class="auth-welcome-pane">
       <div class="welcome-crest-lg">
         <svg width="46" height="46" viewBox="0 0 120 130" fill="none">
@@ -4178,10 +4123,7 @@ body.dark-mode .auth-google-btn{
 </div>
 <div class="toast-msg" id="toast"></div>
 
-
 <script>
-
-  
 function safeNum(val, fallback = 0) {
   if (val === undefined || val === null || val === '') return fallback;
   if (typeof val === 'number') return isNaN(val) ? fallback : val;
@@ -4247,46 +4189,14 @@ try { cart = JSON.parse(localStorage.getItem('isha_cart')) || []; } catch(e){}
 try { wishlist = JSON.parse(localStorage.getItem('isha_wishlist')) || []; } catch(e){}
 try { myOrders = JSON.parse(localStorage.getItem('isha_orders')) || []; } catch(e){}
 try { scratchedStateMap = JSON.parse(localStorage.getItem('isha_scratched')) || {}; } catch(e){}
-// ================= REAL SUPABASE AUTHENTICATION (6-DIGIT EMAIL OTP + GOOGLE OAUTH) ================= //
-const SUPABASE_URL = "https://xywvqcpmekefswxwejmv.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_iR60x7TPp05tdfOdJBHROA_E3CE7jD0";
-const ijSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let pendingIjSignup = null;
-
-function showIjAuthMessage(msg, isSuccess = false) {
-  const box = document.getElementById('ijAuthErrorBox');
-  if (!box) return;
-  if (!msg) {
-    box.style.display = 'none';
-    return;
-  }
-  box.style.display = 'block';
-  box.style.background = isSuccess ? 'rgba(22,163,74,0.12)' : 'rgba(220,38,38,0.1)';
-  box.style.borderColor = isSuccess ? '#16a34a' : '#dc2626';
-  box.style.color = isSuccess ? '#15803d' : '#b91c1c';
-  box.textContent = msg;
-}
-
-function toggleIjPassword(inputId, eyeId) {
-  const inp = document.getElementById(inputId);
-  const eye = document.getElementById(eyeId);
-  if (!inp) return;
-  if (inp.type === 'password') {
-    inp.type = 'text';
-    if (eye) eye.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
-  } else {
-    inp.type = 'password';
-    if (eye) eye.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
-  }
-}
-
+// ================= AUTHENTICATION HANDLERS ================= //
+/** @param {'register' | 'otp' | 'createMpin' | 'login' | 'forgot'} screen */
 function switchAuthScreen(screen) {
-  ['authStepLogin', 'authStepRegister', 'authStepOtp', 'authStepForgot'].forEach(id => {
+  ['authStepRegister', 'authStepOtp', 'authStepCreateMpin', 'authStepLogin', 'authStepForgot'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
-  showIjAuthMessage('');
 
   const gateway = document.getElementById('firstTimeLoginGateway');
   const titleEl = document.getElementById('formTitle');
@@ -4294,277 +4204,143 @@ function switchAuthScreen(screen) {
   const wTitleEl = document.getElementById('welcomeTitle');
   const wDescEl = document.getElementById('welcomeDesc');
 
-  const isSignupFlow = (screen === 'register' || screen === 'otp');
+  const isSignupFlow = (screen === 'register' || screen === 'otp' || screen === 'createMpin');
   if (gateway) gateway.classList.toggle('is-signup', isSignupFlow);
 
-  if (screen === 'login') {
-    document.getElementById('authStepLogin').style.display = 'block';
-    if (titleEl) titleEl.textContent = 'Welcome to Isha Jewellers';
-    if (subEl) subEl.textContent = 'Sign in to explore royal collections';
-    if (wTitleEl) wTitleEl.textContent = 'Welcome Back!';
-    if (wDescEl) wDescEl.textContent = 'Sign in to explore 100% BIS 916 Hallmarked Gold & Assayed Silver collections.';
-  } else if (screen === 'register') {
+  if (screen === 'register') {
     document.getElementById('authStepRegister').style.display = 'block';
     if (titleEl) titleEl.textContent = 'Create Account';
-    if (subEl) subEl.textContent = 'Set your details & password';
+    if (subEl) subEl.textContent = 'Join Isha Jewellers family';
     if (wTitleEl) wTitleEl.textContent = 'Join Us Today!';
     if (wDescEl) wDescEl.textContent = 'Create your royal vault account for live bullion rates, orders & exclusive rewards.';
   } else if (screen === 'otp') {
     document.getElementById('authStepOtp').style.display = 'block';
-    document.getElementById('ijOtpVerifySection').style.display = 'none';
-    if (titleEl) titleEl.textContent = 'Verify Your Email';
-    if (subEl) subEl.textContent = 'Enter email to receive 6-digit OTP';
+    if (titleEl) titleEl.textContent = 'Verify OTP';
+    if (subEl) subEl.textContent = 'Enter the 4-digit code shown below';
+  } else if (screen === 'createMpin') {
+    document.getElementById('authStepCreateMpin').style.display = 'block';
+    if (titleEl) titleEl.textContent = 'Set Security MPIN';
+    if (subEl) subEl.textContent = 'Create a 4-digit PIN for fast sign in';
+  } else if (screen === 'login') {
+    document.getElementById('authStepLogin').style.display = 'block';
+    if (titleEl) titleEl.textContent = 'Hello!';
+    if (subEl) subEl.textContent = 'Sign in to your account';
+    if (wTitleEl) wTitleEl.textContent = 'Welcome Back!';
+    if (wDescEl) wDescEl.textContent = 'Sign in to explore 100% BIS 916 Hallmarked Gold & Assayed Silver collections.';
   } else if (screen === 'forgot') {
     document.getElementById('authStepForgot').style.display = 'block';
-    if (titleEl) titleEl.textContent = 'Reset Password';
-    if (subEl) subEl.textContent = 'Enter your registered email address';
+    document.getElementById('forgotMobileStep').style.display = 'block';
+    document.getElementById('forgotOtpStep').style.display = 'none';
+    document.getElementById('forgotSuccessBox').style.display = 'none';
+    if (titleEl) titleEl.textContent = 'Recover MPIN';
+    if (subEl) subEl.textContent = 'Verify mobile to view your MPIN';
   }
 }
 
-async function checkUserLoginGateway() {
+
+function checkUserLoginGateway() {
   const gateway = document.getElementById('firstTimeLoginGateway');
-  const savedRememberUser = localStorage.getItem('isha_remembered_username');
-  if (savedRememberUser && document.getElementById('loginUsername')) {
-    document.getElementById('loginUsername').value = savedRememberUser;
-  }
-
-  try {
-    const { data: { session } } = await ijSupabase.auth.getSession();
-    if (session && session.user) {
-      applySupabaseUserSession(session.user);
-      if (gateway) gateway.style.display = 'none';
-      return;
-    }
-  } catch (e) {}
-
-  if (!userAuth || !userAuth.loggedIn) {
+  if (!userAuth || !userAuth.loggedIn || !userAuth.phone) {
     if (gateway) {
       gateway.style.display = 'flex';
-      switchAuthScreen('login');
+      const hasAnyUser = Object.keys(allUsersDb).length > 0;
+      switchAuthScreen(hasAnyUser ? 'login' : 'register');
     }
   } else {
     if (gateway) gateway.style.display = 'none';
   }
 }
 
-function applySupabaseUserSession(sbUser) {
-  const meta = sbUser.user_metadata || {};
-  const email = sbUser.email || '';
-  const fullName = meta.full_name || meta.name || email.split('@')[0] || 'Customer';
-  const phone = meta.phone || '';
-  const avatar = meta.avatar_url || meta.picture || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200';
 
-  userAuth = {
-    loggedIn: true,
-    uid: sbUser.id,
-    username: meta.username || email,
-    phone: phone,
-    email: email
-  };
-  localStorage.setItem('isha_user_auth', JSON.stringify(userAuth));
+ async function triggerOtpSimulation() {
+  const name = document.getElementById('regName').value.trim();
+  const mobile = document.getElementById('regMobile').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
 
-  const existingProf = getUserProfile();
-  localStorage.setItem('isha_user_profile', JSON.stringify({
-    name: fullName,
-    phone: phone || existingProf.phone || '',
-    email: email,
-    address: existingProf.address || '',
-    city: existingProf.city || '',
-    pincode: existingProf.pincode || '',
-    avatar: avatar
-  }));
-
-  initAppUIFully();
-}
-
-async function verifyUserPasswordLogin() {
-  const email = (document.getElementById('loginUsername').value || '').trim();
-  const password = (document.getElementById('loginPassword').value || '').trim();
-  const remember = document.getElementById('ijRememberMe')?.checked;
-  const btn = document.getElementById('btnIjSignIn');
-
-  showIjAuthMessage('');
-  if (!email || !password) {
-    showIjAuthMessage('⚠️ Kripya Email aur Password dono daalein!');
+  if (!name) { toast("⚠️ Kripya apna Full Name daalein!"); return; }
+  if (!mobile || mobile.length !== 10 || !/^\d+$/.test(mobile)) {
+    toast("⚠️ Kripya valid 10-digit mobile number daalein!");
+    return;
+  }
+  if (!email || !email.includes('@')) {
+    toast("⚠️ OTP ke liye valid Email address daalein!");
     return;
   }
 
-  if (btn) { btn.disabled = true; btn.textContent = 'Signing In...'; }
+  tempRegData = { name, mobile, email };
+  generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  toast("⏳ Email par OTP bheja ja raha hai...");
 
   try {
-    const { data, error } = await ijSupabase.auth.signInWithPassword({
-      email: email,
-      password: password
+    await emailjs.send("service_gsky9d9", "template_hl3jqwk", {
+      to_name: name,
+      to_email: email,
+      otp: generatedOtp
     });
 
-    if (error) {
-      showIjAuthMessage('❌ ' + error.message);
-      return;
-    }
+    const otpBanner = document.getElementById('dispAutoOtpBox');
+    if (otpBanner) otpBanner.style.display = 'none';
 
-    if (remember) localStorage.setItem('isha_remembered_username', email);
-    else localStorage.removeItem('isha_remembered_username');
-
-    applySupabaseUserSession(data.user);
-    document.getElementById('firstTimeLoginGateway').style.display = 'none';
-    toast(`👋 Welcome back, ${data.user.user_metadata?.full_name || 'Customer'}!`);
+    document.getElementById('enteredOtpBox').value = '';
+    switchAuthScreen('otp');
+    toast("📧 OTP aapke Email par bhej diya gaya hai!");
   } catch (err) {
-    showIjAuthMessage('⚠️ Network error, kripya internet check karein.');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Sign In'; }
+    console.error("EmailJS Error:", err);
+    const reason = (err && (err.text || err.message)) ? (err.text || err.message) : "Unknown Error";
+    alert("EmailJS Error: " + reason);
+    toast("❌ " + reason);
   }
+
 }
 
-function proceedToEmailOtpStep() {
-  const fullName = (document.getElementById('regFullName').value || '').trim();
-  const username = (document.getElementById('regUsername').value || '').trim();
-  const password = (document.getElementById('regPassword').value || '').trim();
-  const confirmPass = (document.getElementById('regConfirmPassword').value || '').trim();
-  const mobile = (document.getElementById('regMobile').value || '').trim();
-
-  showIjAuthMessage('');
-
-  if (!fullName || !username || !password || !confirmPass || !mobile) {
-    showIjAuthMessage('⚠️ Kripya sabhi fields (Name, Username, Password, Mobile) bharein!');
+function verifyOtpAndProceed() {
+  const entered = document.getElementById('enteredOtpBox').value.trim();
+  if (entered !== generatedOtp) {
+    toast("❌ Galat OTP! Apna Email inbox check karein.");
     return;
   }
-  if (password.length < 6) {
-    showIjAuthMessage('⚠️ Password kam se kam 6 characters ka rakhein!');
-    return;
-  }
-  if (password !== confirmPass) {
-    showIjAuthMessage('❌ Password aur Confirm Password match nahi kar rahe!');
-    return;
-  }
-  if (!/^\d{10}$/.test(mobile)) {
-    showIjAuthMessage('⚠️ 10-digit sahi Mobile Number daalein!');
-    return;
-  }
-
-  pendingIjSignup = { name: fullName, username, password, phone: mobile };
-  switchAuthScreen('otp');
+  document.getElementById('newMpin').value = '';
+  document.getElementById('confirmMpin').value = '';
+  switchAuthScreen('createMpin');
+  toast("✓ Email OTP Verified! Ab 4-digit MPIN banayein.");
 }
 
-async function sendIjSignupOtp() {
-  const email = (document.getElementById('regEmailInput').value || '').trim();
-  const btn = document.getElementById('btnSendIjEmailOtp');
-  showIjAuthMessage('');
-
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showIjAuthMessage('⚠️ Kripya sahi Email address daalein!');
+async function triggerForgotOtp() {
+  const phone = document.getElementById('forgotMobileInput').value.trim();
+  const user = allUsersDb[phone];
+  if (!phone || phone.length !== 10 || !user) {
+    toast("❌ Yeh mobile number registered nahi hai!");
+    return;
+  }
+  if (!user.email) {
+    toast("⚠️ Is account mein Email ID link nahi hai!");
     return;
   }
 
-  pendingIjSignup.email = email;
-  if (btn) { btn.disabled = true; btn.textContent = 'Sending OTP...'; }
+  generatedForgotOtp = Math.floor(1000 + Math.random() * 9000).toString();
+  toast("⏳ Registered Email par recovery OTP bheja ja raha hai...");
 
   try {
-    const { error } = await ijSupabase.auth.signInWithOtp({
-      email: email,
-      options: {
-        shouldCreateUser: true,
-        data: {
-          full_name: pendingIjSignup.name,
-          username: pendingIjSignup.username,
-          phone: pendingIjSignup.phone
-        }
-      }
+    await emailjs.send("service_gsky9d9", "template_hl3jqwk", {
+      to_name: user.name || "Customer",
+      to_email: user.email,
+      otp: generatedForgotOtp
     });
 
-    if (error) {
-      showIjAuthMessage('❌ ' + error.message);
-      if (btn) btn.textContent = 'Send 6-Digit OTP';
-      return;
-    }
+    const fBanner = document.getElementById('dispForgotAutoOtp');
+    if (fBanner) fBanner.style.display = 'none';
 
-    document.getElementById('ijOtpSentMsg').textContent = `✅ 6-Digit OTP "${email}" par bhej diya gaya hai! Gmail check karein.`;
-    document.getElementById('ijOtpVerifySection').style.display = 'block';
-    if (btn) btn.textContent = 'Resend OTP';
+    document.getElementById('forgotMobileStep').style.display = 'none';
+    document.getElementById('forgotOtpStep').style.display = 'block';
+    toast(`📧 OTP (${user.email}) par bhej diya gaya hai!`);
   } catch (err) {
-    showIjAuthMessage('❌ OTP bhejne me error aaya, internet check karein.');
-    if (btn) btn.textContent = 'Send 6-Digit OTP';
-  } finally {
-    if (btn) btn.disabled = false;
+    console.error("EmailJS Error:", err);
+    toast("❌ Recovery email bhejne mein error aaya.");
   }
 }
 
-async function verifyIjOtpAndCreateAccount() {
-  const token = (document.getElementById('regOtpCodeInput').value || '').trim();
-  const btn = document.getElementById('btnVerifyIjOtp');
-  showIjAuthMessage('');
 
-  if (!token || token.length < 6) {
-    showIjAuthMessage('⚠️ Apne Gmail se 6-digit OTP code daalein!');
-    return;
-  }
 
-  if (btn) { btn.disabled = true; btn.textContent = 'Verifying OTP...'; }
-
-  try {
-    const { data, error } = await ijSupabase.auth.verifyOtp({
-      email: pendingIjSignup.email,
-      token: token,
-      type: 'email'
-    });
-
-    if (error) {
-      showIjAuthMessage('❌ Galat ya Expired OTP: ' + error.message);
-      return;
-    }
-
-    const { data: updatedData, error: passErr } = await ijSupabase.auth.updateUser({
-      password: pendingIjSignup.password,
-      data: {
-        full_name: pendingIjSignup.name,
-        username: pendingIjSignup.username,
-        phone: pendingIjSignup.phone
-      }
-    });
-
-    if (passErr) {
-      showIjAuthMessage('⚠️ Password set error: ' + passErr.message);
-      return;
-    }
-
-    applySupabaseUserSession(updatedData?.user || data.user);
-    document.getElementById('firstTimeLoginGateway').style.display = 'none';
-    toast('🎉 OTP Verified & Account Created!');
-  } catch (err) {
-    showIjAuthMessage('⚠️ Verification error, dobara try karein.');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '✓ Verify & Create Account'; }
-  }
-}
-
-async function sendIjPasswordResetRequest() {
-  const email = (document.getElementById('forgotEmailInput').value || '').trim();
-  const btn = document.getElementById('btnSendForgotEmail');
-  showIjAuthMessage('');
-
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showIjAuthMessage('⚠️ Kripya registered Email address daalein!');
-    return;
-  }
-
-  if (btn) { btn.disabled = true; btn.textContent = 'Sending Link...'; }
-
-  try {
-    const { error } = await ijSupabase.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + window.location.pathname
-    });
-    if (error) {
-      showIjAuthMessage('❌ ' + error.message);
-      return;
-    }
-    document.getElementById('forgotEmailInput').value = '';
-    switchAuthScreen('login');
-    showIjAuthMessage(`✅ Password reset link aapke Gmail (${email}) par bhej diya gaya hai!`, true);
-  } catch (err) {
-    showIjAuthMessage('⚠️ Network error aaya, dobara try karein.');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Send Reset Request'; }
-  }
-}
 // ================= STORAGE & CLOUD SYNC ================= //
 function saveUserDataDirect() {
   try {
@@ -7133,9 +6909,8 @@ function showPage(id, navEl) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-async function logoutUser() {
+function logoutUser() {
   if (confirm("Log out from Isha Jewellers?")) {
-    try { await ijSupabase.auth.signOut(); } catch (e) {}
     userAuth = { loggedIn: false, phone: "" };
     localStorage.removeItem('isha_user_auth');
     localStorage.removeItem('isha_cart');
@@ -7411,29 +7186,6 @@ document.addEventListener('keydown', function(e) {
     }
   }
 });
-
-
-
-
-
-
-async function openIjGoogleLoginModal() {
-  try {
-    const { error } = await ijSupabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: window.location.origin + window.location.pathname
-      }
-    });
-    if (error) {
-      showIjAuthMessage('⚠️ Google Login Error: ' + error.message);
-    }
-  } catch (err) {
-    showIjAuthMessage('⚠️ Google Sign-In start nahi ho paya.');
-  }
-}
-
-
 
 </script>
 </body>
